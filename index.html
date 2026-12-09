@@ -3,47 +3,69 @@
 <title>보험 상품 퍼널 대시보드</title>
 <style>
 :root{--font-anthropic-sans:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;--font-anthropic-serif:var(--font-anthropic-sans);
---cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:16px;--cds-gap-lg:28px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:8px;
---cds-font-size-title:28px;--cds-font-size-heading:16px;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-weight-medium:600;--cds-dur-slow:.3s;
---color-fg:#1B2B30;--color-fg-muted:#5E6B6F;--color-bg:#F5F7F6;--color-panel:#FFFFFF;--color-border-line:#E1E6E4;--color-ok:#1E8E4E;--color-bad:#D14343;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:16px;--cds-gap-lg:48px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:8px;
+--cds-font-size-title:28px;--cds-font-size-heading:18px;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-weight-medium:600;--cds-dur-slow:.3s;
+--color-fg:#1B2B30;--color-fg-muted:#56636A;--color-bg:#E4E9E7;--color-field:#F4F6F5;--color-panel:#FFFFFF;--color-border-line:#D5DCD9;--color-ok:#1E8E4E;--color-bad:#D14343;
 --cds-chart-grid:#EEF1F0;--cds-chart-axis:#C9D1CE;--cds-chart-muted:#CDD5D2;--cds-chart-reference:#8A9894;--cds-chart-reference-tint:#F0F3F2;--cds-chart-status-critical:#D14343;
---cds-surface-popover:#FFFFFF;--cds-border:#E1E6E4;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);--cds-text-secondary:#5E6B6F;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--color-fg:#E8EDEB;--color-fg-muted:#9AA8A4;--color-bg:#111715;--color-panel:#19211F;--color-border-line:#2C3633;--color-ok:#4CC27E;--color-bad:#F07070;
+--cds-surface-popover:#FFFFFF;--cds-border:#D5DCD9;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);--cds-text-secondary:#5E6B6F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--color-fg:#E8EDEB;--color-fg-muted:#A3B0AC;--color-bg:#0A0E0D;--color-field:#141B19;--color-panel:#19211F;--color-border-line:#2C3633;--color-ok:#4CC27E;--color-bad:#F07070;
 --cds-chart-grid:#222B28;--cds-chart-axis:#3A4643;--cds-chart-muted:#3A4643;--cds-chart-reference:#7C8A86;--cds-chart-reference-tint:#1F2725;--cds-chart-status-critical:#F07070;
 --cds-surface-popover:#222B28;--cds-border:#2C3633;--cds-text-secondary:#9AA8A4;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
 main{max-width:1400px;margin:0 auto;padding:24px}
-.dash-select{font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg);background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:5px 8px;min-width:8rem}
+.dash-select{font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg);background:var(--color-field);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:5px 8px;min-width:8rem}
 .load-status{margin:0 0 16px;padding:12px 16px;border-radius:8px;background:var(--color-panel);border:1px solid var(--color-border-line);font-size:14px}
 .load-status.is-error{border-color:var(--color-bad);color:var(--color-bad)}
+.fn .fn-th-sub{display:block;font-weight:400;font-size:0.92em;color:var(--color-fg-muted);white-space:nowrap}
+.fn .fn-lab-sub{display:block;white-space:nowrap;color:var(--color-fg-muted)}
+.fn .fn-title-sub{white-space:nowrap;font-weight:400;color:var(--color-fg-muted)}
 </style>
 <script src="lib/d3.v7.9.0.min.js"></script>
 <script src="lib/dashboard-runtime.js"></script>
 </head><body><main>
 <p id="load-status" class="load-status" hidden></p>
 <style>
-.fn { font-family: var(--font-anthropic-sans); color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.fn { font-family: var(--font-anthropic-sans); color: var(--color-fg); font-variant-numeric: tabular-nums; line-height: 150%;}
 .fn [hidden] { display: none !important; }
 .fn h1, .fn h2, .fn h3, .fn p { margin: 0; }
 .fn-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-md); }
 .fn-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); }
 .fn-take { margin-top: var(--cds-gap-xs); color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 60rem; }
 .fn .fn-take b { color: var(--color-fg); font-weight: 600; }
+.fn-asof-note { display: block; margin-top: 2px; color: var(--color-bad); white-space: normal; text-align: right; max-width: 28rem; }
+.fn-asof-note:empty { display: none; }
+@media (max-width: 40rem) { .fn-asof-note { text-align: left; } }
 .fn-asof { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); white-space: nowrap; }
 .fn-tabs { display: flex; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); margin-bottom: var(--cds-gap-md); overflow-x: auto; }
-.fn-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--cds-pad-sm) var(--cds-pad-md); font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); cursor: pointer; white-space: nowrap; }
+.fn-tab { appearance: none; background: none; border: 0; border-bottom: 4px solid transparent; padding: var(--cds-pad-sm) var(--cds-pad-md); font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); cursor: pointer; white-space: nowrap; }
 .fn-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .fn-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-md); padding: var(--cds-pad-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
 .fn-f { display: flex; flex-direction: column; gap: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-width: 8rem; }
-.fn-f input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 5px 8px; }
-.fn-btn { appearance: none; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 12px; cursor: pointer; }
+.fn-f input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-field); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 5px 8px; }
+.fn-insel { fill: var(--color-ok); fill-opacity: 0.08; }
+.fn-ms { position: relative; }
+.fn-filters .dash-select, .fn-ms-btn { height: 34px; box-sizing: border-box; line-height: 1.2; }
+.fn-ms-btn { appearance: none; font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-field); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 5px 28px 5px 8px; min-width: 8rem; max-width: 14rem; text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; width: 100%; }
+.fn-ms-btn::after { content: ''; position: absolute; right: 10px; top: 50%; width: 6px; height: 6px; border-right: 1.5px solid var(--color-fg-muted); border-bottom: 1.5px solid var(--color-fg-muted); transform: translateY(-70%) rotate(45deg); }
+.fn-ms-btn[data-on="1"] { border-color: var(--color-fg); }
+.fn-ms-panel { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; width: max(100%, 16rem); max-width: calc(100vw - 32px); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 8px; color: var(--color-fg); font-size: var(--cds-font-size-body); }
+.fn-ms-search { width: 100%; box-sizing: border-box; font: inherit; color: var(--color-fg); background: var(--color-field); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 5px 8px; margin-bottom: 6px; }
+.fn-ms-list { max-height: 264px; overflow-y: auto; display: flex; flex-direction: column; }
+.fn-ms-list label { display: flex; align-items: center; gap: 8px; padding: 5px 4px; border-radius: 4px; cursor: pointer; line-height: 1.35; }
+.fn-ms-list label:hover { background: var(--color-field); }
+.fn-ms-list input { margin: 0; flex: none; accent-color: var(--color-ok); }
+.fn-ms-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fn-ms-foot .fn-btn { padding: 4px 10px; }
+.fn-ms-none { padding: 6px 4px; color: var(--color-fg-muted); }
+@media (max-width: 40rem) { .fn-ms-btn { max-width: none; } .fn-ms-panel { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; max-width: none; } .fn-ms-list { max-height: 50vh; } }
+.fn-btn { appearance: none; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-field); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 12px; cursor: pointer; }
 .fn-section { margin-bottom: var(--cds-gap-lg); }
 .fn-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin-bottom: var(--cds-gap-xs) !important; }
 .fn-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-bottom: var(--cds-gap-sm) !important; }
 .fn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-md); }
 .fn-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
 .fn-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-sm); }
-.fn-card-title { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+.fn-card-title { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); line-height: 150%;}
 .fn-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: 2px !important; }
 .fn-kpirow { display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--cds-gap-md); align-items: stretch; margin-bottom: var(--cds-gap-md); }
 .fn-kpirow-label { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); padding-top: var(--cds-pad-lg); }
@@ -53,13 +75,13 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-kv { display: block; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; margin: 4px 0; }
 .fn-kpi-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .fn .fn-kpi-foot b { color: var(--color-fg); font-weight: 600; }
-.fn .fn-up { color: var(--color-ok); }
-.fn .fn-down { color: var(--color-bad); }
+.fn .fn-up, .fn .fn-kpi-foot b.fn-up, .fn .fn-take b.fn-up { color: var(--color-ok); }
+.fn .fn-down, .fn .fn-kpi-foot b.fn-down, .fn .fn-take b.fn-down { color: var(--color-bad); }
 .fn-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
-.fn-seg button { appearance: none; font: inherit; font-size: var(--cds-font-size-caption); background: var(--color-bg); color: var(--color-fg-muted); border: 0; border-left: 1px solid var(--color-border-line); padding: 5px 10px; cursor: pointer; }
+.fn-seg button { appearance: none; font: inherit; font-size: var(--cds-font-size-caption); background: var(--color-field); color: var(--color-fg-muted); border: 0; border-left: 1px solid var(--color-border-line); padding: 5px 10px; cursor: pointer; }
 .fn-seg button:first-child { border-left: 0; }
-.fn-seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
-.fn-chart { position: relative; width: 100%; }
+.fn-seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-panel); }
+.fn-chart { position: relative; width: 100%; padding-top: var(--cds-pad-lg);}
 .fn-chart svg { display: block; overflow: visible; }
 .fn-chart text { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); fill: var(--color-fg-muted); }
 .fn-chart .fn-strong { fill: var(--color-fg); }
@@ -68,9 +90,9 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
 .fn-tip .fn-tip-h { color: var(--cds-text-secondary); margin-bottom: 2px; }
 .fn-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--cds-gap-sm); }
-.fn-chip { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-bg); }
+.fn-chip { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-field); }
 .fn-chip .fn-kv { font-size: var(--cds-font-size-heading); font-family: var(--font-anthropic-serif); }
-.fn-tablebox { overflow: auto; max-height: 32rem; }
+.fn-tablebox { overflow: auto; max-height: 32rem; margin-top: var(--cds-pad-lg);} /* 위쪽 간격은 스크롤 영역 밖에 둡니다(padding이면 스크롤 시 고정 헤더 위로 행이 비침) */
 .fn table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
 .fn th { position: sticky; top: 0; background: var(--color-panel); text-align: right; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; z-index: 1; }
 .fn th:first-child, .fn td:first-child { text-align: left; }
@@ -91,10 +113,12 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-empty { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-sm) 0; }
 [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
 @media (max-width: 40rem) { .fn-kpirow { grid-template-columns: 1fr; } .fn-kpirow-label { padding-top: 0; } }
+.fn-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 40rem) { .fn-grid2 { grid-template-columns: minmax(0, 1fr); } }
 .fn-grid-wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
 .fn-act-ctl { display: flex; gap: var(--cds-gap-xs); align-items: center; }
 .fn-acts { display: flex; flex-direction: column; gap: var(--cds-gap-sm); max-height: 34rem; overflow: auto; }
-.fn-act { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-bg); }
+.fn-act { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-field); }
 .fn-act.fn-act-on { border-color: var(--color-fg); }
 .fn-act-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .fn-act-type { display: inline-flex; align-items: center; gap: 5px; color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
@@ -102,6 +126,19 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-act-title { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin-top: 4px; }
 .fn-act-body { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: pre-wrap; margin-top: 2px !important; }
 .fn-act-img { display: block; max-width: 9rem; max-height: 14rem; margin-top: var(--cds-gap-xs); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); cursor: zoom-in; }
+.fn-lb { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, #000 62%, transparent); }
+.fn-lb[hidden], .fn-lb-img[hidden], .fn-lb-err[hidden] { display: none; }
+.fn-lb-panel { display: flex; flex-direction: column; max-width: min(960px, 100%); max-height: 100%; background: var(--color-panel); color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); overflow: hidden; }
+.fn-lb-head { display: flex; align-items: center; justify-content: space-between; gap: var(--cds-gap-sm); padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.fn-lb-cap { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fn-lb-close { flex: none; appearance: none; font: inherit; font-size: 16px; line-height: 1; width: 32px; height: 32px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-field); color: var(--color-fg); cursor: pointer; }
+.fn-lb-close:focus-visible, .fn-act-img:focus-visible, .fn-act-imglink:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.fn-lb-body { min-height: 0; overflow: auto; padding: var(--cds-pad-md); display: flex; justify-content: center; }
+.fn-lb-img { display: block; max-width: 100%; max-height: calc(100vh - 140px); height: auto; border-radius: calc(var(--cds-radius) - 2px); }
+.fn-lb-err { margin: var(--cds-gap-lg) var(--cds-gap-md); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); text-align: center; line-height: 1.7; }
+.fn-lb-err a { color: var(--color-fg); }
+.fn-act-imglink { display: inline-block; margin-top: var(--cds-gap-xs); padding: 3px 10px; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-field); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); cursor: pointer; }
+.fn-act-img { cursor: zoom-in; }
 .fn-act-img.fn-act-big { max-width: 100%; max-height: none; cursor: zoom-out; }
 .fn-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); gap: var(--cds-gap-lg); }
 .fn-group { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; padding: var(--cds-pad-lg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: color-mix(in srgb, var(--color-panel) 50%, transparent); }
@@ -118,9 +155,9 @@ main{max-width:1400px;margin:0 auto;padding:24px}
   <header class="fn-head" id="top">
     <div>
       <h1 class="fn-title">보험 상품 퍼널 대시보드</h1>
-      <p class="fn-take">이번 달 보장성 청약은 전월 동기간 대비 <b class="fn-tk" data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=보장성" data-fmt="chg">—</b>, 월말 예상 목표 달성률 <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b>입니다. 미니는 각각 <b data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=미니" data-fmt="chg">—</b>, <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=미니" data-fmt="pct0">—</b>입니다.</p>
+      <p class="fn-take">이번 달 보장성 청약은 월말 예상 기준 전월 대비 <b class="fn-tk" data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b>, 월말 예상 목표 달성률 <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b>입니다. 미니는 각각 <b data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=미니" data-fmt="chg" data-tone="1">—</b>, <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=미니" data-fmt="pct0">—</b>입니다.</p>
     </div>
-    <p class="fn-asof">데이터 기준일 <span data-draw="kv" data-source="period" data-field="기준일" data-row="0">—</span> · 가상 데이터</p>
+    <p class="fn-asof">데이터 기준일 <span data-draw="kv" data-source="period" data-field="기준일" data-row="0">—</span><span class="fn-asof-note" data-draw="asof-note" data-source="period"></span></p>
   </header>
 
   <nav class="fn-tabs" role="tablist" aria-label="대시보드 탭">
@@ -131,44 +168,45 @@ main{max-width:1400px;margin:0 auto;padding:24px}
   </nav>
 
   <div class="fn-filters" id="filters" hidden>
-    <label class="fn-f"><span>시작일</span><input class="fn-start" type="date" min="2020-01-01" max="2099-12-31" aria-label="시작일"></label>
-    <label class="fn-f"><span>종료일</span><input class="fn-end" type="date" min="2020-01-01" max="2099-12-31" aria-label="종료일"></label>
-    <label class="fn-f"><span>상품군</span><select class="dash-select" data-draw="opt" data-dim="group" data-source="funnel" aria-label="상품군"></select></label>
-    <label class="fn-f"><span>상품</span><select class="dash-select" data-draw="opt" data-dim="product" data-source="funnel" aria-label="상품"></select></label>
-    <label class="fn-f"><span>채널</span><select class="dash-select" data-draw="opt" data-dim="channel" data-source="funnel" aria-label="채널"></select></label>
-    <label class="fn-f"><span>세부채널</span><select class="dash-select" data-draw="opt" data-dim="subch" data-source="funnel" aria-label="세부채널"></select></label>
+    <label class="fn-f"><span>시작일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="start" data-source="funnel" aria-label="시작일"></label>
+    <label class="fn-f"><span>종료일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="end" data-source="funnel" aria-label="종료일"></label>
+    <label class="fn-f"><span>빠른 선택</span><select class="dash-select" data-draw="ppreset" data-source="funnel" aria-label="빠른 기간 선택"></select></label>
+    <div class="fn-f"><span>상품군</span><div class="fn-ms" data-draw="opt" data-dim="group" data-label="상품군" data-source="funnel"></div></div>
+    <div class="fn-f"><span>상품</span><div class="fn-ms" data-draw="opt" data-dim="product" data-label="상품" data-source="funnel"></div></div>
+    <div class="fn-f"><span>채널</span><div class="fn-ms" data-draw="opt" data-dim="channel" data-label="채널" data-source="funnel"></div></div>
+    <div class="fn-f"><span>세부채널</span><div class="fn-ms" data-draw="opt" data-dim="subch" data-label="세부채널" data-source="funnel"></div></div>
     <button class="fn-btn fn-reset" type="button">필터 초기화</button>
   </div>
 
   <section class="fn-page" id="summary" role="tabpanel" aria-labelledby="tab-summary">
     <div class="fn-section" id="summary-kpi">
       <h2 class="fn-h2">이번 달 실적</h2>
-      <p class="fn-sub"><span data-draw="kv" data-source="period" data-field="기간시작" data-row="0">—</span> ~ <span data-draw="kv" data-source="period" data-field="기준일" data-row="0">—</span>, 증감은 전월 같은 날짜 구간 대비. 월P는 상품군별로 따로 봅니다.</p>
+      <p class="fn-sub"><span data-draw="kv" data-source="period" data-field="기간시작" data-row="0">—</span> ~ <span data-draw="kv" data-source="period" data-field="기준일" data-row="0">—</span>, 월 데이터 기준. 청약 건수·월P 증감은 지금 속도대로 간 월말 예상을 전월 실적과 비교하고, 전환율·방문수 증감은 기준일까지 누적을 전월 전체와 비교합니다(방문수는 월말 전까지 낮게 나옵니다). 월P는 상품군별로 따로 봅니다.</p>
       <div class="fn-groups">
       <section class="fn-group" id="group-cov">
         <h2 class="fn-group-title">보장성</h2>
         <div class="fn-kpis2">
-          <div class="fn-kpi"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="청약건수" data-where="상품군=보장성" data-fmt="count">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b> 전월 대비 · 월말 예상 달성률 <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b></div></div>
-          <div class="fn-kpi"><div class="fn-kpi-label">월P</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="월P_천원" data-where="상품군=보장성" data-fmt="chun">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="월P_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b> 전월 대비 · 월말 예상 달성률 <b data-draw="kv" data-source="kpi" data-field="월P_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b></div></div>
-          <div class="fn-kpi"><div class="fn-kpi-label">랜딩 기준 청약 전환율</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="랜딩기준전환율" data-where="상품군=보장성" data-fmt="pct">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="랜딩기준전환율_증감" data-where="상품군=보장성" data-fmt="pp" data-tone="1">—</b> 전월 대비</div></div>
+          <div class="fn-kpi"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="청약건수" data-where="상품군=보장성" data-fmt="count">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b> 월말 예상 vs 전월 · 월말 예상 달성률 <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b></div></div>
+          <div class="fn-kpi"><div class="fn-kpi-label">월P</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="월P" data-where="상품군=보장성" data-fmt="won">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="월P_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b> 월말 예상 vs 전월 · 월말 예상 달성률 <b data-draw="kv" data-source="kpi" data-field="월P_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b></div></div>
+          <div class="fn-kpi"><div class="fn-kpi-label">랜딩 기준 청약 전환율<span class="fn-lab-sub">(랜딩 → 청약완료)</span></div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="랜딩기준전환율" data-where="상품군=보장성" data-fmt="pct">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="랜딩기준전환율_증감" data-where="상품군=보장성" data-fmt="pp" data-tone="1">—</b> 전월 대비</div></div>
           <div class="fn-kpi"><div class="fn-kpi-label">상품랜딩 방문수</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="랜딩유저수" data-where="상품군=보장성" data-fmt="count">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="랜딩유저수_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b> 전월 대비</div></div>
         </div>
         <div class="fn-card" id="pace-cov">
           <div class="fn-card-title">월 누적 월P</div>
-          <p class="fn-note">실선은 실적, 점선은 월P 목표를 일수로 나눈 페이스입니다.</p>
+          <p class="fn-note">실선은 실적, 같은 색 점선은 지금 속도대로 간 월말 예상, 회색 점선은 월P 목표 페이스입니다.</p>
           <div class="fn-chart" data-draw="pace" data-group="보장성" data-metric="P" data-source="pacing" style="min-height:220px"></div>
         </div>
       </section>
       <section class="fn-group" id="group-mini">
         <h2 class="fn-group-title">미니</h2>
         <div class="fn-kpis3">
-          <div class="fn-kpi"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="청약건수" data-where="상품군=미니" data-fmt="count">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=미니" data-fmt="chg" data-tone="1">—</b> 전월 대비 · 예상 달성률 <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=미니" data-fmt="pct0">—</b></div></div>
-          <div class="fn-kpi"><div class="fn-kpi-label">랜딩 기준 청약 전환율</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="랜딩기준전환율" data-where="상품군=미니" data-fmt="pct">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="랜딩기준전환율_증감" data-where="상품군=미니" data-fmt="pp" data-tone="1">—</b> 전월 대비</div></div>
+          <div class="fn-kpi"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="청약건수" data-where="상품군=미니" data-fmt="count">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=미니" data-fmt="chg" data-tone="1">—</b> 월말 예상 vs 전월 · 예상 달성률 <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=미니" data-fmt="pct0">—</b></div></div>
+          <div class="fn-kpi"><div class="fn-kpi-label">랜딩 기준 청약 전환율<span class="fn-lab-sub">(랜딩 → 청약완료)</span></div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="랜딩기준전환율" data-where="상품군=미니" data-fmt="pct">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="랜딩기준전환율_증감" data-where="상품군=미니" data-fmt="pp" data-tone="1">—</b> 전월 대비</div></div>
           <div class="fn-kpi"><div class="fn-kpi-label">상품랜딩 방문수</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="랜딩유저수" data-where="상품군=미니" data-fmt="count">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="랜딩유저수_증감률" data-where="상품군=미니" data-fmt="chg" data-tone="1">—</b> 전월 대비</div></div>
         </div>
         <div class="fn-card" id="pace-mini">
           <div class="fn-card-title">월 누적 청약 건수</div>
-          <p class="fn-note">실선은 실적, 점선은 월 목표를 일수로 나눈 페이스입니다.</p>
+          <p class="fn-note">실선은 실적, 같은 색 점선은 지금 속도대로 간 월말 예상, 회색 점선은 월 목표 페이스입니다.</p>
           <div class="fn-chart" data-draw="pace" data-group="미니" data-source="pacing" style="min-height:220px"></div>
         </div>
       </section>
@@ -188,12 +226,12 @@ main{max-width:1400px;margin:0 auto;padding:24px}
       <div class="fn-grid">
         <div class="fn-card" id="mix">
           <div class="fn-card-title">채널별 청약 건수 비중</div>
-          <p class="fn-note">굵은 막대는 이번 달, 얇은 막대는 전월 동기간입니다. 막대를 누르면 퍼널 진단으로 이동합니다.</p>
+          <p class="fn-note">굵은 막대는 이번 달, 얇은 막대는 전월입니다. 막대를 누르면 퍼널 진단으로 이동합니다.</p>
           <div class="fn-chart" data-draw="mix" data-source="mix" style="min-height:264px"></div>
         </div>
         <div class="fn-card" id="movers">
           <div class="fn-card-title">전환율 변동 세그먼트</div>
-          <p class="fn-note">상품 × 채널 중 표본이 충분하고 랜딩 기준 청약 전환율이 크게 변한 상위 5개입니다. 기준은 지표 정의 탭에 있습니다.</p>
+          <p class="fn-note">상품 × 채널 중 표본이 충분하고 랜딩 기준 청약 전환율이 크게 변한 상위 5개입니다. 행을 누르면 그 상품·채널로 필터한 퍼널 진단으로 이동합니다. 기준은 지표 정의 탭에 있습니다.</p>
           <div class="fn-tablebox">
             <table data-source="movers" data-row-key="세그먼트">
               <thead><tr><th data-field="세그먼트">세그먼트</th><th data-field="랜딩유저수">랜딩</th><th data-field="랜딩기준전환율">이번 달</th><th data-field="랜딩기준전환율_전월">전월</th><th data-field="변화율">변화율</th></tr></thead>
@@ -213,20 +251,20 @@ main{max-width:1400px;margin:0 auto;padding:24px}
       <p class="fn-sub"><span data-draw="f-period" data-source="funnel period">—</span></p>
       <div class="fn-card" data-source="funnel">
         <div class="fn-chips">
-          <div class="fn-chip"><div class="fn-kpi-label">설계 단계 전환율</div><span class="fn-kv" data-draw="f-chip" data-metric="r1" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="r1" data-part="delta" data-source="funnel period">—</b> 전월 대비</div></div>
-          <div class="fn-chip"><div class="fn-kpi-label">청약 단계 전환율</div><span class="fn-kv" data-draw="f-chip" data-metric="r2" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="r2" data-part="delta" data-source="funnel period">—</b> 전월 대비</div></div>
-          <div class="fn-chip"><div class="fn-kpi-label">청약 완료율</div><span class="fn-kv" data-draw="f-chip" data-metric="r3" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="r3" data-part="delta" data-source="funnel period">—</b> 전월 대비</div></div>
-          <div class="fn-chip"><div class="fn-kpi-label">랜딩 기준 청약 전환율</div><span class="fn-kv" data-draw="f-chip" data-metric="rL" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="rL" data-part="delta" data-source="funnel period">—</b> 전월 대비</div></div>
-          <div class="fn-chip"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="f-chip" data-metric="N" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="N" data-part="delta" data-source="funnel period">—</b> 전월 대비</div></div>
-          <div class="fn-chip"><div class="fn-kpi-label">월P</div><span class="fn-kv" data-draw="f-chip" data-metric="P" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="P" data-part="delta" data-source="funnel period">—</b> 전월 대비</div></div>
+          <div class="fn-chip"><div class="fn-kpi-label">설계 단계 전환율<span class="fn-lab-sub">(랜딩 → 설계)</span></div><span class="fn-kv" data-draw="f-chip" data-metric="r1" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="r1" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
+          <div class="fn-chip"><div class="fn-kpi-label">청약 단계 전환율<span class="fn-lab-sub">(설계 → 청약진입)</span></div><span class="fn-kv" data-draw="f-chip" data-metric="r2" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="r2" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
+          <div class="fn-chip"><div class="fn-kpi-label">청약 완료율<span class="fn-lab-sub">(청약진입 → 청약완료)</span></div><span class="fn-kv" data-draw="f-chip" data-metric="r3" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="r3" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
+          <div class="fn-chip"><div class="fn-kpi-label">랜딩 기준 청약 전환율<span class="fn-lab-sub">(랜딩 → 청약완료)</span></div><span class="fn-kv" data-draw="f-chip" data-metric="rL" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="rL" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
+          <div class="fn-chip"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="f-chip" data-metric="N" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="N" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
+          <div class="fn-chip"><div class="fn-kpi-label">월P</div><span class="fn-kv" data-draw="f-chip" data-metric="P" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="P" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
         </div>
       </div>
     </div>
     <div class="fn-section fn-grid fn-grid-wide" id="activity-area">
-      <div class="fn-card" id="daily">
-        <div class="fn-card-title">일별 청약 건수와 활동</div>
-        <p class="fn-note">막대를 누르면 그날의 활동을, 위쪽 활동 표시를 누르면 그 활동만 봅니다. 색은 활동유형입니다.</p>
-        <div class="fn-chart" data-draw="daily" data-source="funnel period activities" style="min-height:280px"></div>
+      <div class="fn-card" id="weekly-count">
+        <div class="fn-card-title">주별 청약 건수와 활동</div>
+        <p class="fn-note">주 데이터 12주(월~일)이며, 필터에서 고른 기간이 항상 들어가도록 기간의 끝 주를 오른쪽 끝으로 잡습니다(기간이 12주보다 길면 늘어남). 고른 기간은 옅은 초록으로 칠합니다. 주 파일에 아직 없는 진행 중인 주는 표시하지 않고 나머지 필터는 적용합니다. 막대를 누르면 그 주의 활동을, 위쪽 활동 표시를 누르면 그 활동만 봅니다. 색은 활동유형이고, 흐린 막대는 데이터가 일부 날짜만 있는 주입니다.</p>
+        <div class="fn-chart" data-draw="weekbars" data-source="funnel period activities" style="min-height:280px"></div>
       </div>
       <div class="fn-card" id="activity">
         <div class="fn-card-head">
@@ -244,17 +282,34 @@ main{max-width:1400px;margin:0 auto;padding:24px}
         <span data-draw="act-empty" data-source="activities funnel period"></span>
       </div>
     </div>
+    <div class="fn-section" id="weekly">
+      <div class="fn-card-head">
+        <div>
+          <h2 class="fn-h2">전환율 추이</h2>
+          <p class="fn-sub">필터에서 고른 기간이 항상 들어가도록 기간의 끝을 오른쪽 끝으로 잡고, 고른 기간은 옅은 초록으로 칠합니다. 일별은 일 데이터 84일, 주별은 주 데이터 12주(월~일), 월별은 월 데이터 12개월(이번 달은 기준일까지)이며, 기간이 더 길면 그만큼 늘어납니다. 데이터가 시작되기 전 구간은 빼고, 그만큼 선택 기간 뒤쪽으로 채웁니다. 나머지 필터는 적용됩니다. 위쪽 숫자는 그 구간에 겹치는 활동 수이며, 차트를 누르면 그 구간의 활동을 봅니다.</p>
+        </div>
+        <div class="fn-seg" data-param="tunit" data-default="week" role="group" aria-label="추이 단위">
+          <button type="button" data-value="day">일별</button><button type="button" data-value="week">주별</button><button type="button" data-value="month">월별</button>
+        </div>
+      </div>
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card"><div class="fn-card-title">랜딩 기준 청약 전환율 <span class="fn-title-sub">(랜딩 → 청약완료)</span></div><div class="fn-chart" data-draw="weekly" data-metric="rL" data-source="funnel period activities" style="min-height:176px"></div></div>
+        <div class="fn-card"><div class="fn-card-title">설계 단계 전환율 <span class="fn-title-sub">(랜딩 → 설계)</span></div><div class="fn-chart" data-draw="weekly" data-metric="r1" data-source="funnel period activities" style="min-height:176px"></div></div>
+                <div class="fn-card"><div class="fn-card-title">랜딩 방문자 수</div><div class="fn-chart" data-draw="weekly" data-metric="L" data-source="funnel period activities" style="min-height:176px"></div></div>
+        <div class="fn-card"><div class="fn-card-title">청약 건수</div><div class="fn-chart" data-draw="weekly" data-metric="N" data-source="funnel period activities" style="min-height:176px"></div></div>
+      </div>
+    </div>
     <div class="fn-section fn-grid">
       <div class="fn-card" id="funnel-chart">
         <div class="fn-card-title">단계별 유저 수</div>
-        <p class="fn-note">굵은 막대는 선택 구간, 얇은 막대는 전월 동기간입니다. 이탈이 가장 큰 구간을 붉게 표시합니다.</p>
+        <p class="fn-note">굵은 막대는 선택 기간, 얇은 막대는 바로 앞 기간(전일·전주·전월) 전체입니다. 이탈이 가장 큰 구간을 붉게 표시합니다.</p>
         <div class="fn-chart" data-draw="funnel-chart" data-source="funnel period" style="min-height:272px"></div>
       </div>
       <div class="fn-card" id="heatmap">
         <div class="fn-card-head">
           <div>
             <div class="fn-card-title">단계 전환율 비교</div>
-            <p class="fn-note">색은 전체 대비 편차입니다. 행을 누르면 세그먼트 상세로 이동합니다.</p>
+            <p class="fn-note">색은 전체 대비 편차입니다. 행을 누르면 세그먼트 상세로 이동합니다. GSM 채널과 무료미니 상품은 표시하지 않습니다.</p>
           </div>
           <div class="fn-seg" data-param="hmrow" data-default="채널" role="group" aria-label="행 기준">
             <button type="button" data-value="채널">채널</button><button type="button" data-value="상품">상품</button>
@@ -262,20 +317,10 @@ main{max-width:1400px;margin:0 auto;padding:24px}
         </div>
         <div class="fn-tablebox">
           <table data-source="funnel">
-            <thead><tr><th>구분</th><th>랜딩</th><th>설계 단계</th><th>청약 단계</th><th>청약 완료율</th><th>랜딩 기준</th></tr></thead>
+            <thead><tr><th>구분</th><th>랜딩</th><th>설계 단계<span class="fn-th-sub">(랜딩 → 설계)</span></th><th>청약 단계<span class="fn-th-sub">(설계 → 청약진입)</span></th><th>청약 완료율<span class="fn-th-sub">(청약진입 → 청약완료)</span></th><th>랜딩 기준<span class="fn-th-sub">(랜딩 → 청약완료)</span></th></tr></thead>
             <tbody data-draw="heat-body" data-source="funnel period"></tbody>
           </table>
         </div>
-      </div>
-    </div>
-    <div class="fn-section" id="weekly">
-      <h2 class="fn-h2">최근 12주 단계 전환율 추이</h2>
-      <p class="fn-sub">기간 필터는 적용하지 않고, 데이터 기준일까지 7일 단위로 묶었습니다. 나머지 필터는 적용됩니다. 위쪽 숫자는 그 주에 겹치는 활동 수이며, 차트를 누르면 그 주의 활동을 봅니다.</p>
-      <div class="fn-grid">
-        <div class="fn-card"><div class="fn-card-title">설계 단계 전환율</div><div class="fn-chart" data-draw="weekly" data-metric="r1" data-source="funnel period activities" style="min-height:176px"></div></div>
-        <div class="fn-card"><div class="fn-card-title">청약 단계 전환율</div><div class="fn-chart" data-draw="weekly" data-metric="r2" data-source="funnel period activities" style="min-height:176px"></div></div>
-        <div class="fn-card"><div class="fn-card-title">청약 완료율</div><div class="fn-chart" data-draw="weekly" data-metric="r3" data-source="funnel period activities" style="min-height:176px"></div></div>
-        <div class="fn-card"><div class="fn-card-title">랜딩 기준 청약 전환율</div><div class="fn-chart" data-draw="weekly" data-metric="rL" data-source="funnel period activities" style="min-height:176px"></div></div>
       </div>
     </div>
   </section>
@@ -285,7 +330,7 @@ main{max-width:1400px;margin:0 auto;padding:24px}
       <div class="fn-card-head">
         <div>
           <h2 class="fn-h2">세그먼트 테이블</h2>
-          <p class="fn-sub">행으로 펼칠 축을 고르세요. 대분류 행을 누르면 하위 항목이 열리고, 디광은 BS·SA·DA 중분류를 한 번 더 엽니다. 헤더를 누르면 정렬됩니다.</p>
+          <p class="fn-sub">행으로 펼칠 축을 고르세요. 대분류 행을 누르면 하위 항목이 열리고, 중분류(BS·SA·DA)가 있는 채널은 한 번 더 엽니다. 헤더를 누르면 정렬됩니다.</p>
         </div>
         <div class="fn-seg" data-param="axis" data-default="상품" role="group" aria-label="행 축">
           <button type="button" data-value="상품">상품</button><button type="button" data-value="채널">채널</button>
@@ -297,9 +342,9 @@ main{max-width:1400px;margin:0 auto;padding:24px}
             <thead><tr>
               <th data-sort="name"><button type="button">세그먼트</button></th>
               <th data-sort="L"><button type="button">랜딩</button></th>
-              <th data-sort="r1"><button type="button">설계 단계</button></th>
-              <th data-sort="r2"><button type="button">청약 단계</button></th>
-              <th data-sort="rL"><button type="button">랜딩 기준</button></th>
+              <th data-sort="r1"><button type="button">설계 단계<span class="fn-th-sub">(랜딩 → 설계)</span></button></th>
+              <th data-sort="r2"><button type="button">청약 단계<span class="fn-th-sub">(설계 → 청약진입)</span></button></th>
+              <th data-sort="rL"><button type="button">랜딩 기준<span class="fn-th-sub">(랜딩 → 청약완료)</span></button></th>
               <th data-sort="dL"><button type="button">랜딩 기준 증감</button></th>
               <th data-sort="N" aria-sort="descending"><button type="button">청약 건수</button></th>
               <th data-sort="P"><button type="button">월P</button></th>
@@ -312,7 +357,7 @@ main{max-width:1400px;margin:0 auto;padding:24px}
     <div class="fn-section">
       <div class="fn-card" id="scatter">
         <div class="fn-card-title">규모 × 효율</div>
-        <p class="fn-note">가로축은 랜딩 수(로그), 세로축은 랜딩 기준 청약 전환율, 점 크기는 월P입니다. 점선은 각 축의 중앙값입니다. 상품 축이면 세부상품, 그 외에는 세부채널을 찍습니다.</p>
+        <p class="fn-note">가로축은 랜딩 수(로그), 세로축은 랜딩 기준 청약 전환율, 점 크기는 월P입니다. 점선은 각 축의 중앙값입니다. 상품 축이면 세부상품, 그 외에는 세부채널을 찍습니다. 무료미니와 상품명 없는 미니는 표시하지 않습니다.</p>
         <div class="fn-chart" data-draw="scatter" data-source="funnel period" style="min-height:340px"></div>
       </div>
     </div>
@@ -322,40 +367,48 @@ main{max-width:1400px;margin:0 auto;padding:24px}
     <div class="fn-section fn-card">
       <h2 class="fn-h2">지표</h2>
       <dl>
-        <dt>상품랜딩 방문수</dt><dd>상품 랜딩 페이지에 진입한 고유 유저 수. 같은 날 같은 상품 재방문은 1회로 셉니다.</dd>
-        <dt>설계 단계 전환율</dt><dd>설계 단계 진입 유저 ÷ 랜딩 방문자수</dd>
-        <dt>청약 단계 전환율</dt><dd>청약 단계 진입 유저 ÷ 설계 단계 진입 유저</dd>
-        <dt>청약 완료율</dt><dd>청약 완료 유저 ÷ 청약 단계 진입 유저. 퍼널 진단용 보조 지표입니다.</dd>
-        <dt>랜딩 기준 청약 전환율</dt><dd>청약 완료 유저 ÷ 랜딩 방문자수. 설계 단계 × 청약 단계 × 청약 완료율과 같습니다.</dd>
+        <dt>상품랜딩 방문수</dt><dd>상품 랜딩 페이지에 진입한 유저 수. 원본은 일자·상품·세부채널별 고유 유저 수이고, 대시보드는 이를 더해서 씁니다. 그래서 여러 날·여러 상품·여러 채널로 들어온 같은 사람은 여러 번 셉니다. 유저 수 기반 전환율은 실제보다 조금 낮게 나올 수 있고, 청약 건수와 월P는 영향이 없습니다.</dd>
+        <dt>설계 단계 전환율 <span class="fn-title-sub">(랜딩 → 설계)</span></dt><dd>설계 단계 진입 유저 ÷ 랜딩 방문자수</dd>
+        <dt>청약 단계 전환율 <span class="fn-title-sub">(설계 → 청약진입)</span></dt><dd>청약 단계 진입 유저 ÷ 설계 단계 진입 유저</dd>
+        <dt>청약 완료율 <span class="fn-title-sub">(청약진입 → 청약완료)</span></dt><dd>청약 완료 유저 ÷ 청약 단계 진입 유저. 퍼널 진단용 보조 지표입니다.</dd>
+        <dt>랜딩 기준 청약 전환율 <span class="fn-title-sub">(랜딩 → 청약완료)</span></dt><dd>청약 완료 유저 ÷ 랜딩 방문자수. 설계 단계 × 청약 단계 × 청약 완료율과 같습니다. 보장성 GSM은 제외합니다(아래 표시 규칙 참고).</dd>
         <dt>청약 건수</dt><dd>청약 완료된 계약 수. 한 유저가 여러 건을 청약할 수 있어 청약 완료 유저 수보다 많을 수 있습니다.</dd>
-        <dt>월P</dt><dd>청약 완료 계약의 월납 환산 보험료 합, 천원 단위. 보장성과 미니는 합산하지 않습니다.</dd>
+        <dt>월P</dt><dd>청약 완료 계약의 월납 환산 보험료 합, 원 단위. 보장성과 미니는 합산하지 않습니다.</dd>
+        <dt>청약 건수·월P 증감 (요약)</dt><dd>월말 예상(이번 달 누적 ÷ 경과 일수 × 월 일수) ÷ 전월 실적 − 1. 진행 중인 달을 지난달 전체와 바로 비교하면 월초일수록 낮게 나오므로 월말 예상으로 맞춰 비교합니다.</dd>
         <dt>월말 예상 달성률</dt><dd>이번 달 누적 실적 ÷ 경과 일수 × 월 일수 ÷ 월 목표</dd>
       </dl>
     </div>
     <div class="fn-section fn-card">
       <h2 class="fn-h2">표시 규칙</h2>
       <dl>
-        <dt>최소 표본</dt><dd>전환율의 분모가 <b data-draw="const" data-key="MIN">—</b>명 미만이면 숫자 대신 표본 부족으로 표시합니다.</dd>
-        <dt>전환율 변동 세그먼트</dt><dd>상품 × 채널 중 이번 달과 전월 동기간 모두 랜딩 <b data-draw="const" data-key="MOVER_L">—</b>명 이상이고, 랜딩 기준 청약 전환율이 <b data-draw="const" data-key="MOVER_CHG">—</b> 이상 변한 세그먼트</dd>
-        <dt>비교 기간</dt><dd>선택 구간의 시작일과 종료일을 각각 한 달 앞으로 옮긴 구간</dd>
-        <dt>채널 구분</dt><dd>랜딩 시점 유입 소스 기준. 앱(내부광고)·디광·오가닉·제휴·GSM으로 나누고, 디광은 BS·SA·DA 중분류를 거쳐 세부채널로 펼칩니다.</dd>
+        <dt>작은 표본</dt><dd>분모가 작아도 전환율을 그대로 표시하고, 분모가 0일 때만 —로 둡니다. 랜딩이 수십 명인 세그먼트나 하루치 값은 몇 명 차이로 크게 흔들리니 랜딩 수와 함께 보세요.</dd>
+        <dt>전환율 변동 세그먼트</dt><dd>상품 × 채널 중 이번 달과 전월 모두 랜딩 <b data-draw="const" data-key="MOVER_L">—</b>명 이상이고, 랜딩 기준 청약 전환율이 <b data-draw="const" data-key="MOVER_CHG">—</b> 이상 변한 세그먼트</dd>
+        <dt>데이터 정리</dt><dd>일자·상품군·상품·채널·중분류·세부채널이 같은 행이 여러 번 있으면 파일에서 뒤에 있는 행만 씁니다. 일자를 읽지 못한 행은 뺍니다.</dd>
+        <dt>기간과 비교</dt><dd>퍼널 진단·세그먼트 상세는 시작일~종료일로 기간을 정합니다. 구간이 하루, 월~일 한 주, 달력 한 달(이번 달은 1일~기준일)과 정확히 맞으면 일·주·월 파일 값을 그대로 써서 유저수가 그 기간의 고유 유저수이고, 비교는 바로 앞 기간 전체(전일·전주·전월)입니다. 그 밖의 구간은 일 파일을 더하므로 유저수는 날짜별 합(같은 사람 중복 포함)이고, 비교는 바로 앞의 같은 길이 구간입니다. 요약 탭은 월 파일로 이번 달(기준일까지)을 전월 전체와 비교합니다.</dd>
+        <dt>상품군 분류</dt><dd>같은 상품명이 보장성과 미니 양쪽에 있으면 랜딩 유저가 더 많은 상품군으로 그 상품의 모든 행을 옮겨 셉니다(예: 정기(순수보장)·암보험(순수보장)의 미니 랜딩 행은 보장성으로 셈). 상품명이 빈 행은 ‘(상품명 없음)’으로 표시합니다.</dd>
+        <dt>보장성 GSM</dt><dd>GSM(하이브리드·URL 발송)은 상담을 거쳐 들어오는 채널이라 랜딩 대비 완료율이 다른 채널보다 훨씬 높고, 한 사람이 여러 건을 청약하기도 합니다. 그래서 보장성 GSM은 청약 건수와 월P에는 포함하고, 상품랜딩 방문수·단계별 유저 수·전환율에서는 뺍니다. 채널을 GSM으로 고르거나 채널별 행으로 볼 때는 GSM 자체 수치를 그대로 보여 줍니다. 미니의 GSM은 그대로 포함합니다.</dd>
+        <dt>무료미니</dt><dd>무료로 바로 가입되는 상품이라 랜딩 대비 완료율이 다른 미니 상품과 성격이 다릅니다. 그래서 무료미니는 미니 청약 건수와 월P에는 포함하고, 상품랜딩 방문수·단계별 유저 수·전환율에서는 뺍니다. 상품을 무료미니로 고르거나 상품별 행으로 볼 때는 무료미니 자체 수치를 그대로 보여 줍니다.</dd>
+        <dt>채널 구분</dt><dd>랜딩 시점 유입 소스 기준. 앱(내부광고)·디광·오가닉·제휴·GSM·기타로 나눕니다. 중분류(BS·SA·DA)가 있는 채널은 중분류를 거쳐 세부채널로 펼칩니다. 같은 이름의 중분류·세부채널(예: DA, 기타, 메인팝업)도 채널별로 따로 셉니다. 세부채널이 빈 행은 ‘(미지정)’으로 표시합니다.</dd>
       </dl>
     </div>
     <div class="fn-section fn-card">
       <h2 class="fn-h2">활동 기록</h2>
       <dl>
-        <dt>활동유형</dt><dd>메시지, UI, 내부광고채널1~4, 기타. 내부광고채널 번호별 지면 이름.</dd>
-        <dt>적용 범위</dt><dd>상품군·상품·채널·세부채널 칸이 비어 있으면 전체에 적용된 활동으로 봅니다. 채워진 칸이 현재 필터와 다르면 목록에서 빠집니다.</dd>
+        <dt>활동유형</dt><dd>활동 파일의 활동유형 값을 씁니다(예: 내부광고 팝업, 신상품, UI 변경, 안내장). ‘안내장: T309’처럼 콜론(:) 앞이 같으면 같은 유형으로 묶어 같은 색·같은 필터로 다룹니다. 목록에는 원래 값이 그대로 보입니다. 적용 범위 규칙은 아래와 같습니다.</dd>
+        <dt>적용 범위</dt><dd>상품이 ‘공통’인 활동은 어떤 필터에서도 차트와 목록에 표시합니다. 그 밖의 활동은 빈 칸이나 ‘공통’인 칸을 그 항목 전체로 보고, 채워진 칸이 현재 필터와 다르면 빠집니다.</dd>
         <dt>기간</dt><dd>시작일과 종료일 사이에 보는 범위와 하루라도 겹치면 표시합니다. 하루짜리 활동은 종료일을 시작일과 같게 적습니다.</dd>
-        <dt>이미지</dt><dd>UI 캡처는 대시보드에 올린 이미지 파일의 주소로 연결합니다.</dd>
+        <dt>이미지</dt><dd>활동 파일의 이미지 경로(파일명 또는 https 주소)를 씁니다. 썸네일이나 ‘이미지 열기’를 누르면 페이지 안 레이어로 크게 보여 줍니다.</dd>
       </dl>
     </div>
   </section>
 </div>
 <script>(() => {
-const funnelLoader = {
-  description: '엑셀에서 CSV UTF-8로 저장한 파일을 읽습니다. 따옴표 칸, 천 단위 쉼표, 여러 날짜 표기를 정리하고 빈 숫자 칸은 0으로, 지표가 모두 0인 행은 뺍니다.',
-  fn: ({ answer }) => {
+// 퍼널 파일은 일·주·월 세 가지를 같은 열 구성으로 받습니다. 일자 열은 그 기간의 시작일입니다.
+// 주: 월~일 달력 주 → 그 주 월요일로 맞춤 / 월: 그 달 1일로 맞춤(2026-11, 202611, 2026년 11월도 받음)
+const makeFunnelLoader = (unit) => ({
+  description: `퍼널 ${{ day: '일', week: '주', month: '월' }[unit]} 파일(UTF-8 또는 엑셀 기본 CP949)을 읽습니다. 열 이름 상품명→상품, 월p→월P로 맞추고, 같은 상품명이 두 상품군에 있으면 랜딩이 많은 상품군으로 행을 옮기고, 여러 날짜 표기와 따옴표 칸, 천 단위 쉼표를 정리하고 빈 숫자 칸은 0으로, 지표가 모두 0인 행은 뺍니다.`,
+  fn: ({ answer, path }) => {
+    const FILE = String(path || `funnel_${unit}.csv`).split('/').pop();
     const text = String(answer).replace(/^\uFEFF/, '');
     const out = [];
     let row = [], cell = '', q = false;
@@ -368,17 +421,47 @@ const funnelLoader = {
       else cell += ch;
     }
     if (cell || row.length) { row.push(cell); out.push(row); }
-    const columns = out[0].map((c) => c.trim());
+    // 열 이름: 한글 이름과 DB 컬럼 이름(std_ymd, prdgr …)을 모두 받습니다.
+    const ALIAS = {
+      상품명: '상품', 월p: '월P', 월p_원: '월P',
+      std_ymd: '일자', 기간: '일자', 주차시작일: '일자', std_wk: '일자', std_yymm: '일자', 주차: '일자', 월: '일자',
+      prdgr: '상품군', good_nm: '상품', chnn: '채널', chnn_mdcl: '채널중분류', chnn_deta: '세부채널',
+      good_vstr_cstcn: '랜딩유저수', pln_vstr_cstcn: '설계진입유저수', suco_vstr_cstcn: '청약진입유저수', suco_cpl_cstcn: '청약완료유저수',
+      suco_ccn: '청약건수', mm_prm: '월P',
+    };
+    // 일자로 쓸 수 있는 열이 여럿이면 이 순서로 하나만 씁니다(std_ymd = 그 기간의 마지막 날 → 아래에서 시작일로 바꿈).
+    const DATE_PRI = ['일자', 'std_ymd', '기간', '주차시작일', 'std_wk', 'std_yymm', '주차', '월'];
+    const raw = out[0].map((c) => c.trim().replace(/^\uFEFF/, ''));
+    const dateCol = DATE_PRI.find((k) => raw.some((c) => c === k || c.toLowerCase() === k));
+    const columns = raw.map((c) => { const k = ALIAS[c] || ALIAS[c.toLowerCase()] || c; return k === '일자' && c !== dateCol && c.toLowerCase() !== dateCol ? `_${c}` : k; });
+    const need = ['일자', '상품군', '상품', '채널', '랜딩유저수', '설계진입유저수', '청약진입유저수', '청약완료유저수', '청약건수', '월P'];
+    const miss = need.filter((k) => !columns.includes(k));
+    if (miss.length) throw new Error(`${FILE}에 필요한 열이 없습니다: ${miss.join(', ')}. 첫 줄의 열 이름을 확인해 주세요.`);
     const nums = ['랜딩유저수', '설계진입유저수', '청약진입유저수', '청약완료유저수', '청약건수', '월P'];
     const pad = (n) => String(n).padStart(2, '0');
     const day = (v) => {
       const s = String(v).trim();
       let m = s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
       if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+      m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+      if (m) return `${m[1]}-${m[2]}-${m[3]}`;
       m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
       if (m) return `${m[3]}-${pad(m[1])}-${pad(m[2])}`;
       if (/^\d{5}$/.test(s)) return new Date(Date.UTC(1899, 11, 30) + Number(s) * 864e5).toISOString().slice(0, 10);
+      // 주 파일 std_wk: 251229~260104 → 앞 날짜
+      m = s.match(/^(\d{2})(\d{2})(\d{2})\s*~/);
+      if (m) return `20${m[1]}-${m[2]}-${m[3]}`;
+      // 월 파일: 2026-11, 2026.11, 202611, 2026년 11월
+      m = s.match(/^(\d{4})\s*(?:[-./]|년)?\s*(\d{1,2})\s*월?$/);
+      if (m && unit === 'month') return `${m[1]}-${pad(m[2])}-01`;
       return s;
+    };
+    // 기간 시작일로 맞춥니다: 주는 그 주 월요일, 월은 1일.
+    const startOf = (d) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || unit === 'day') return d;
+      if (unit === 'month') return d.slice(0, 8) + '01';
+      const t = Date.parse(d + 'T00:00:00Z'), wd = (new Date(t).getUTCDay() + 6) % 7;
+      return new Date(t - wd * 864e5).toISOString().slice(0, 10);
     };
     const num = (v) => { const n = Number(String(v ?? '').replace(/[,\s원]/g, '')); return Number.isFinite(n) ? n : 0; };
     const rows = [];
@@ -386,16 +469,76 @@ const funnelLoader = {
       const o = {};
       columns.forEach((k, i) => { o[k] = nums.includes(k) ? num(r[i]) : (r[i] ?? '').trim(); });
       if (!o.일자) continue;
-      o.일자 = day(o.일자);
+      o.일자 = startOf(day(o.일자));
       if (nums.every((k) => !o[k])) continue;
+      if (!o.세부채널) o.세부채널 = '(미지정)';
+      if (!o.상품) o.상품 = '(상품명 없음)';
+      // 같은 이름의 중분류·세부채널이 여러 채널에 있으므로 채널을 붙인 키로 묶습니다.
+      o.채널세부 = `${o.채널}|${o.채널중분류 || ''}|${o.세부채널}`;
+      o.채널중 = o.채널중분류 ? `${o.채널}|${o.채널중분류}` : '';
       rows.push(o);
     }
+    // 일자를 읽지 못한 행은 빼고, 같은 일자·상품군·상품·채널·중분류·세부채널 행이 여러 번 있으면 마지막 행만 씁니다.
+    const uniq = new Map();
+    let badN = 0, badEx = '';
+    for (const r of rows) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(r.일자)) { badN++; badEx = badEx || r.일자; continue; }
+      uniq.set([r.일자, r.상품군, r.상품, r.채널, r.채널중분류 || '', r.세부채널].join('|'), r);
+    }
+    if (badN) console.warn(`${FILE}: 날짜를 읽지 못한 ${badN}행을 뺐습니다. 예: ${badEx}`);
+    if (uniq.size < rows.length - badN) console.warn(`${FILE}: 중복 행 ${rows.length - badN - uniq.size}개는 마지막 행만 썼습니다.`);
+    rows.length = 0;
+    for (const r of uniq.values()) rows.push(r);
+    if (!rows.length) throw new Error(`${FILE}에서 읽을 수 있는 행이 없습니다. 일자 형식(예: 20261001, 2026-10-01${unit === 'month' ? ', 2026-10' : ''})을 확인해 주세요.`);
+    // 같은 상품명이 두 상품군에 있으면 랜딩 유저가 더 많은 상품군으로 모든 행을 옮깁니다.
+    // (예: 정기(순수보장)·암보험(순수보장) 등 보장성 상품이 미니 랜딩에도 소량 잡힌 경우)
+    const land = new Map();
+    for (const r of rows) {
+      if (!land.has(r.상품)) land.set(r.상품, new Map());
+      const m = land.get(r.상품);
+      m.set(r.상품군, (m.get(r.상품군) ?? 0) + r.랜딩유저수);
+    }
+    const home = new Map([...land].map(([p, m]) => [p, [...m].sort((a, b) => b[1] - a[1])[0][0]]));
+    for (const r of rows) { const g = home.get(r.상품); if (g && r.상품군 !== g) { r.원래상품군 = r.상품군; r.상품군 = g; } }
     return { columns, rows };
   },
+});
+dash.loader('funnel', makeFunnelLoader('day'));
+dash.loader('funnel_week', makeFunnelLoader('week'));
+dash.loader('funnel_month', makeFunnelLoader('month'));
+
+// 주·월 파일이 없으면 일 파일을 주(월~일)·월로 합쳐 대신 씁니다. 이때 유저수는 날짜별 합이라 같은 사람이 중복으로 들어갑니다.
+// 상품군은 일 파일 기준(랜딩이 많은 쪽)으로 맞춥니다.
+const rollup = (day, given, unit) => {
+  const home = new Map();
+  for (const r of day) home.set(r.상품, r.상품군);
+  if (given) {
+    for (const r of given) { const g = home.get(r.상품); if (g && r.상품군 !== g) { r.원래상품군 = r.원래상품군 || r.상품군; r.상품군 = g; } }
+    given.derived = false;
+    return given;
+  }
+  const keyOf = (d) => {
+    if (unit === 'month') return d.slice(0, 8) + '01';
+    const t = Date.parse(d + 'T00:00:00Z'), wd = (new Date(t).getUTCDay() + 6) % 7;
+    return new Date(t - wd * 864e5).toISOString().slice(0, 10);
+  };
+  const nums = ['랜딩유저수', '설계진입유저수', '청약진입유저수', '청약완료유저수', '청약건수', '월P'];
+  const acc = new Map();
+  for (const r of day) {
+    const 일자 = keyOf(r.일자);
+    const k = [일자, r.상품군, r.상품, r.채널, r.채널중분류 || '', r.세부채널].join('|');
+    let o = acc.get(k);
+    if (!o) { o = { ...r, 일자 }; for (const n of nums) o[n] = 0; acc.set(k, o); }
+    for (const n of nums) o[n] += r[n];
+  }
+  const out = [...acc.values()];
+  out.derived = true;
+  return out;
 };
-dash.loader('funnel', funnelLoader);
+dash.calc('fweek', { inputs: ['funnel', 'funnel_week'], title: '퍼널 주 데이터', description: '주 파일(월~일). 없으면 일 파일을 주로 합침', fn: (day, wk) => rollup(day, wk, 'week') });
+dash.calc('fmonth', { inputs: ['funnel', 'funnel_month'], title: '퍼널 월 데이터', description: '월 파일. 없으면 일 파일을 월로 합침', fn: (day, mo) => rollup(day, mo, 'month') });
 dash.loader('targets', {
-  description: '엑셀에서 CSV UTF-8로 저장한 목표 파일을 읽습니다. 월 표기를 YYYY-MM으로 맞추고 빈 목표는 0으로 둡니다.',
+  description: '목표 파일을 읽습니다. “2026년 10월” 같은 월 표기를 YYYY-MM으로 맞추고 빈 목표는 0으로 둡니다. 같은 월·상품군 행이 여러 번 있으면 마지막 행만 씁니다.',
   fn: ({ answer }) => {
     const text = String(answer).replace(/^\uFEFF/, '');
     const out = [];
@@ -413,19 +556,22 @@ dash.loader('targets', {
     const pad = (n) => String(n).padStart(2, '0');
     const month = (v) => {
       const s = String(v).trim();
-      const m = s.match(/^(\d{4})[-./](\d{1,2})/);
+      const m = s.match(/^(\d{4})\s*(?:[-./]|년)\s*(\d{1,2})/);
       if (m) return `${m[1]}-${pad(m[2])}`;
       if (/^\d{5}$/.test(s)) return new Date(Date.UTC(1899, 11, 30) + Number(s) * 864e5).toISOString().slice(0, 7);
       return s;
     };
     const num = (v) => { const n = Number(String(v ?? '').replace(/[,\s원]/g, '')); return Number.isFinite(n) ? n : 0; };
+    const tmiss = ['월', '상품군', '청약건수목표', '월P목표'].filter((k) => !columns.includes(k));
+    if (tmiss.length) throw new Error(`targets.csv에 필요한 열이 없습니다: ${tmiss.join(', ')}.`);
     const rows = out.slice(1).filter((r) => (r[0] ?? '').trim()).map((r) => {
       const o = {};
       columns.forEach((k, i) => { o[k] = k === '청약건수목표' || k === '월P목표' ? num(r[i]) : (r[i] ?? '').trim(); });
       o.월 = month(o.월);
       return o;
     });
-    return { columns, rows };
+    const last = new Map(rows.map((o) => [o.월 + '|' + o.상품군, o]));
+    return { columns, rows: rows.filter((o) => last.get(o.월 + '|' + o.상품군) === o) };
   },
 });
 dash.loader('activities', {
@@ -446,7 +592,7 @@ dash.loader('activities', {
       } else cell += ch;
     }
     if (cell || row.length) { row.push(cell); out.push(row); }
-    const columns = out[0].map((s) => s.trim());
+    const columns = out[0].map((s) => { const k = s.trim(); return k === '이미지 경로' || k === '이미지경로' ? '이미지' : k; });
     const pad = (n) => String(n).padStart(2, '0');
     const day = (v) => {
       const t = String(v).trim();
@@ -455,42 +601,68 @@ dash.loader('activities', {
       if (/^\d{5}$/.test(t)) return new Date(Date.UTC(1899, 11, 30) + Number(t) * 864e5).toISOString().slice(0, 10);
       return t;
     };
+    const amiss = ['활동ID', '시작일', '제목'].filter((k) => !columns.includes(k));
+    if (amiss.length) throw new Error(`activities.csv에 필요한 열이 없습니다: ${amiss.join(', ')}.`);
     const rows = out.slice(1).filter((r) => r.some((c) => c.trim())).map((r) => Object.fromEntries(columns.map((k, i) => [k, (r[i] ?? '').trim()])))
-      .filter((o) => o.시작일 || o.제목).map((o) => ({ ...o, 시작일: day(o.시작일), 종료일: o.종료일 ? day(o.종료일) : '' }));
+      .filter((o) => o.시작일 || o.제목).map((o) => ({ ...o, 시작일: day(o.시작일), 종료일: o.종료일 ? day(o.종료일) : '' }))
+      .map((o) => {
+        o.공통필드 = ['상품군', '상품', '채널', '세부채널'].filter((k) => o[k] === '공통');
+        o.공통 = o.상품 === '공통'; // 상품이 ‘공통’인 활동만 어떤 필터에서도 표시
+        for (const k of o.공통필드) o[k] = '';
+        return o;
+      });
     return { columns, rows };
   },
 });
 
+// 무료미니: 청약 건수·월P에는 넣고, 방문수·단계별 유저 수·전환율에서는 뺍니다(보장성 GSM과 같은 방식).
+function isFreeMini(name) { return /^무료\s*미니(보험)?$/.test(String(name || '').trim()); }
+// 전환율 계산에서 빼는 행의 종류: 'gsm'(보장성 GSM) | 'free'(무료미니) | null
+function rateExKind(r) { return r.채널 === 'GSM' && r.상품군 === '보장성' ? 'gsm' : isFreeMini(r.상품) ? 'free' : null; }
+
 dash.calc('period', {
   inputs: ['funnel'],
   title: '이번 달 기간',
-  description: '데이터의 마지막 일자를 기준일로, 그 달 1일부터와 전월 같은 날짜 구간을 정합니다.',
+  description: '데이터의 마지막 일자를 기준일로, 그 달 1일부터와 전월 같은 날짜 구간을 정합니다. 마지막 날의 랜딩이 직전 7일 중앙값의 20%에도 못 미치면 아직 덜 들어온 날로 보고 그 전날을 기준일로 씁니다.',
   fn: (funnel) => {
-    const end = funnel.reduce((m, r) => (r.일자 > m ? r.일자 : m), '');
+    const byDay = new Map();
+    for (const r of funnel) byDay.set(r.일자, (byDay.get(r.일자) ?? 0) + r.랜딩유저수);
+    const days = [...byDay.keys()].sort();
+    const skipped = [];
+    while (days.length > 8 && skipped.length < 3) {
+      const last = days[days.length - 1];
+      const prev = days.slice(-8, -1).map((d) => byDay.get(d)).sort((a, b) => a - b);
+      if (byDay.get(last) >= prev[3] * 0.2) break;
+      skipped.unshift(last); days.pop();
+    }
+    const end = days[days.length - 1];
     const y = +end.slice(0, 4), m = +end.slice(5, 7), day = +end.slice(8, 10);
     const pad = (n) => String(n).padStart(2, '0');
     const py = m === 1 ? y - 1 : y, pm = m === 1 ? 12 : m - 1;
     const pDim = new Date(Date.UTC(py, pm, 0)).getUTCDate();
     return [{
-      기준일: end, 기간시작: `${end.slice(0, 7)}-01`,
+      기준일: end, 기간시작: `${end.slice(0, 7)}-01`, 월키: `${end.slice(0, 7)}-01`, 전월키: `${py}-${pad(pm)}-01`, 전월말: `${py}-${pad(pm)}-${pad(pDim)}`,
       전월시작: `${py}-${pad(pm)}-01`, 전월종료: `${py}-${pad(pm)}-${pad(Math.min(day, pDim))}`,
       월: end.slice(0, 7), 경과일수: day, 월일수: new Date(Date.UTC(y, m, 0)).getUTCDate(),
+      제외일: skipped, 제외안내: skipped.length ? `${skipped.map((d) => `${+d.slice(5, 7)}/${+d.slice(8)}`).join(', ')} 데이터는 랜딩 ${skipped.map((d) => d3.format(',')(byDay.get(d))).join(', ')}명뿐이라 덜 들어온 날로 보고 집계에서 뺐습니다` : '',
     }];
   },
 });
 
 dash.calc('kpi', {
-  inputs: ['funnel', 'targets', 'period'],
+  inputs: ['fmonth', 'targets', 'period'],
   title: '이번 달 KPI (상품군별)',
-  description: '이번 달 실적, 전월 동기간 대비 증감, 경과 일수로 환산한 월말 예상 목표 달성률',
+  description: '월 데이터 기준. 이번 달(기준일까지 누적) 실적, 증감(청약 건수·월P는 월말 예상 ÷ 전월 실적, 전환율·방문수는 기준일까지 누적 vs 전월 전체), 경과 일수로 환산한 월말 예상 목표 달성률. 보장성 GSM과 무료미니는 청약 건수·월P에는 넣고 방문수·전환율에서는 뺍니다.',
   fn: (funnel, targets, period) => {
     const p = period[0];
     const agg = {};
     for (const r of funnel) {
-      const k = r.일자 >= p.기간시작 && r.일자 <= p.기준일 ? 'c' : r.일자 >= p.전월시작 && r.일자 <= p.전월종료 ? 'p' : null;
+      const k = r.일자 === p.월키 ? 'c' : r.일자 === p.전월키 ? 'p' : null;
       if (!k) continue;
       const a = (agg[r.상품군 + k] ??= { L: 0, C: 0, N: 0, P: 0 });
-      a.L += r.랜딩유저수; a.C += r.청약완료유저수; a.N += r.청약건수; a.P += r.월P;
+      a.N += r.청약건수; a.P += r.월P;
+      if (rateExKind(r)) continue; // 보장성 GSM·무료미니는 전환율·방문수에서 제외
+      a.L += r.랜딩유저수; a.C += r.청약완료유저수;
     }
     const pace = p.월일수 / p.경과일수;
     return ['보장성', '미니'].map((g) => {
@@ -500,8 +672,8 @@ dash.calc('kpi', {
       const tN = ts.reduce((s, x) => s + x.청약건수목표, 0), tP = ts.reduce((s, x) => s + x.월P목표, 0);
       return {
         상품군: g,
-        청약건수: c.N, 청약건수_증감률: q.N ? c.N / q.N - 1 : null, 청약건수_예상달성률: tN ? (c.N * pace) / tN : null,
-        월P_천원: Math.round(c.P / 1e3), 월P_증감률: q.P ? c.P / q.P - 1 : null, 월P_예상달성률: tP ? (c.P * pace) / tP : null,
+        청약건수: c.N, 청약건수_월말예상: Math.round(c.N * pace), 청약건수_증감률: q.N ? (c.N * pace) / q.N - 1 : null, 청약건수_예상달성률: tN ? (c.N * pace) / tN : null,
+        월P: Math.round(c.P), 월P_월말예상: Math.round(c.P * pace), 월P_증감률: q.P ? (c.P * pace) / q.P - 1 : null, 월P_예상달성률: tP ? (c.P * pace) / tP : null,
         랜딩기준전환율: c.L ? c.C / c.L : null, 랜딩기준전환율_증감: c.L && q.L ? c.C / c.L - q.C / q.L : null,
         랜딩유저수: c.L, 랜딩유저수_증감률: q.L ? c.L / q.L - 1 : null,
       };
@@ -531,7 +703,7 @@ dash.calc('pacing', {
         const day = `${p.월}-${String(d).padStart(2, '0')}`;
         cum += daily[g + '|' + day] ?? 0;
         cumP += dailyP[g + '|' + day] ?? 0;
-        out.push({ 키: `${g}|${day}`, 상품군: g, 일자: day, 누적청약건수: cum, 목표페이스: t ? Math.round((t.청약건수목표 * d) / p.월일수) : null, 월목표: t ? t.청약건수목표 : null, 누적월P_천원: Math.round(cumP / 1e3), 월P목표페이스_천원: t && t.월P목표 ? Math.round((t.월P목표 * d) / p.월일수 / 1e3) : null, 월P목표_천원: t && t.월P목표 ? Math.round(t.월P목표 / 1e3) : null });
+        out.push({ 키: `${g}|${day}`, 상품군: g, 일자: day, 누적청약건수: cum, 목표페이스: t ? Math.round((t.청약건수목표 * d) / p.월일수) : null, 월목표: t ? t.청약건수목표 : null, 누적월P: Math.round(cumP), 월P목표페이스: t && t.월P목표 ? Math.round((t.월P목표 * d) / p.월일수) : null, 월P목표: t && t.월P목표 ? Math.round(t.월P목표) : null });
       }
     }
     return out;
@@ -539,21 +711,24 @@ dash.calc('pacing', {
 });
 
 dash.calc('mix', {
-  inputs: ['funnel', 'period'],
+  inputs: ['fmonth', 'period'],
   title: '채널별 청약 건수 비중',
-  description: '상품군(전체 포함)별로 채널이 차지하는 청약 건수 비중, 이번 달과 전월 동기간',
+  description: '월 데이터 기준. 상품군(전체 포함)별로 채널이 차지하는 청약 건수 비중, 이번 달과 전월',
   fn: (funnel, period) => {
     const p = period[0];
     const n = {};
     const add = (k, v) => { n[k] = (n[k] ?? 0) + v; };
     for (const r of funnel) {
-      const k = r.일자 >= p.기간시작 && r.일자 <= p.기준일 ? 'c' : r.일자 >= p.전월시작 && r.일자 <= p.전월종료 ? 'p' : null;
+      const k = r.일자 === p.월키 ? 'c' : r.일자 === p.전월키 ? 'p' : null;
       if (!k) continue;
       for (const g of ['전체', r.상품군]) { add(`${g}|${r.채널}|${k}`, r.청약건수); add(`${g}||${k}`, r.청약건수); }
     }
     const out = [];
+    const pref = ['앱', '디광', '오가닉', '제휴', 'GSM', '기타'];
+    const found = [...new Set(funnel.map((r) => r.채널))];
+    const chans = [...pref.filter((c) => found.includes(c)), ...found.filter((c) => !pref.includes(c)).sort()];
     for (const g of ['전체', '보장성', '미니']) {
-      for (const ch of ['앱', '디광', '오가닉', '제휴', 'GSM']) {
+      for (const ch of chans) {
         const c = n[`${g}|${ch}|c`] ?? 0, q = n[`${g}|${ch}|p`] ?? 0;
         const tc = n[`${g}||c`] ?? 0, tq = n[`${g}||p`] ?? 0;
         out.push({ 키: `${g}|${ch}`, 상품군: g, 채널: ch, 청약건수: c, 청약건수_전월: q, 비중: tc ? c / tc : null, 비중_전월: tq ? q / tq : null });
@@ -564,21 +739,24 @@ dash.calc('mix', {
 });
 
 dash.calc('movers', {
-  inputs: ['funnel', 'period'],
+  inputs: ['fmonth', 'period'],
   title: '전환율 변동 세그먼트',
-  description: '상품 × 채널 중 두 기간 모두 랜딩 300명 이상이고 랜딩 기준 청약 전환율이 20% 이상 변한 세그먼트',
+  description: '월 데이터 기준. 상품 × 채널 중 이번 달과 전월 모두 랜딩 300명 이상이고 랜딩 기준 청약 전환율이 20% 이상 변한 세그먼트',
   fn: (funnel, period) => {
     const p = period[0];
     const a = {};
+    const land = {};
+    for (const r of funnel) land[r.상품] = { ...(land[r.상품] || {}), [r.상품군]: ((land[r.상품] || {})[r.상품군] || 0) + r.랜딩유저수 };
+    const groupOf = (pr) => Object.entries(land[pr] || {}).sort((x, y) => y[1] - x[1])[0]?.[0];
     for (const r of funnel) {
-      const k = r.일자 >= p.기간시작 && r.일자 <= p.기준일 ? 'c' : r.일자 >= p.전월시작 && r.일자 <= p.전월종료 ? 'p' : null;
+      const k = r.일자 === p.월키 ? 'c' : r.일자 === p.전월키 ? 'p' : null;
       if (!k) continue;
-      const s = (a[`${r.상품} · ${r.채널}`] ??= { 상품군: r.상품군, Lc: 0, Cc: 0, Lp: 0, Cp: 0 });
+      const s = (a[`${r.상품} · ${r.채널}`] ??= { 상품군: groupOf(r.상품), 상품: r.상품, 채널: r.채널, Lc: 0, Cc: 0, Lp: 0, Cp: 0 });
       s['L' + k] += r.랜딩유저수; s['C' + k] += r.청약완료유저수;
     }
     return Object.entries(a)
       .filter(([, s]) => s.Lc >= 300 && s.Lp >= 300 && s.Cp > 0)
-      .map(([seg, s]) => ({ 세그먼트: seg, 상품군: s.상품군, 랜딩유저수: s.Lc, 랜딩기준전환율: s.Cc / s.Lc, 랜딩기준전환율_전월: s.Cp / s.Lp, 변화율: (s.Cc / s.Lc) / (s.Cp / s.Lp) - 1 }))
+      .map(([seg, s]) => ({ 세그먼트: seg, 상품군: s.상품군, 상품: s.상품, 채널: s.채널, 랜딩유저수: s.Lc, 랜딩기준전환율: s.Cc / s.Lc, 랜딩기준전환율_전월: s.Cp / s.Lp, 변화율: (s.Cc / s.Lc) / (s.Cp / s.Lp) - 1 }))
       .filter((s) => Math.abs(s.변화율) >= 0.2)
       .sort((x, y) => Math.abs(y.변화율) - Math.abs(x.변화율));
   },
@@ -586,18 +764,23 @@ dash.calc('movers', {
 
 const F = (window.FN = window.FN || {});
 F.CONST = { MIN: 100, MOVER_L: 300, MOVER_CHG: 0.2 };
-F.GROUPS = ['보장성', '미니'];
-F.CHANNELS = ['앱', '디광', '오가닉', '제휴', 'GSM'];
+// 표시 순서. 데이터에 다른 상품군·채널이 있으면 뒤에 붙여 보여 줍니다.
+F.GROUP_ORDER = ['보장성', '미니'];
+F.CHANNEL_ORDER = ['앱', '디광', '오가닉', '제휴', 'GSM', '기타'];
+F.ordered = (pref, found) => [...pref.filter((x) => found.includes(x)), ...found.filter((x) => !pref.includes(x)).sort((a, b) => a.localeCompare(b, 'ko'))];
+Object.defineProperty(F, 'GROUPS', { get: () => (F.rowsOf() ? F.memo('groups', (rows) => F.ordered(F.GROUP_ORDER, [...new Set(rows.map((r) => r.상품군))])) : F.GROUP_ORDER) });
+Object.defineProperty(F, 'CHANNELS', { get: () => (F.rowsOf() ? F.memo('channels', (rows) => F.ordered(F.CHANNEL_ORDER, [...new Set(rows.map((r) => r.채널))])) : F.CHANNEL_ORDER) });
 F.fmt = {
   count: (v) => d3.format(',')(Math.round(v)),
-  pct: (v) => d3.format('.1%')(v),
+  pct: (v) => (Math.abs(v) < 0.01 && v !== 0 ? d3.format('.2%')(v) : d3.format('.1%')(v)),
   pct0: (v) => d3.format('.0%')(v),
   chg: (v) => (v > 0 ? '+' : '') + d3.format('.1%')(v),
-  pp: (v) => (v > 0 ? '+' : '') + (v * 100).toFixed(1) + '%p',
+  pp: (v) => { const x = v * 100, a = Math.abs(x); return (x > 0 ? '+' : '') + (a === 0 ? '0.0' : a < 0.01 ? x.toFixed(3) : a < 1 ? x.toFixed(2) : x.toFixed(1)).replace('-', '−') + '%p'; },
   chun: (v) => d3.format(',')(Math.round(v)) + '천원',
-  won: (v) => d3.format(',')(Math.round(v / 1e3)) + '천원',
+  won: (v) => d3.format(',')(Math.round(v)) + '원',
   raw: (v) => String(v),
 };
+F.axisPct = (lo, hi, n = 5) => { const step = d3.tickStep(lo, hi, n) * 100; return d3.format(`.${Math.min(3, d3.precisionFixed(step))}%`); };
 F.pad = (n) => String(n).padStart(2, '0');
 F.shiftMonth = (s, k) => {
   let y = +s.slice(0, 4), m = +s.slice(5, 7) + k;
@@ -608,59 +791,164 @@ F.shiftMonth = (s, k) => {
   return `${y}-${F.pad(m)}-${F.pad(Math.min(d, dim))}`;
 };
 F.period = () => { const g = dash.data('period'); return g.status === 'ok' ? g.data[0] : null; };
-F.rowsOf = () => { const g = dash.data('funnel'); return g.status === 'ok' ? g.data : null; };
-F.ready = () => !!(F.rowsOf() && F.period());
+// 단위별 퍼널 행: day = 일 파일, week = 주 파일(월~일), month = 월 파일. 행의 일자는 그 기간의 시작일입니다.
+F.rowsOf = (unit = 'day') => { const g = dash.data({ day: 'funnel', week: 'fweek', month: 'fmonth' }[unit] || 'funnel'); return g.status === 'ok' ? g.data : null; };
+F.ready = () => !!(F.rowsOf() && F.rowsOf('week') && F.rowsOf('month') && F.period());
+F.UNITS = { day: '일', week: '주', month: '월' };
+F.addDays = (d, k) => F.iso(new Date(Date.parse(d + 'T00:00:00Z') + k * 864e5));
+F.keyOf = (unit, d) => {
+  if (unit === 'month') return d.slice(0, 8) + '01';
+  if (unit === 'week') { const wd = (new Date(Date.parse(d + 'T00:00:00Z')).getUTCDay() + 6) % 7; return F.addDays(d, -wd); }
+  return d;
+};
+F.prevKey = (unit, k) => (unit === 'month' ? F.shiftMonth(k, -1) : F.addDays(k, unit === 'week' ? -7 : -1));
+F.endOf = (unit, k) => (unit === 'month' ? F.iso(new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0))) : unit === 'week' ? F.addDays(k, 6) : k);
+F.md = (d) => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`;
+F.periodLabel = (unit, k, cap) => {
+  const e = F.endOf(unit, k), open = cap && e > cap, to = open ? cap : e;
+  if (unit === 'month') return `${k.slice(0, 4)}년 ${+k.slice(5, 7)}월${open ? ` (${F.md(to)}까지)` : ''}`;
+  if (unit === 'week') return `${F.md(k)}~${F.md(e)}${open ? ` (${F.md(to)}까지)` : ''}`;
+  return `${k.slice(0, 4)}.${F.md(k).replace('/', '.')} (${'일월화수목금토'[new Date(Date.parse(k + 'T00:00:00Z')).getUTCDay()]})`;
+};
+// 그 단위 파일에 있는 가장 최근 기간(기준일 이후는 제외). 주 파일이 완료된 주까지만 있으면 진행 중인 주는 쓰지 않습니다.
+F.lastKey = (unit) => F.memo(`lastKey|${unit}`, () => {
+  const cap = F.period().기준일, want = F.keyOf(unit, cap);
+  let mx = '';
+  for (const r of F.rowsOf(unit) || []) if (r.일자 <= want && r.일자 > mx) mx = r.일자;
+  return mx || want;
+});
+F.cmpWord = (unit) => ({ day: '전일', week: '전주', month: '전월' }[unit] || '직전 기간');
+// 보는 기간: 시작일~종료일(start, end). 기본은 이번 달 1일~기준일.
+// 구간이 하루, 월~일 한 주, 달력 월(이번 달은 1일~기준일)과 정확히 맞으면 그 단위 파일(고유 유저)을 쓰고,
+// 아니면 일 파일을 더합니다(unit 'range': 유저수는 날짜별 합이라 중복 포함).
+// 비교: 일·주·월은 바로 앞 기간 전체(전일·전주·전월), 임의 구간은 바로 앞의 같은 길이 구간.
+F.keySet = (unit) => F.memo(`keys|${unit}`, () => new Set((F.rowsOf(unit) || []).map((r) => r.일자)));
+F.days = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
 F.state = () => {
   const p = dash.params(), per = F.period();
+  const cap = per ? per.기준일 : '';
+  const okD = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
+  let start = okD(p.start) ? p.start : '', end = okD(p.end) ? p.end : '';
+  if (!start && !end && cap && F.rowsOf('month')) { start = F.lastKey('month'); const me = F.endOf('month', start); end = me > cap ? cap : me; }
+  if (!start) start = end || cap;
+  if (!end) end = cap || start;
+  if (cap && end > cap) end = cap;
+  if (start > end) [start, end] = [end, start];
+  let unit = 'range', key = '';
+  if (start && F.rowsOf('week') && F.rowsOf('month')) {
+    const mEnd = F.endOf('month', start);
+    if (start === end && F.keySet('day').has(start)) { unit = 'day'; key = start; }
+    else if (start.slice(8) === '01' && start.slice(0, 7) === end.slice(0, 7) && (end === mEnd || end === cap) && F.keySet('month').has(start)) { unit = 'month'; key = start; }
+    else if (F.keyOf('week', start) === start && end === F.addDays(start, 6) && F.keySet('week').has(start)) { unit = 'week'; key = start; }
+  }
+  let pkey = '', ps = '', pe = '';
+  if (unit === 'range') { const n = F.days(start, end) + 1; pe = F.addDays(start, -1); ps = F.addDays(pe, -(n - 1)); }
+  else { pkey = F.prevKey(unit, key); ps = pkey; pe = F.endOf(unit, pkey); }
   return {
-    start: p.start || (per ? per.기간시작 : ''), end: p.end || (per ? per.기준일 : ''),
-    group: p.group || '', product: p.product || '', channel: p.channel || '', subch: p.subch || '',
+    unit, key, start, end, pkey, ps, pe,
+    group: F.list(p.group), product: F.list(p.product), channel: F.list(p.channel), subch: F.list(p.subch),
   };
 };
-F.match = (r, st) => (!st.group || r.상품군 === st.group) && (!st.product || r.상품 === st.product) && (!st.channel || r.채널 === st.channel) && (!st.subch || r.세부채널 === st.subch);
+// 필터 값은 여러 개를 고를 수 있습니다. 같은 항목 안에서는 하나라도 맞으면(또는), 항목끼리는 모두 맞아야(그리고) 합니다.
+// 파라미터에는 JSON 배열로 저장하고, 예전처럼 값 하나만 넘겨도 받습니다.
+F.list = (v) => { if (v == null || v === '') return []; if (Array.isArray(v)) return v; const t = String(v); if (t.startsWith('[')) { try { const a = JSON.parse(t); return Array.isArray(a) ? a.map(String) : []; } catch (e) { return []; } } return [t]; };
+F.enc = (a) => (a && a.length ? JSON.stringify(a) : null);
+F.match = (r, st) => (!st.group.length || st.group.includes(r.상품군)) && (!st.product.length || st.product.includes(r.상품)) && (!st.channel.length || st.channel.includes(r.채널)) && (!st.subch.length || st.subch.includes(r.세부채널));
 F.memo = (key, make) => {
   const rows = F.rowsOf();
   if (F._ref !== rows) { F._ref = rows; F._c = new Map(); }
   if (!F._c.has(key)) F._c.set(key, make(rows));
   return F._c.get(key);
 };
+F.short = (k) => String(k).split('|').pop() || '(미지정)';
 F.zero = () => ({ L: 0, S: 0, A: 0, C: 0, N: 0, P: 0 });
-F.add = (a, r) => { a.L += r.랜딩유저수; a.S += r.설계진입유저수; a.A += r.청약진입유저수; a.C += r.청약완료유저수; a.N += r.청약건수; a.P += r.월P; return a; };
-F.rate = (n, d) => (d >= F.CONST.MIN ? n / d : null);
+// 보장성 GSM(상담 연계 채널)과 무료미니는 청약 건수·월P에는 넣고, 유저 단계 수와 전환율에서는 뺍니다.
+// keep = { gsm, free }: 그 대상만 보는 경우(GSM 채널·무료미니 상품 필터)나 자기 행(채널별 GSM 행·상품별 무료미니 행)에서는 유저도 셉니다.
+F.gsmEx = (r) => rateExKind(r) === 'gsm';
+F.isFree = isFreeMini;
+F.keepOf = (st, dim = '') => {
+  // GSM·무료미니만 골랐을 때는 그 대상의 유저도 셉니다. 다른 값과 섞어 고르면 평소처럼 뺍니다.
+  const k = { gsm: st.channel.length > 0 && st.channel.every((c) => c === 'GSM'), free: st.product.length > 0 && st.product.every(isFreeMini) };
+  if (['채널', '채널세부', '채널중'].includes(dim)) k.gsm = true;
+  if (dim === '상품') k.free = true;
+  return k;
+};
+F.keepGsm = (st) => F.keepOf(st);
+F.add = (a, r, keep) => { const ex = rateExKind(r); if (ex && !(keep && keep[ex])) { a.N += r.청약건수; a.P += r.월P; return a; } a.L += r.랜딩유저수; a.S += r.설계진입유저수; a.A += r.청약진입유저수; a.C += r.청약완료유저수; a.N += r.청약건수; a.P += r.월P; return a; };
+F.rate = (n, d) => (d > 0 ? n / d : null);
 F.rates = (a) => ({ r1: F.rate(a.S, a.L), r2: F.rate(a.A, a.S), r3: F.rate(a.C, a.A), rL: F.rate(a.C, a.L) });
-F.cut = (st, dim) => F.memo(`cut|${dim}|${JSON.stringify(st)}`, (rows) => {
-  const ps = F.shiftMonth(st.start, -1), pe = F.shiftMonth(st.end, -1);
-  const out = { cur: new Map(), prev: new Map(), tc: F.zero(), tp: F.zero(), ps, pe };
+F.cut = (st, dim) => F.memo(`cut|${dim}|${JSON.stringify(st)}`, () => {
+  const range = st.unit === 'range';
+  const rows = F.rowsOf(range ? 'day' : st.unit) || [];
+  const out = { cur: new Map(), prev: new Map(), tc: F.zero(), tp: F.zero(), ps: st.ps, pe: st.pe };
+  const keepT = F.keepOf(st), keepD = F.keepOf(st, dim);
   for (const r of rows) {
     const d = r.일자;
-    const k = d >= st.start && d <= st.end ? 'cur' : d >= ps && d <= pe ? 'prev' : null;
+    const k = range ? (d >= st.start && d <= st.end ? 'cur' : d >= st.ps && d <= st.pe ? 'prev' : null) : d === st.key ? 'cur' : d === st.pkey ? 'prev' : null;
     if (!k || !F.match(r, st)) continue;
-    F.add(k === 'cur' ? out.tc : out.tp, r);
+    F.add(k === 'cur' ? out.tc : out.tp, r, keepT);
     if (dim) {
       const m = out[k];
       if (!m.has(r[dim])) m.set(r[dim], F.zero());
-      F.add(m.get(r[dim]), r);
+      F.add(m.get(r[dim]), r, keepD);
     }
   }
   return out;
 });
 F.parents = () => F.memo('parents', (rows) => {
-  const 상품 = new Map(), 세부채널 = new Map(), 채널중분류 = new Map(), 세부중분류 = new Map();
+  const 상품 = new Map(), 세부채널 = new Map(), 채널세부 = new Map(), 채널중 = new Map(), 세부중분류 = new Map(), 채널별세부 = new Map();
+  const land = new Map(), subCh = new Map();
   for (const r of rows) {
-    상품.set(r.상품, r.상품군); 세부채널.set(r.세부채널, r.채널); 세부중분류.set(r.세부채널, r.채널중분류 || '');
-    if (r.채널중분류) 채널중분류.set(r.채널중분류, r.채널);
+    const k = r.상품 + '\u0000' + r.상품군;
+    land.set(k, (land.get(k) ?? 0) + r.랜딩유저수 + 1e-6);
+    채널세부.set(r.채널세부, r.채널); 세부중분류.set(r.채널세부, r.채널중);
+    if (r.채널중) 채널중.set(r.채널중, r.채널);
+    if (!채널별세부.has(r.채널)) 채널별세부.set(r.채널, new Set());
+    채널별세부.get(r.채널).add(r.세부채널);
+    if (!subCh.has(r.세부채널)) subCh.set(r.세부채널, new Set());
+    subCh.get(r.세부채널).add(r.채널);
   }
-  return { 상품, 세부채널, 채널중분류, 세부중분류 };
+  // 세부채널 이름 → 채널은 한 채널에만 있는 이름일 때만 정합니다(기타·메인팝업 등은 여러 채널에 있음).
+  for (const [n, set] of subCh) 세부채널.set(n, set.size === 1 ? [...set][0] : null);
+  // 같은 상품명이 두 상품군에 있으면 랜딩 유저가 더 많은 상품군으로 분류합니다.
+  const best = new Map();
+  for (const [k, v] of land) { const [p, g] = k.split('\u0000'); if (!best.has(p) || v > best.get(p).v) best.set(p, { g, v }); }
+  for (const [p, b] of best) 상품.set(p, b.g);
+  return { 상품, 세부채널, 채널세부, 채널중, 세부중분류, 채널별세부 };
 });
-F.weekly = (st) => F.memo(`wk|${JSON.stringify({ ...st, start: '', end: '' })}`, (rows) => {
-  const end = Date.parse(F.period().기준일 + 'T00:00:00Z');
-  const weeks = d3.range(12).map(() => F.zero());
-  for (const r of rows) {
-    if (!F.match(r, st)) continue;
-    const i = Math.floor((end - Date.parse(r.일자 + 'T00:00:00Z')) / 864e5 / 7);
-    if (i >= 0 && i < 12) F.add(weeks[11 - i], r);
+// 주별 막대: 주 데이터의 최근 12주(월~일). 이번 주는 기준일까지.
+F.weekly = (st) => F.trend(st, 'week');
+// 추이: 일 = 일 데이터 84일, 주 = 주 데이터 12주(월~일), 월 = 월 데이터 12개월.
+// 선택한 기간이 항상 들어가도록, 기간의 끝이 든 구간을 오른쪽 끝으로 잡고 기간이 더 길면 시작일까지 늘립니다.
+F.trend = (st, unit) => F.memo(`tr|${unit}|${JSON.stringify({ ...st, unit: '', key: '', pkey: '', ps: '', pe: '' })}`, (dayRows) => {
+  const endS = F.period().기준일;
+  const first = F.memo('firstDay', (rows) => rows.reduce((m, r) => (r.일자 < m ? r.일자 : m), '9999'));
+  const n = unit === 'day' ? 84 : 12, maxN = unit === 'day' ? 400 : unit === 'week' ? 60 : 36;
+  const latest = unit === 'day' ? endS : F.lastKey(unit);
+  const selEnd = st.end ? F.keyOf(unit, st.end) : latest;
+  const last = selEnd < latest ? selEnd : latest;
+  const need = st.start ? F.keyOf(unit, st.start < first ? first : st.start) : last;
+  let keys = [last];
+  while ((keys.length < n || keys[0] > need) && keys.length < maxN) keys.unshift(F.prevKey(unit, keys[0]));
+  // 데이터가 시작되기 전 구간은 빼고, 그래서 칸이 모자라면 선택 기간 뒤쪽(최신 쪽)으로 채웁니다.
+  keys = keys.filter((k) => F.endOf(unit, k) >= first);
+  const nextKey = (k) => (unit === 'month' ? F.shiftMonth(k, 1) : F.addDays(k, unit === 'week' ? 7 : 1));
+  while (keys.length < n && keys.length && nextKey(keys[keys.length - 1]) <= latest) keys.push(nextKey(keys[keys.length - 1]));
+  const idx = new Map(keys.map((k, j) => [k, j]));
+  const acc = keys.map(() => F.zero());
+  for (const r of F.rowsOf(unit) || []) {
+    const j = idx.get(r.일자);
+    if (j == null || !F.match(r, st)) continue;
+    F.add(acc[j], r, F.keepGsm(st));
   }
-  return weeks.map((a, j) => ({ 주차끝: new Date(end - (11 - j) * 7 * 864e5), ...F.rates(a) }));
+  const out = keys.map((k, j) => {
+    const e = F.endOf(unit, k), open = e > endS;
+    const to = open ? endS : e;
+    return { from: k, to, open: unit !== 'day' && open, insel: !!st.start && to >= st.start && k <= st.end, d: new Date(Date.parse(k + 'T00:00:00Z')), part: k < first, ...F.rates(acc[j]), N: acc[j].N, P: acc[j].P, L: acc[j].L, S: acc[j].S, A: acc[j].A, C: acc[j].C };
+  });
+  // 데이터가 시작되기 전 구간은 뺍니다.
+  const k0 = out.findIndex((b) => b.to >= first);
+  return k0 > 0 ? out.slice(k0) : out;
 });
 F.tip = (el) => {
   let t = el.querySelector(':scope > .fn-tip');
@@ -681,13 +969,21 @@ F.tipLines = (tip, head, lines) => {
 };
 F.iso = d3.utcFormat('%Y-%m-%d');
 F.ATYPES = ['메시지', 'UI', '내부광고채널1', '내부광고채널2', '내부광고채널3', '내부광고채널4', '기타'];
-F.typeColor = (t) => { const i = F.ATYPES.indexOf(t); return i < 0 ? 'var(--cds-chart-muted)' : dash.colors[(i + 1) % dash.colors.length]; };
+// 활동유형 묶음: '안내장: T309'처럼 콜론 앞이 같으면 한 유형으로 보고 같은 색을 씁니다.
+F.atCat = (t) => String(t || '').split(/[:：]/)[0].trim();
+F.atCats = () => { const rows = F.actRows() || []; const found = [...new Set(rows.map((a) => F.atCat(a.활동유형)).filter(Boolean))]; return F.ATYPES.filter((x) => found.includes(x)).concat(found.filter((x) => !F.ATYPES.includes(x))); };
+F.APAL = ['#2F6FD8', '#F2994A', '#8E5BD8', '#E0567A', '#1FA3B8', '#B8860B', '#8C564B', '#C0392B', '#5D7A99', '#B03AA8', '#7A8B1F', '#1F3A93'];
+F.typeColor = (t) => {
+  const i = F.atCats().indexOf(F.atCat(t));
+  return i < 0 ? 'var(--cds-chart-muted)' : F.APAL[i % F.APAL.length];
+};
 F.actRows = () => { const g = dash.data('activities'); return g.status === 'ok' ? g.data : null; };
-F.actScope = (a, st) => [['상품군', 'group'], ['상품', 'product'], ['채널', 'channel'], ['세부채널', 'subch']].every(([col, key]) => !st[key] || !a[col] || a[col] === st[key]);
+F.sameName = (x, y) => x === y || x.replace(/\s*보험$/, '') === y || y.replace(/\s*보험$/, '') === x;
+F.actScope = (a, st) => a.공통 || [['상품군', 'group'], ['상품', 'product'], ['채널', 'channel'], ['세부채널', 'subch']].every(([col, key]) => !st[key].length || !a[col] || st[key].some((v) => F.sameName(a[col], v)));
 F.acts = (st) => {
   const rows = F.actRows() || [];
   const t = dash.params().atype || '';
-  return rows.filter((a) => (!t || a.활동유형 === t) && F.actScope(a, st));
+  return rows.filter((a) => (!t || F.atCat(a.활동유형) === t) && F.actScope(a, st));
 };
 F.overlap = (a, from, to) => a.시작일 <= to && (a.종료일 || a.시작일) >= from;
 F.sel = () => {
@@ -697,7 +993,47 @@ F.sel = () => {
   if (s.startsWith('a:')) return { id: s.slice(2), label: s.slice(2), kind: 'a' };
   return { from: st.start, to: st.end, label: `${st.start} ~ ${st.end}`, kind: '' };
 };
-F.imgSrc = (v) => { const s = String(v || '').trim(); if (/^[\w.()\- 가-힣]+\.(png|jpe?g|gif|webp)$/i.test(s)) return 'data/images/' + encodeURIComponent(s); return s.startsWith('data:image/') ? s : ''; };
+F.imgSrc = (v) => {
+  const s = String(v || '').trim();
+  if (/^[\w.()\- 가-힣]+\.(png|jpe?g|gif|webp)$/i.test(s)) return 'data/images/' + encodeURIComponent(s);
+  if (/^https?:\/\/\S+\.(png|jpe?g|gif|webp)(\?\S*)?$/i.test(s)) return s;
+  return s.startsWith('data:image/') ? s : '';
+};
+// 이미지 레이어 팝업: 페이지 안에서 크게 보여 주고 Esc·배경 클릭·닫기 버튼으로 닫습니다.
+F.lightbox = (src, caption) => {
+  let box = document.getElementById('fn-lightbox');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'fn-lightbox'; box.className = 'fn-lb'; box.hidden = true;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '활동 이미지');
+    box.innerHTML = '<div class="fn-lb-panel"><div class="fn-lb-head"><span class="fn-lb-cap"></span><button type="button" class="fn-lb-close" aria-label="닫기">✕</button></div><div class="fn-lb-body"><img class="fn-lb-img" alt=""><p class="fn-lb-err" hidden>이미지를 불러오지 못했습니다. 주소가 맞는지, 이 화면에서 그 주소에 접근할 수 있는지 확인해 주세요.<br><a class="fn-lb-link" target="_blank" rel="noopener noreferrer">새 창에서 열기 ↗</a></p></div></div>';
+    document.body.appendChild(box);
+    const close = () => { box.hidden = true; document.documentElement.style.overflow = ''; F._lbFrom?.focus?.(); };
+    box.querySelector('.fn-lb-close').addEventListener('click', close);
+    box.addEventListener('click', (e) => { if (e.target === box) close(); });
+    document.addEventListener('keydown', (e) => { if (!box.hidden && e.key === 'Escape') close(); });
+    const im = box.querySelector('.fn-lb-img');
+    im.addEventListener('error', () => { im.hidden = true; box.querySelector('.fn-lb-err').hidden = false; });
+    im.addEventListener('load', () => { im.hidden = false; box.querySelector('.fn-lb-err').hidden = true; });
+  }
+  F._lbFrom = document.activeElement;
+  const im = box.querySelector('.fn-lb-img');
+  box.querySelector('.fn-lb-cap').textContent = caption || '';
+  box.querySelector('.fn-lb-link').href = src;
+  box.querySelector('.fn-lb-err').hidden = true;
+  im.hidden = false; im.alt = caption || '활동 이미지'; im.src = src;
+  box.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  box.querySelector('.fn-lb-close').focus();
+};
+F.fitTicks = (axisG, W) => axisG.selectAll('.tick').each(function () {
+  const m = /translate\(([-\d.]+)/.exec(this.getAttribute('transform') || '');
+  const t = this.querySelector('text');
+  if (!m || !t) return;
+  const x = +m[1], w = t.getComputedTextLength();
+  if (x + w / 2 > W - 2) t.setAttribute('text-anchor', 'end');
+  else if (x - w / 2 < 0) t.setAttribute('text-anchor', 'start');
+});
 F.TABS = ['summary', 'funnel', 'segment', 'defs'];
 F.showTab = (id) => {
   if (!F.TABS.includes(id)) id = 'summary';
@@ -712,11 +1048,6 @@ document.querySelectorAll('.fn-tab').forEach((b) => b.addEventListener('click', 
 document.querySelectorAll('.fn-seg').forEach((seg) => seg.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => dash.setParams({ [seg.dataset.param]: b.dataset.value }))));
 document.querySelectorAll('.fn-reset').forEach((b) => b.addEventListener('click', () => dash.setParams({ start: null, end: null, group: null, product: null, channel: null, subch: null, asel: null, atype: null })));
 document.querySelectorAll('.fn-act-clear').forEach((b) => b.addEventListener('click', () => dash.setParams({ asel: null })));
-document.querySelectorAll('.fn-start, .fn-end').forEach((inp) => {
-  const key = inp.classList.contains('fn-start') ? 'start' : 'end';
-  inp.addEventListener('change', () => { if (inp.value && inp.validity.valid) dash.setParams({ [key]: inp.value }); });
-  inp.addEventListener('blur', () => { inp.value = F.state()[key]; });
-});
 dash.onData(() => {
   const p = dash.params();
   document.querySelectorAll('.fn-seg').forEach((seg) => {
@@ -724,12 +1055,9 @@ dash.onData(() => {
     seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v)));
   });
   document.querySelectorAll('.fn-act-clear').forEach((b) => { b.hidden = !p.asel; });
-  const st = F.state();
-  document.querySelectorAll('.fn-start, .fn-end').forEach((inp) => {
-    if (inp !== document.activeElement) inp.value = inp.classList.contains('fn-start') ? st.start : st.end;
-  });
 });
 F.showTab(location.hash.slice(1));
+window.addEventListener('hashchange', () => F.showTab(location.hash.slice(1)));
 })();</script>
 <script>(() => {
 const F = window.FN;
@@ -749,6 +1077,15 @@ dash.draw('kv', (el) => {
   if (el.dataset.tone) { if (v > 0) el.classList.add('fn-up'); else if (v < 0) el.classList.add('fn-down'); }
 });
 
+dash.draw('asof-note', (el) => {
+  const p = F.period();
+  const miss = [['week', '주'], ['month', '월']].filter(([u]) => F.rowsOf(u)?.derived).map(([, t]) => t);
+  const msgs = [];
+  if (p && p.제외안내) msgs.push(p.제외안내);
+  if (miss.length) msgs.push(`${miss.join('·')} 파일이 없어 일 데이터를 합쳐 표시합니다(유저수는 날짜별 합이라 중복 포함)`);
+  el.textContent = msgs.join(' · ');
+});
+
 dash.draw('const', (el) => {
   const v = F.CONST[el.dataset.key];
   el.textContent = v == null ? '—' : v < 1 ? d3.format('.0%')(v) : d3.format(',')(v);
@@ -762,15 +1099,29 @@ dash.draw('pace', (el) => {
   const rows = g.data.filter((r) => r.상품군 === el.dataset.group);
   if (!rows.length || !per) { el.textContent = '—'; return; }
   const isP = el.dataset.metric === 'P';
-  const fA = isP ? '누적월P_천원' : '누적청약건수', fT = isP ? '월P목표페이스_천원' : '목표페이스', fG = isP ? '월P목표_천원' : '월목표', unit = isP ? '천원' : '건';
+  const fA = isP ? '누적월P' : '누적청약건수', fT = isP ? '월P목표페이스' : '목표페이스', fG = isP ? '월P목표' : '월목표', unit = isP ? '원' : '건';
   const goal = rows[0][fG];
   const dim = per.월일수;
+  const fmtV = (v) => (isP ? d3.format('.1f')(v / 1e8) + '억' : d3.format(',')(Math.round(v)));
+  const lastRow = rows[rows.length - 1], lastDay = +lastRow.일자.slice(8, 10);
+  // 월말 예상: 지금까지의 하루 평균 속도로 남은 날을 이어 그립니다(월말 예상 달성률과 같은 계산).
+  const proj = lastDay < dim && lastDay > 0 ? (lastRow[fA] / lastDay) * dim : null;
   const W = Math.max(280, el.clientWidth), H = +(el.dataset.h || 220), m = { t: 14, r: 70, b: 24, l: 8 };
+  {
+    const probe = d3.select(el).append('svg').attr('width', 0).attr('height', 0).style('position', 'absolute');
+    const lab = goal ? '목표 ' + (isP ? d3.format('.1f')(goal / 1e8) + '억' : d3.format(',')(goal)) : '';
+    const lastLab = isP ? d3.format('.1f')(rows[rows.length - 1][fA] / 1e8) + '억' : d3.format(',')(rows[rows.length - 1][fA]);
+    const w1 = lab ? probe.append('text').text(lab).node().getComputedTextLength() : 0;
+    const w2 = probe.append('text').attr('class', 'fn-strong').text(lastLab).node().getComputedTextLength();
+    const w3 = proj != null ? probe.append('text').attr('class', 'fn-strong').text('예상 ' + fmtV(proj)).node().getComputedTextLength() : 0;
+    probe.remove();
+    m.r = Math.max(w1 + 12, w3 + 12, proj == null ? w2 + 14 : 0, 40);
+  }
   const last = rows[rows.length - 1];
-  const yMax = Math.max(goal ?? 0, last[fA]) * 1.08;
+  const yMax = Math.max(goal ?? 0, last[fA], proj ?? 0) * 1.08;
   const y = d3.scaleLinear([0, yMax], [H - m.b, m.t]).nice();
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-  const yAxis = svg.append('g').call(d3.axisLeft(y).ticks(4).tickFormat(isP ? (v) => (v === 0 ? '0' : d3.format('~')(v / 1e5) + '억') : d3.format('~s')).tickSize(0)).attr('font-size', null).attr('font-family', null);
+  const yAxis = svg.append('g').call(d3.axisLeft(y).ticks(4).tickFormat(isP ? (v) => (v === 0 ? '0' : d3.format('~')(v / 1e8) + '억') : d3.format('~s')).tickSize(0)).attr('font-size', null).attr('font-family', null);
   yAxis.select('.domain').remove();
   let lw = 0;
   yAxis.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
@@ -778,27 +1129,46 @@ dash.draw('pace', (el) => {
   yAxis.attr('transform', `translate(${m.l - 6},0)`);
   const x = d3.scaleLinear([1, dim], [m.l, W - m.r]);
   svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).attr('stroke', 'var(--cds-chart-grid)');
-  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues([1, 8, 15, 22, dim]).tickFormat((d) => d + '일').tickSizeOuter(0)).attr('font-size', null).attr('font-family', null);
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues([1, 8, 15, 22, dim]).tickFormat((d) => d + '일').tickSizeOuter(0)).attr('font-size', null).attr('font-family', null).call((g) => F.fitTicks(g, W));
+  // 오른쪽 끝 라벨(목표·예상)이 겹치지 않게 최소 16px 띄웁니다.
+  let yGoalLab = goal ? y(goal) + 4 : null, yProjLab = proj != null ? y(proj) + 4 : null;
+  if (yGoalLab != null && yProjLab != null && Math.abs(yGoalLab - yProjLab) < 16) {
+    const mid = (yGoalLab + yProjLab) / 2, up = yProjLab <= yGoalLab;
+    yProjLab = mid + (up ? -8 : 8); yGoalLab = mid + (up ? 8 : -8);
+  }
   if (goal) {
     svg.append('line').attr('x1', x(1)).attr('y1', y(goal / dim)).attr('x2', x(dim)).attr('y2', y(goal)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 1.5).attr('stroke-dasharray', '4 4');
-    svg.append('text').attr('x', x(dim) + 6).attr('y', y(goal) + 4).text('목표 ' + (isP ? d3.format('.1f')(goal / 1e5) + '억' : d3.format(',')(goal)));
+    svg.append('text').attr('x', x(dim) + 6).attr('y', yGoalLab).text('목표 ' + (isP ? d3.format('.1f')(goal / 1e8) + '억' : d3.format(',')(goal)));
   }
   const pts = rows.map((r) => [x(+r.일자.slice(8, 10)), y(r[fA])]);
   svg.append('path').attr('d', d3.line()(pts)).attr('fill', 'none').attr('stroke', dash.colors[0]).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
   const lp = pts[pts.length - 1];
+  if (proj != null) {
+    svg.append('line').attr('x1', lp[0]).attr('y1', lp[1]).attr('x2', x(dim)).attr('y2', y(proj)).attr('stroke', dash.colors[0]).attr('stroke-width', 2).attr('stroke-dasharray', '5 4').attr('stroke-linecap', 'round');
+    svg.append('circle').attr('cx', x(dim)).attr('cy', y(proj)).attr('r', 3.5).attr('fill', 'var(--color-panel)').attr('stroke', dash.colors[0]).attr('stroke-width', 1.5);
+    svg.append('text').attr('class', 'fn-strong').attr('x', x(dim) + 6).attr('y', yProjLab).attr('fill', dash.colors[0]).text('예상 ' + fmtV(proj));
+  }
   svg.append('circle').attr('cx', lp[0]).attr('cy', lp[1]).attr('r', 3.5).attr('fill', dash.colors[0]);
-  svg.append('text').attr('class', 'fn-strong').attr('x', lp[0] + 8).attr('y', lp[1] + 4).text(isP ? d3.format('.1f')(last[fA] / 1e5) + '억' : d3.format(',')(last[fA]));
+  svg.append('text').attr('class', 'fn-strong').attr('x', proj != null ? lp[0] - 6 : lp[0] + 8).attr('y', proj != null ? lp[1] - 9 : lp[1] + 4).attr('text-anchor', proj != null ? 'end' : null).text(isP ? d3.format('.1f')(last[fA] / 1e8) + '억' : d3.format(',')(last[fA]));
   const dot = svg.append('circle').attr('r', 4).attr('fill', dash.colors[0]).attr('visibility', 'hidden');
   const tip = F.tip(el);
   svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
     .on('pointermove', (ev) => {
       const [mx] = d3.pointer(ev);
-      const d = Math.max(1, Math.min(rows.length, Math.round(x.invert(mx))));
-      const r = rows[d - 1];
-      dot.attr('cx', x(d)).attr('cy', y(r[fA])).attr('visibility', 'visible');
-      F.tipLines(tip, r.일자, ['누적 ' + d3.format(',')(r[fA]) + unit, '목표 페이스 ' + (r[fT] == null ? '—' : d3.format(',')(r[fT]) + unit)]);
+      const d = Math.max(1, Math.min(proj != null ? dim : rows.length, Math.round(x.invert(mx))));
+      const pace = goal ? (goal / dim) * d : null;
+      let v, head, lines;
+      if (d <= rows.length) {
+        const r = rows[d - 1]; v = r[fA]; head = r.일자;
+        lines = ['누적 ' + d3.format(',')(v) + unit, '목표 페이스 ' + (r[fT] == null ? '—' : d3.format(',')(r[fT]) + unit)];
+      } else {
+        v = (lastRow[fA] / lastDay) * d; head = per.월 + '-' + String(d).padStart(2, '0') + ' (예상)';
+        lines = ['예상 누적 ' + d3.format(',')(Math.round(v)) + unit, '목표 페이스 ' + (pace == null ? '—' : d3.format(',')(Math.round(pace)) + unit)];
+      }
+      dot.attr('cx', x(d)).attr('cy', y(v)).attr('visibility', 'visible');
+      F.tipLines(tip, head, lines);
       const box = el.getBoundingClientRect(), sv = svg.node().getBoundingClientRect();
-      F.place(el, tip, (x(d) / W) * sv.width + sv.left - box.left, (y(r[fA]) / H) * sv.height + sv.top - box.top);
+      F.place(el, tip, (x(d) / W) * sv.width + sv.left - box.left, (y(v) / H) * sv.height + sv.top - box.top);
     })
     .on('pointerleave', () => { tip.hidden = true; dot.attr('visibility', 'hidden'); });
 });
@@ -823,7 +1193,7 @@ dash.draw('mix', (el) => {
   const x = d3.scaleLinear([0, max], [x0, x1]);
   const tip = F.tip(el);
   const gs = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row').attr('transform', (_, i) => `translate(0,${i * rh})`).style('cursor', 'pointer')
-    .on('click', (_, r) => F.go('funnel', { channel: r.채널, subch: null, group: sg === '전체' ? null : sg, product: null }))
+    .on('click', (_, r) => F.go('funnel', { start: null, end: null, channel: r.채널, subch: null, group: sg === '전체' ? null : sg, product: null }))
     .on('pointermove', (ev, r) => {
       F.tipLines(tip, r.채널, ['이번 달 ' + d3.format(',')(r.청약건수) + '건 · ' + F.fmt.pct(r.비중 ?? 0), '전월 ' + d3.format(',')(r.청약건수_전월) + '건 · ' + F.fmt.pct(r.비중_전월 ?? 0)]);
       const [px, py] = d3.pointer(ev, el); F.place(el, tip, px, py);
@@ -832,10 +1202,10 @@ dash.draw('mix', (el) => {
   gs.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rh).attr('fill', 'transparent');
   gs.append('text').attr('class', 'fn-strong').attr('x', 0).attr('y', 20).text((r) => r.채널);
   gs.append('rect').attr('x', x0).attr('y', 8).attr('height', 16).attr('rx', 3).attr('width', (r) => Math.max(1, x(r.비중 ?? 0) - x0)).attr('fill', dash.colors[0]);
-  gs.append('rect').attr('x', x0).attr('y', 28).attr('height', 4).attr('rx', 2).attr('width', (r) => Math.max(1, x(r.비중_전월 ?? 0) - x0)).attr('fill', 'var(--cds-chart-muted)');
+  gs.append('rect').attr('x', x0).attr('y', 28).attr('height', 8).attr('rx', 3).attr('width', (r) => Math.max(1, x(r.비중_전월 ?? 0) - x0)).attr('fill', 'var(--cds-chart-muted)');
   const lab = gs.append('text').attr('x', x1 + 8).attr('y', 20);
   lab.append('tspan').attr('class', 'fn-strong').text((r) => F.fmt.pct(r.비중 ?? 0));
-  lab.append('tspan').attr('dx', 6).style('fill', (r) => (r.비중 - r.비중_전월 > 0 ? 'var(--color-ok)' : 'var(--color-bad)')).text((r) => (r.비중 != null && r.비중_전월 != null ? F.fmt.pp(r.비중 - r.비중_전월) : ''));
+  lab.append('tspan').attr('dx', 6).style('fill', (r) => (r.비중 - r.비중_전월 > 0 ? 'var(--color-ok)' : r.비중 - r.비중_전월 < 0 ? 'var(--color-bad)' : 'var(--color-fg-muted)')).text((r) => (r.비중 != null && r.비중_전월 != null ? F.fmt.pp(r.비중 - r.비중_전월) : ''));
 });
 
 dash.draw('movers-body', (tb) => {
@@ -847,6 +1217,15 @@ dash.draw('movers-body', (tb) => {
   for (const r of rows) {
     const tr = tb.insertRow();
     tr.dataset.key = r.세그먼트;
+    tr.className = 'fn-click';
+    tr.tabIndex = 0;
+    tr.title = '퍼널 진단에서 보기';
+    const open = () => {
+      const group = F.parents().상품.get(r.상품) || r.상품군;
+      F.go('funnel', { start: null, end: null, group, product: r.상품, channel: r.채널, subch: null, asel: null });
+    };
+    tr.onclick = open;
+    tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
     [r.세그먼트, F.fmt.count(r.랜딩유저수), F.fmt.pct(r.랜딩기준전환율), F.fmt.pct(r.랜딩기준전환율_전월), F.fmt.chg(r.변화율)].forEach((t, i) => {
       const td = tr.insertCell(); td.textContent = t;
       if (i === 4) td.className = r.변화율 > 0 ? 'fn-up' : 'fn-down';
@@ -862,34 +1241,140 @@ dash.draw('movers-empty', () => {
 })();</script>
 <script>(() => {
 const F = window.FN;
-dash.draw('opt', (sel) => {
-  const dim = sel.dataset.dim;
-  const rows = F.rowsOf();
-  const p = dash.params();
-  let values = [];
-  if (rows) {
-    if (dim === 'group') values = F.GROUPS;
-    else if (dim === 'channel') values = F.CHANNELS;
-    else if (dim === 'product') values = [...F.parents().상품].filter(([, g]) => !p.group || g === p.group).map(([k]) => k);
-    else if (dim === 'subch') values = [...F.parents().세부채널].filter(([, c]) => !p.channel || c === p.channel).map(([k]) => k);
+// 다중 선택 필터: 버튼을 누르면 체크 목록이 열리고, '적용'·바깥 클릭·Esc로 닫으면 반영합니다.
+F.msValues = (dim, p) => {
+  if (!F.rowsOf()) return [];
+  const groups = F.list(p.group), chans = F.list(p.channel);
+  if (dim === 'group') return F.GROUPS;
+  if (dim === 'channel') return F.CHANNELS;
+  if (dim === 'product') return [...F.parents().상품].filter(([, g]) => !groups.length || groups.includes(g)).map(([k]) => k).sort((a, b) => a.localeCompare(b, 'ko'));
+  if (dim === 'subch') {
+    const by = F.parents().채널별세부;
+    const set = chans.length ? new Set(chans.flatMap((c) => [...(by.get(c) || [])])) : new Set(F.parents().세부채널.keys());
+    return [...set].sort((a, b) => a.localeCompare(b, 'ko'));
   }
-  sel.replaceChildren(new Option('전체', ''), ...values.map((v) => new Option(v, v)));
-  const cur = p[dim] || '';
-  sel.value = values.includes(cur) ? cur : '';
-  sel.onchange = () => {
-    const v = sel.value || null;
-    if (dim === 'group') dash.setParams({ group: v, product: null });
-    else if (dim === 'channel') dash.setParams({ channel: v, subch: null });
-    else if (dim === 'product') dash.setParams({ product: v, group: v ? F.parents().상품.get(v) : p.group || null });
-    else if (dim === 'subch') dash.setParams({ subch: v, channel: v ? F.parents().세부채널.get(v) : p.channel || null });
-    else dash.setParams({ [dim]: v });
+  return [];
+};
+F.msApply = (dim, vals) => {
+  const p = dash.params(), next = { [dim]: F.enc(vals) };
+  // 상위 선택이 바뀌면 거기에 없는 하위 값은 뺍니다.
+  if (dim === 'group') { const ok = new Set(F.msValues('product', { ...p, group: next.group })); const keep = F.list(p.product).filter((v) => ok.has(v)); next.product = F.enc(keep); }
+  if (dim === 'channel') { const ok = new Set(F.msValues('subch', { ...p, channel: next.channel })); const keep = F.list(p.subch).filter((v) => ok.has(v)); next.subch = F.enc(keep); }
+  dash.setParams(next);
+};
+F.msClose = (apply = true) => {
+  const box = F.msOpenBox;
+  if (!box) return;
+  F.msOpenBox = null;
+  const panel = box.querySelector('.fn-ms-panel');
+  const draft = box._draft;
+  if (panel) panel.remove();
+  box.querySelector('.fn-ms-btn')?.setAttribute('aria-expanded', 'false');
+  const before = F.list(dash.params()[box.dataset.dim]);
+  if (apply && draft && (draft.length !== before.length || draft.some((v) => !before.includes(v)))) F.msApply(box.dataset.dim, draft);
+  else dash.draw('opt');
+};
+document.addEventListener('pointerdown', (ev) => { if (F.msOpenBox && !F.msOpenBox.contains(ev.target)) F.msClose(true); });
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && F.msOpenBox) { F.msClose(true); } });
+dash.draw('opt', (box) => {
+  if (F.msOpenBox === box) return; // 열려 있는 동안은 다시 그리지 않음
+  const dim = box.dataset.dim, lab = box.dataset.label || dim;
+  const p = dash.params();
+  const values = F.msValues(dim, p);
+  const sel = F.list(p[dim]).filter((v) => values.includes(v));
+  box.replaceChildren();
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'fn-ms-btn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+  btn.dataset.on = sel.length ? '1' : '';
+  btn.textContent = !sel.length ? '전체' : sel.length === 1 ? sel[0] : `${sel[0]} 외 ${sel.length - 1}`;
+  btn.title = sel.length ? sel.join(', ') : `${lab} 전체`;
+  btn.setAttribute('aria-label', `${lab}: ${btn.title}`);
+  box.append(btn);
+  btn.onclick = () => {
+    if (F.msOpenBox === box) { F.msClose(true); return; }
+    if (F.msOpenBox) F.msClose(true);
+    F.msOpenBox = box;
+    btn.setAttribute('aria-expanded', 'true');
+    box._draft = [...sel];
+    const panel = document.createElement('div');
+    panel.className = 'fn-ms-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', `${lab} 선택`);
+    let search = null;
+    if (values.length > 8) {
+      search = document.createElement('input');
+      search.type = 'search'; search.className = 'fn-ms-search'; search.placeholder = `${lab} 검색`;
+      panel.append(search);
+    }
+    const list = document.createElement('div');
+    list.className = 'fn-ms-list'; list.setAttribute('role', 'listbox'); list.setAttribute('aria-multiselectable', 'true');
+    const count = document.createElement('span');
+    const syncCount = () => { count.textContent = box._draft.length ? `${box._draft.length}개 선택` : '전체(선택 없음)'; };
+    const items = values.map((v) => {
+      const row = document.createElement('label');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = box._draft.includes(v);
+      cb.onchange = () => { box._draft = cb.checked ? [...box._draft, v] : box._draft.filter((x) => x !== v); syncCount(); };
+      const tx = document.createElement('span'); tx.textContent = v;
+      row.append(cb, tx); list.append(row);
+      return { v, row, cb };
+    });
+    const none = document.createElement('div'); none.className = 'fn-ms-none'; none.textContent = values.length ? '맞는 항목이 없습니다' : '고를 수 있는 항목이 없습니다'; none.hidden = values.length > 0; list.append(none);
+    if (search) search.oninput = () => { const q = search.value.trim().toLowerCase(); let n = 0; items.forEach((it) => { const on = !q || it.v.toLowerCase().includes(q); it.row.hidden = !on; n += on; }); none.hidden = n > 0; };
+    const foot = document.createElement('div'); foot.className = 'fn-ms-foot';
+    const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'fn-btn'; clear.textContent = '선택 해제';
+    clear.onclick = () => { box._draft = []; items.forEach((it) => { it.cb.checked = false; }); syncCount(); };
+    const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'fn-btn'; ok.textContent = '적용';
+    ok.onclick = () => F.msClose(true);
+    const right = document.createElement('span'); right.style.display = 'flex'; right.style.gap = '6px'; right.append(clear, ok);
+    foot.append(count, right); syncCount();
+    panel.append(list, foot);
+    box.append(panel);
+    (search || items[0]?.cb)?.focus();
   };
 });
 
+
+// 시작일·종료일 입력
+dash.draw('pdate', (inp) => {
+  if (!F.ready()) return;
+  const st = F.state(), which = inp.dataset.end;
+  const first = F.memo('firstDay', (rows) => rows.reduce((m, r) => (r.일자 < m ? r.일자 : m), '9999'));
+  inp.min = first; inp.max = F.period().기준일;
+  // 입력 중(아직 날짜가 완성되지 않음)일 때만 건드리지 않습니다.
+  if (inp !== document.activeElement || (inp.value && inp.validity.valid)) inp.value = st[which];
+  inp.onchange = () => { if (inp.value && inp.validity.valid) dash.setParams({ [which]: inp.value, ...(which === 'start' && !dash.params().end ? { end: st.end } : {}), ...(which === 'end' && !dash.params().start ? { start: st.start } : {}), asel: null }); };
+  inp.onblur = () => { inp.value = F.state()[which]; };
+});
+// 빠른 선택: 자주 보는 구간
+F.presets = () => {
+  const cap = F.period().기준일, m1 = cap.slice(0, 8) + '01', pm = F.shiftMonth(m1, -1);
+  const lw = F.lastKey('week');
+  return [
+    ['이번 달', m1, cap],
+    ['지난달', pm, F.endOf('month', pm)],
+    ['최근 완료 주 (월~일)', lw, F.addDays(lw, 6) > cap ? cap : F.addDays(lw, 6)],
+    ['최근 7일', F.addDays(cap, -6), cap],
+    ['최근 30일', F.addDays(cap, -29), cap],
+    ['기준일 하루', cap, cap],
+  ];
+};
+dash.draw('ppreset', (sel) => {
+  if (!F.ready()) { sel.replaceChildren(new Option('—', '')); return; }
+  const st = F.state(), list = F.presets();
+  sel.replaceChildren(new Option('직접 지정', ''), ...list.map(([t, a, b], i) => new Option(t, String(i))));
+  const hit = list.findIndex(([, a, b]) => a === st.start && b === st.end);
+  sel.value = hit >= 0 ? String(hit) : '';
+  sel.onchange = () => { const x = list[+sel.value]; if (sel.value !== '' && x) dash.setParams({ start: x[1], end: x[2], asel: null }); };
+});
+dash.draw('cmp-lab', (el) => { el.textContent = F.ready() ? F.cmpWord(F.state().unit) : '전월'; });
 dash.draw('f-period', (el) => {
   if (!F.ready()) { el.textContent = '—'; return; }
-  const st = F.state(), c = F.cut(st, '');
-  el.textContent = `${st.start} ~ ${st.end} · 비교 구간 ${c.ps} ~ ${c.pe}`;
+  const st = F.state(), cap = F.period().기준일;
+  if (st.unit === 'range') {
+    const n = F.days(st.start, st.end) + 1;
+    el.textContent = `${st.start} ~ ${st.end} (${n}일) · 비교 직전 ${n}일 ${F.md(st.ps)}~${F.md(st.pe)} · 일 데이터 합(유저수는 날짜별 합이라 중복 포함)`;
+  } else {
+    el.textContent = `${st.start} ~ ${st.end} · 비교 ${F.cmpWord(st.unit)} ${F.periodLabel(st.unit, st.pkey, cap)} 전체 · ${{ day: '일', week: '주', month: '월' }[st.unit]} 데이터 기준(고유 유저)`;
+  }
 });
 
 dash.draw('f-chip', (el) => {
@@ -907,7 +1392,7 @@ dash.draw('f-chip', (el) => {
     if (part === 'val') { v = a; fmt = F.fmt.pct; }
     else { v = a != null && b != null ? a - b : null; fmt = F.fmt.pp; }
   }
-  if (v == null) { el.textContent = part === 'val' ? '표본 부족' : '—'; return; }
+  if (v == null) { el.textContent = '—'; return; }
   el.textContent = fmt(v);
   if (part === 'delta') { if (v > 0) el.classList.add('fn-up'); else if (v < 0) el.classList.add('fn-down'); }
 });
@@ -938,16 +1423,16 @@ dash.draw('funnel-chart', (el) => {
     const g = svg.append('g').attr('transform', `translate(0,${gy})`);
     g.append('text').attr('class', 'fn-strong').attr('x', 0).attr('y', 18).text(n);
     g.append('rect').attr('x', x0).attr('y', 4).attr('height', 20).attr('rx', 3).attr('width', Math.max(1, x(cur[i]) - x0)).attr('fill', dash.colors[0]);
-    g.append('rect').attr('x', x0).attr('y', 28).attr('height', 4).attr('rx', 2).attr('width', Math.max(1, x(prev[i]) - x0)).attr('fill', 'var(--cds-chart-muted)');
+    g.append('rect').attr('x', x0).attr('y', 28).attr('height', 8).attr('rx', 3).attr('width', Math.max(1, x(prev[i]) - x0)).attr('fill', 'var(--cds-chart-muted)');
     g.append('text').attr('class', 'fn-strong').attr('x', x(cur[i]) + 8).attr('y', 18).text(d3.format(',')(cur[i]));
     if (i > 0) {
       const t = g.append('text').attr('x', x0).attr('y', -14);
       t.text(`↓ ${F.fmt.pct(1 - loss[i - 1])} 진행 · ${F.fmt.pct(loss[i - 1])} 이탈`);
       if (i - 1 === worst) t.style('fill', 'var(--cds-chart-status-critical)');
     }
-    g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', 36).attr('fill', 'transparent')
+    g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', 40).attr('fill', 'transparent')
       .on('pointermove', (ev) => {
-        F.tipLines(tip, n, ['선택 구간 ' + d3.format(',')(cur[i]) + '명', '전월 동기간 ' + d3.format(',')(prev[i]) + '명', prev[i] ? '증감 ' + F.fmt.chg(cur[i] / prev[i] - 1) : '']);
+        F.tipLines(tip, n, ['선택 기간 ' + d3.format(',')(cur[i]) + '명', F.cmpWord(F.state().unit) + ' ' + d3.format(',')(prev[i]) + '명', prev[i] ? '증감 ' + F.fmt.chg(cur[i] / prev[i] - 1) : '']);
         const [px, py] = d3.pointer(ev, el); F.place(el, tip, px, py);
       })
       .on('pointerleave', () => { tip.hidden = true; });
@@ -962,7 +1447,8 @@ dash.draw('heat-body', (tb) => {
   const st = F.state(), c = F.cut(st, col);
   const order = col === '채널' ? F.CHANNELS : [...F.parents().상품.keys()];
   const total = F.rates(c.tc);
-  const rows = [['전체', c.tc, true], ...order.filter((k) => c.cur.has(k)).map((k) => [k, c.cur.get(k), false])];
+  // 채널 행에서 GSM, 상품 행에서 무료미니는 뺍니다(필터로 그 대상을 고른 경우만 표시).
+  const rows = [['전체', c.tc, true], ...order.filter((k) => c.cur.has(k) && (col === '채널' ? k !== 'GSM' || st.channel.includes('GSM') : !F.isFree(k) || st.product.some(F.isFree))).map((k) => [k, c.cur.get(k), false])];
   for (const [name, a, isTotal] of rows) {
     const tr = tb.insertRow();
     tr.dataset.key = name;
@@ -972,7 +1458,7 @@ dash.draw('heat-body', (tb) => {
     const r = F.rates(a);
     for (const k of ['r1', 'r2', 'r3', 'rL']) {
       const td = tr.insertCell();
-      if (r[k] == null) { td.textContent = '표본 부족'; td.className = 'fn-na'; continue; }
+      if (r[k] == null) { td.textContent = '—'; td.className = 'fn-na'; continue; }
       td.textContent = F.fmt.pct(r[k]);
       if (!isTotal && total[k]) {
         const dev = r[k] / total[k] - 1;
@@ -991,38 +1477,86 @@ dash.draw('weekly', (el) => {
   el.replaceChildren();
   if (!F.ready()) { el.textContent = '—'; return; }
   const k = el.dataset.metric;
+  const isN = k === 'N' || k === 'L'; // 개수 차트(청약 건수·랜딩 방문자 수): 막대, 0부터 시작하는 축, 진행 중인 구간은 흐린 막대
   const st = F.state();
-  const series = F.weekly(st).map((w) => ({ d: w.주차끝, v: w[k], to: F.iso(w.주차끝), from: F.iso(new Date(+w.주차끝 - 6 * 864e5)) }));
-  const vals = series.filter((s) => s.v != null);
+  const unit = ['day', 'week', 'month'].includes(dash.params().tunit) ? dash.params().tunit : 'week';
+  const denKey = { rL: 'L', r1: 'L', r2: 'S', r3: 'A', N: 'L', L: 'L' }[k];
+  const denLab = { L: '랜딩', S: '설계 진입', A: '청약 진입' }[denKey];
+  const series = F.trend(st, unit).map((w) => ({ d: w.d, v: w[k], den: w[denKey], to: w.to, from: w.from, open: w.open, part: w.part, insel: w.insel }));
+  const all = series.filter((s) => s.v != null);
+  // 분모가 평소의 10%도 안 되는 점(예: 덜 들어온 날)은 축 범위를 정할 때 빼고 가장자리에 빈 점으로 표시합니다.
+  const medDen = d3.median(all, (s) => s.den) || 0;
+  all.forEach((s) => { s.thin = s.den < medDen * 0.1; });
+  const vals = all.filter((s) => !s.thin).length ? all.filter((s) => !s.thin) : all;
   if (!vals.length) { el.textContent = '—'; return; }
   const acts = F.acts(st);
   series.forEach((s) => { s.n = acts.filter((a) => F.overlap(a, s.from, s.to)).length; });
   const sel = F.sel();
   const W = Math.max(240, el.clientWidth), H = 176, m = { t: 28, r: 52, b: 22, l: 8 };
+  // 청약 건수: 이번 달처럼 아직 진행 중인 월 구간은 값이 작게 나오므로 축 범위에는 넣되 빈 점·점선으로 구분합니다.
+  if (isN) series.forEach((s) => { s.cur = !!s.open; });
   const ext = d3.extent(vals, (s) => s.v);
-  const pad = (ext[1] - ext[0]) * 0.25 || ext[1] * 0.1;
-  const y = d3.scaleLinear([Math.max(0, ext[0] - pad), ext[1] + pad], [H - m.b, m.t]);
+  // 변화가 작을 때 축을 너무 좁히면 작은 차이가 급변처럼 보이므로, 축 폭을 최고값의 50% 이상으로 둡니다.
+  let lo = ext[0] - (ext[1] - ext[0]) * 0.25, hi = ext[1] + (ext[1] - ext[0]) * 0.25;
+  const minSpan = ext[1] * 0.5;
+  if (hi - lo < minSpan) { const mid = (ext[0] + ext[1]) / 2; lo = mid - minSpan / 2; hi = mid + minSpan / 2; }
+  if (hi > 1 && ext[1] <= 1) { lo -= hi - 1; hi = 1; }
+  if (lo < 0) { hi = Math.min(ext[1] <= 1 ? 1 : Infinity, hi - lo); lo = 0; }
+  if (isN) { lo = 0; hi = (ext[1] || 1) * 1.12; }
+  const y = isN ? d3.scaleLinear([lo, hi], [H - m.b, m.t]).nice(3) : d3.scaleLinear([lo, hi || 0.01], [H - m.b, m.t]);
+  const fmtV = isN ? (v) => d3.format(',')(v) : F.fmt.pct;
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-  const ya = svg.append('g').call(d3.axisLeft(y).ticks(3).tickFormat(d3.format('.0%')).tickSize(0)).attr('font-size', null).attr('font-family', null);
+  const ya = svg.append('g').call(d3.axisLeft(y).ticks(3).tickFormat(isN ? d3.format('~s') : F.axisPct(...y.domain(), 3)).tickSize(0)).attr('font-size', null).attr('font-family', null);
   ya.select('.domain').remove();
   let lw = 0; ya.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
   m.l = lw + 12; ya.attr('transform', `translate(${m.l - 6},0)`);
-  const x = d3.scaleUtc(d3.extent(series, (s) => s.d), [m.l + 8, W - m.r]);
+  const slot = isN ? (W - m.r - m.l - 8) / Math.max(1, series.length) : 0;
+  const x = d3.scaleUtc(d3.extent(series, (s) => s.d), isN ? [m.l + 8 + slot / 2, W - m.r - slot / 2] : [m.l + 8, W - m.r]);
   const step = series.length > 1 ? x(series[1].d) - x(series[0].d) : 20;
-  if (sel.kind === 'w') {
-    const s = series.find((q) => q.to === sel.to);
+  const ins = series.filter((q) => q.insel);
+  if (ins.length) {
+    const x0 = Math.max(m.l, x(ins[0].d) - step / 2), x1 = Math.min(W - m.r + step / 2, x(ins[ins.length - 1].d) + step / 2);
+    svg.append('rect').attr('class', 'fn-insel').attr('x', x0).attr('y', 0).attr('width', Math.max(2, x1 - x0)).attr('height', H - m.b).attr('rx', 4);
+  }
+  if (sel.kind === 'w' || sel.kind === 'd') {
+    const s = series.find((q) => q.from === sel.from && q.to === sel.to);
     if (s) svg.append('rect').attr('x', x(s.d) - step / 2).attr('y', 0).attr('width', step).attr('height', H - m.b).attr('rx', 4).attr('fill', 'var(--cds-chart-grid)');
   }
   svg.append('g').selectAll('line').data(y.ticks(3)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).attr('stroke', 'var(--cds-chart-grid)');
-  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(4).tickFormat(d3.utcFormat('%-m/%-d')).tickSizeOuter(0)).attr('font-size', null).attr('font-family', null);
+  const xt = unit === 'day' ? null : series.map((s) => s.d);
+  const every = xt ? Math.max(1, Math.ceil(xt.length / Math.max(2, Math.floor((W - m.l - m.r) / 56)))) : 1;
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call((xt ? d3.axisBottom(x).tickValues(xt.filter((_, i) => (xt.length - 1 - i) % every === 0)) : d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / 72)))).tickFormat(d3.utcFormat(unit === 'month' ? '%y.%m' : unit === 'week' ? '%-m/%-d~' : '%-m/%-d')).tickSizeOuter(0)).attr('font-size', null).attr('font-family', null).call((g) => F.fitTicks(g, W));
   const mk = svg.append('g').selectAll('g').data(series.filter((s) => s.n > 0)).join('g').attr('transform', (s) => `translate(${x(s.d)},11)`);
-  mk.append('rect').attr('x', -9).attr('y', -8).attr('width', 18).attr('height', 16).attr('rx', 8).attr('fill', 'var(--cds-chart-reference)').attr('fill-opacity', 0.25);
-  mk.append('text').attr('class', 'fn-strong').attr('text-anchor', 'middle').attr('y', 4).text((s) => s.n);
-  const line = d3.line().defined((s) => s.v != null).x((s) => x(s.d)).y((s) => y(s.v));
-  svg.append('path').attr('d', line(series)).attr('fill', 'none').attr('stroke', dash.colors[0]).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+  if (step >= 20) {
+    mk.append('rect').attr('x', -9).attr('y', -8).attr('width', 18).attr('height', 16).attr('rx', 8).attr('fill', 'var(--cds-chart-reference)').attr('fill-opacity', 0.25);
+    mk.append('text').attr('class', 'fn-strong').attr('text-anchor', 'middle').attr('y', 4).text((s) => s.n);
+  } else mk.append('circle').attr('r', 3).attr('fill', 'var(--cds-chart-reference)');
+  const [y0, y1] = y.domain();
+  const yc = (v) => y(Math.max(y0, Math.min(y1, v)));
+  const line = d3.line().defined((s) => s.v != null && !s.thin).x((s) => x(s.d)).y((s) => y(s.v));
+  if (isN) {
+    // 막대: 진행 중인 달·덜 들어온 날은 흐리게
+    const bw = Math.max(2, Math.min(28, slot * 0.66));
+    svg.append('g').selectAll('rect').data(series.filter((s) => s.v != null)).join('rect')
+      .attr('x', (s) => x(s.d) - bw / 2).attr('width', bw).attr('y', (s) => yc(s.v)).attr('height', (s) => Math.max(0, y(0) - yc(s.v))).attr('rx', Math.min(3, bw / 3))
+      .attr('fill', dash.colors[0]).attr('fill-opacity', (s) => (s.cur || s.thin ? 0.35 : 1));
+    const lastB = series.filter((s) => s.v != null).pop();
+    if (lastB) svg.append('text').attr('class', 'fn-strong').attr('x', x(lastB.d) + bw / 2 + 6).attr('y', yc(lastB.v) + 4).text(fmtV(lastB.v));
+  } else {
+  svg.append('g').selectAll('circle').data(all.filter((s) => s.thin)).join('circle').attr('cx', (s) => x(s.d)).attr('cy', (s) => yc(s.v)).attr('r', 3.5)
+    .attr('fill', 'var(--color-panel)').attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 1.5);
+  const solid = isN ? series.filter((s) => !s.thin && !s.cur) : series.filter((s) => !s.thin);
+  if (isN) {
+    const cur = series.filter((s) => s.cur && s.v != null && !s.thin);
+    const prevPt = solid.filter((s) => s.v != null).pop();
+    if (cur.length && prevPt) svg.append('path').attr('d', line([prevPt, ...cur])).attr('fill', 'none').attr('stroke', dash.colors[0]).attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
+  }
+  svg.append('path').attr('d', line(solid)).attr('fill', 'none').attr('stroke', dash.colors[0]).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+  if (series.length <= 16) svg.append('g').selectAll('circle').data(all.filter((s) => !s.thin && !s.cur)).join('circle').attr('cx', (s) => x(s.d)).attr('cy', (s) => y(s.v)).attr('r', 2.5).attr('fill', dash.colors[0]);
   const lastV = vals[vals.length - 1];
-  svg.append('circle').attr('cx', x(lastV.d)).attr('cy', y(lastV.v)).attr('r', 3.5).attr('fill', dash.colors[0]);
-  svg.append('text').attr('class', 'fn-strong').attr('x', x(lastV.d) + 8).attr('y', y(lastV.v) + 4).text(F.fmt.pct(lastV.v));
+  svg.append('circle').attr('cx', x(lastV.d)).attr('cy', y(lastV.v)).attr('r', 3.5).attr('fill', lastV.cur ? 'var(--color-panel)' : dash.colors[0]).attr('stroke', dash.colors[0]).attr('stroke-width', lastV.cur ? 1.5 : 0);
+  svg.append('text').attr('class', 'fn-strong').attr('x', x(lastV.d) + 8).attr('y', y(lastV.v) + 4).text(fmtV(lastV.v));
+  }
   const tip = F.tip(el);
   const dot = svg.append('circle').attr('r', 4).attr('fill', dash.colors[0]).attr('visibility', 'hidden');
   const near = (mx) => { const t = x.invert(mx); return series.reduce((b, s2) => (Math.abs(s2.d - t) < Math.abs(b.d - t) ? s2 : b)); };
@@ -1030,37 +1564,31 @@ dash.draw('weekly', (el) => {
     .on('pointermove', (ev) => {
       const s = near(d3.pointer(ev)[0]);
       if (s.v == null) { tip.hidden = true; dot.attr('visibility', 'hidden'); return; }
-      dot.attr('cx', x(s.d)).attr('cy', y(s.v)).attr('visibility', 'visible');
-      F.tipLines(tip, `${s.from.slice(5).replace('-', '/')} ~ ${s.to.slice(5).replace('-', '/')}`, [F.fmt.pct(s.v), `활동 ${s.n}건`]);
+      dot.attr('cx', x(s.d)).attr('cy', yc(s.v)).attr('visibility', s.thin || isN ? 'hidden' : 'visible');
+      const md = (d) => d.slice(5).replace('-', '/');
+      const head = unit === 'day' ? md(s.from) : unit === 'month' ? `${+s.from.slice(5, 7)}월${s.open ? ` (${md(s.to)}까지)` : ''}` : `${md(s.from)} ~ ${md(s.to)}`;
+      F.tipLines(tip, head + (s.part ? ' · 데이터 일부' : ''), [k === 'L' ? `랜딩 ${d3.format(',')(s.v)}명` : isN ? `청약 ${d3.format(',')(s.v)}건 (${denLab} ${d3.format(',')(s.den)}명)` : `${F.fmt.pct(s.v)} (${denLab} ${d3.format(',')(s.den)}명)`, ...(s.cur ? ['진행 중인 달이라 기준일까지 누적'] : []), ...(s.thin ? [isN ? '평소보다 매우 적은 구간(덜 들어온 날 등)' : '표본이 평소보다 매우 적어 축 범위에서 뺐습니다'] : []), `활동 ${s.n}건`]);
       const [px, py] = d3.pointer(ev, el); F.place(el, tip, px, py);
     })
     .on('pointerleave', () => { tip.hidden = true; dot.attr('visibility', 'hidden'); })
-    .on('click', (ev) => { const s = near(d3.pointer(ev)[0]); dash.setParams({ asel: `w:${s.from}~${s.to}` }); });
+    .on('click', (ev) => { const s = near(d3.pointer(ev)[0]); dash.setParams({ asel: s.from === s.to ? `d:${s.from}` : `w:${s.from}~${s.to}` }); });
 });
 
-dash.draw('daily', (el) => {
+dash.draw('weekbars', (el) => {
   el.replaceChildren();
   if (!F.ready()) { el.textContent = '—'; return; }
   const st = F.state();
-  const by = F.memo(`day|${JSON.stringify(st)}`, (rows) => {
-    const mm = new Map();
-    for (const r of rows) {
-      if (r.일자 < st.start || r.일자 > st.end || !F.match(r, st)) continue;
-      if (!mm.has(r.일자)) mm.set(r.일자, F.zero());
-      F.add(mm.get(r.일자), r);
-    }
-    return mm;
-  });
-  const days = [];
-  for (let t = Date.parse(st.start + 'T00:00:00Z'); t <= Date.parse(st.end + 'T00:00:00Z'); t += 864e5) days.push(F.iso(new Date(t)));
-  if (!days.length) { el.textContent = '—'; return; }
-  const acts = F.acts(st).filter((a) => F.overlap(a, st.start, st.end)).sort((a, b) => (a.시작일 < b.시작일 ? -1 : 1));
+  const first = F.memo('firstDay', (rows) => rows.reduce((m, r) => (r.일자 < m ? r.일자 : m), '9999'));
+  const weeks = F.weekly(st).map((w) => ({ ...w, partial: (w.part && w.to >= first) || w.open, empty: w.to < first }));
+  const lo = weeks[0].from, hi = weeks[weeks.length - 1].to;
+  const idxOf = (d) => weeks.findIndex((w) => d >= w.from && d <= w.to);
+  const acts = F.acts(st).filter((a) => F.overlap(a, lo, hi)).sort((a, b) => (a.시작일 < b.시작일 ? -1 : 1));
   const MAXL = 4, lanes = [];
   let overflow = 0;
   const placed = [];
   for (const a of acts) {
-    const s = a.시작일 < st.start ? st.start : a.시작일;
-    const e0 = a.종료일 || a.시작일, e = e0 > st.end ? st.end : e0;
+    const s = Math.max(0, idxOf(a.시작일 < lo ? lo : a.시작일));
+    const e0 = a.종료일 || a.시작일, e = idxOf(e0 > hi ? hi : e0);
     let i = lanes.findIndex((end) => end < s);
     if (i < 0) i = lanes.length;
     if (i >= MAXL) { overflow++; continue; }
@@ -1068,49 +1596,69 @@ dash.draw('daily', (el) => {
     placed.push({ a, s, e, i });
   }
   const sel = F.sel();
-  const W = Math.max(280, el.clientWidth), laneH = 14, legendH = 22;
+  const W = Math.max(280, el.clientWidth), laneH = 14, m = { r: 8, b: 24, l: 8 };
+  const svg = d3.select(el).append('svg').attr('width', '100%');
+  const types = F.atCats().filter((t) => placed.some((p) => F.atCat(p.a.활동유형) === t)).concat(placed.some((p) => !F.atCat(p.a.활동유형)) ? [''] : []);
+  // 범례: 카드 폭을 넘으면 다음 줄로
+  let lx = 0, ly = 8, lrows = types.length ? 1 : 0;
+  const legendRight = W - m.r - (overflow ? 130 : 0);
+  types.forEach((t) => {
+    const g = svg.append('g');
+    g.append('circle').attr('cx', 4).attr('cy', 0).attr('r', 4).attr('fill', F.typeColor(t));
+    const tx = g.append('text').attr('x', 12).attr('y', 4).text(t || '유형 미지정');
+    const iw = 12 + tx.node().getComputedTextLength() + 12;
+    if (lx > 0 && lx + iw > legendRight) { lx = 0; ly += 18; lrows++; }
+    g.attr('transform', `translate(${lx},${ly})`);
+    lx += iw;
+  });
+  const legendH = Math.max(1, lrows) * 18 + 4;
   const top = legendH + Math.max(1, lanes.length) * laneH + 10;
-  const H = top + 190, m = { r: 8, b: 24, l: 8 };
-  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-  const yMax = d3.max(days, (d) => (by.get(d) || F.zero()).N) || 1;
+  const H = top + 190;
+  svg.attr('viewBox', `0 0 ${W} ${H}`);
+  const yMax = d3.max(weeks, (w) => w.N) || 1;
   const y = d3.scaleLinear([0, yMax * 1.1], [H - m.b, top]).nice();
   const ya = svg.append('g').call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s')).tickSize(0)).attr('font-size', null).attr('font-family', null);
   ya.select('.domain').remove();
   let lw = 0; ya.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
   m.l = lw + 12; ya.attr('transform', `translate(${m.l - 6},0)`);
-  const x = d3.scaleBand(days, [m.l, W - m.r]).padding(0.2);
-  const types = F.ATYPES.filter((t) => placed.some((p) => p.a.활동유형 === t)).concat([...new Set(placed.map((p) => p.a.활동유형))].filter((t) => !F.ATYPES.includes(t)));
-  let lx = m.l;
-  types.forEach((t) => {
-    const g = svg.append('g').attr('transform', `translate(${lx},8)`);
-    g.append('circle').attr('cx', 4).attr('cy', 0).attr('r', 4).attr('fill', F.typeColor(t));
-    const tx = g.append('text').attr('x', 12).attr('y', 4).text(t);
-    lx += 12 + tx.node().getComputedTextLength() + 12;
-  });
+  const x = d3.scaleBand(weeks.map((w) => w.to), [m.l, W - m.r]).padding(0.25);
+  const xs = (i) => x(weeks[i].to);
   if (overflow) svg.append('text').attr('x', W - m.r).attr('y', 12).attr('text-anchor', 'end').text(`+${overflow}건은 목록에서 확인`);
   svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).attr('stroke', 'var(--cds-chart-grid)');
-  const every = Math.max(1, Math.ceil(days.length / Math.max(2, Math.floor((W - m.l) / 52))));
-  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(days.filter((_, i) => i % every === 0)).tickFormat((d) => `${+d.slice(5, 7)}/${+d.slice(8)}`).tickSizeOuter(0)).attr('font-size', null).attr('font-family', null);
-  const inSel = (d) => (sel.kind === 'd' || sel.kind === 'w' ? d >= sel.from && d <= sel.to : true);
-  svg.append('g').selectAll('rect').data(days).join('rect')
-    .attr('x', (d) => x(d)).attr('width', x.bandwidth())
-    .attr('y', (d) => y((by.get(d) || F.zero()).N)).attr('height', (d) => y(0) - y((by.get(d) || F.zero()).N))
-    .attr('rx', Math.min(3, x.bandwidth() / 2)).attr('fill', dash.colors[0]).attr('fill-opacity', (d) => (inSel(d) ? 1 : 0.3));
+  const every = Math.max(1, Math.ceil(weeks.length / Math.max(2, Math.floor((W - m.l) / 74))));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues(weeks.filter((_, i) => (weeks.length - 1 - i) % every === 0).map((w) => w.to)).tickFormat((d) => { const w = weeks.find((q) => q.to === d); return `${+w.from.slice(5, 7)}/${+w.from.slice(8)}~`; }).tickSizeOuter(0))
+    .attr('font-size', null).attr('font-family', null).call((g) => F.fitTicks(g, W));
+  // 필터에서 선택한 기간에 걸친 주를 옅게 칠합니다.
+  const ins = weeks.map((w, i) => (w.insel ? i : -1)).filter((i) => i >= 0);
+  if (ins.length) {
+    const pad = x.step() * x.paddingInner() / 2;
+    const x0 = xs(ins[0]) - pad, x1 = xs(ins[ins.length - 1]) + x.bandwidth() + pad;
+    svg.insert('rect', ':first-child').attr('class', 'fn-insel').attr('x', x0).attr('y', top - 6).attr('width', x1 - x0).attr('height', H - m.b - top + 6).attr('rx', 4);
+  }
+  const inSel = (w) => (sel.kind === 'w' || sel.kind === 'd' ? w.to >= sel.from && w.from <= sel.to : true);
+  svg.append('g').selectAll('rect').data(weeks.filter((w) => !w.empty)).join('rect')
+    .attr('x', (w) => x(w.to)).attr('width', x.bandwidth())
+    .attr('y', (w) => y(w.N)).attr('height', (w) => y(0) - y(w.N))
+    .attr('rx', Math.min(3, x.bandwidth() / 2)).attr('fill', dash.colors[0])
+    .attr('fill-opacity', (w) => (!inSel(w) ? 0.3 : w.partial ? 0.5 : 1));
+  svg.append('g').selectAll('text').data(weeks.filter((w) => w.empty)).join('text')
+    .attr('x', (w) => x(w.to) + x.bandwidth() / 2).attr('y', y(0) - 6).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').text('—');
   const tip = F.tip(el);
   const showTip = (ev, head, lines) => { F.tipLines(tip, head, lines); const [px, py] = d3.pointer(ev, el); F.place(el, tip, px, py); };
-  svg.append('g').selectAll('rect').data(days).join('rect')
-    .attr('x', (d) => x(d) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', top - 4).attr('height', H - m.b - top + 4)
+  svg.append('g').selectAll('rect').data(weeks).join('rect')
+    .attr('x', (w) => x(w.to) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', top - 4).attr('height', H - m.b - top + 4)
     .attr('fill', 'transparent').style('cursor', 'pointer')
-    .on('pointermove', (ev, d) => {
-      const a = by.get(d) || F.zero();
-      const r = F.rate(a.C, a.L);
-      const here = acts.filter((q) => F.overlap(q, d, d));
-      showTip(ev, d, [`청약 ${d3.format(',')(a.N)}건`, `랜딩 기준 전환율 ${r == null ? '표본 부족' : F.fmt.pct(r)}`, `활동 ${here.length}건`, ...here.slice(0, 3).map((q) => `· ${q.제목}`), ...(here.length > 3 ? [`· 외 ${here.length - 3}건`] : [])]);
+    .on('pointermove', (ev, w) => {
+      const here = acts.filter((q) => F.overlap(q, w.from, w.to));
+      const head = `${w.from.slice(5).replace('-', '/')} ~ ${w.to.slice(5).replace('-', '/')}`;
+      if (w.empty) { showTip(ev, head, ['데이터 없음']); return; }
+      showTip(ev, head, [`청약 ${d3.format(',')(w.N)}건${w.open ? ' (진행 중인 주)' : w.partial ? ' (일부 날짜만)' : ''}`, `랜딩 기준 전환율(랜딩 → 청약완료) ${w.rL == null ? '—' : F.fmt.pct(w.rL)}`, `활동 ${here.length}건`, ...here.slice(0, 3).map((q) => `· ${q.제목}`), ...(here.length > 3 ? [`· 외 ${here.length - 3}건`] : [])]);
     })
     .on('pointerleave', () => { tip.hidden = true; })
-    .on('click', (_, d) => dash.setParams({ asel: `d:${d}` }));
+    .on('click', (_, w) => dash.setParams({ asel: `w:${w.from}~${w.to}` }));
   svg.append('g').selectAll('rect').data(placed).join('rect')
-    .attr('x', (p) => x(p.s)).attr('width', (p) => Math.max(8, x(p.e) - x(p.s) + x.bandwidth()))
+    .attr('x', (p) => xs(p.s)).attr('width', (p) => Math.max(8, xs(p.e) - xs(p.s) + x.bandwidth()))
     .attr('y', (p) => legendH + p.i * laneH + 3).attr('height', 8).attr('rx', 4)
     .attr('fill', (p) => F.typeColor(p.a.활동유형)).attr('fill-opacity', (p) => (sel.kind === 'a' && sel.id !== p.a.활동ID ? 0.3 : 1))
     .style('cursor', 'pointer')
@@ -1132,8 +1680,7 @@ dash.draw('act-sel', (el) => {
 
 dash.draw('act-type', (sel) => {
   const rows = F.actRows() || [];
-  const present = [...new Set(rows.map((a) => a.활동유형).filter(Boolean))];
-  const types = F.ATYPES.filter((t) => present.includes(t)).concat(present.filter((t) => !F.ATYPES.includes(t)));
+  const types = F.atCats();
   sel.replaceChildren(new Option('활동유형 전체', ''), ...types.map((t) => new Option(t, t)));
   const cur = dash.params().atype || '';
   sel.value = types.includes(cur) ? cur : '';
@@ -1144,7 +1691,7 @@ dash.draw('act-list', (el) => {
   el.replaceChildren();
   if (!F.ready() || !F.actRows()) return;
   const sel = F.sel();
-  const scope = (a) => ['상품군', '상품', '채널', '세부채널'].map((k) => a[k]).filter(Boolean).join(' · ') || '전체 적용';
+  const scope = (a) => ['상품군', '상품', '채널', '세부채널'].map((k) => a[k] || ((a.공통필드 || []).includes(k) ? '공통' : '')).filter(Boolean).join(' · ') || '전체 적용';
   for (const a of F.actList()) {
     const art = document.createElement('article');
     art.className = 'fn-act' + (sel.kind === 'a' ? ' fn-act-on' : '');
@@ -1162,7 +1709,16 @@ dash.draw('act-list', (el) => {
     if (src) {
       const img = document.createElement('img');
       img.className = 'fn-act-img'; img.src = src; img.alt = a.제목 || a.활동ID; img.loading = 'lazy';
-      img.addEventListener('click', () => img.classList.toggle('fn-act-big'));
+      const cap = `${a.활동ID} ${a.제목 || ''}`.trim();
+      img.tabIndex = 0; img.setAttribute('role', 'button'); img.title = '크게 보기';
+      img.addEventListener('click', () => F.lightbox(src, cap));
+      img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); F.lightbox(src, cap); } });
+      img.addEventListener('error', () => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'fn-act-imglink'; btn.textContent = '이미지 열기';
+        btn.addEventListener('click', () => F.lightbox(src, cap));
+        img.replaceWith(btn);
+      });
       art.append(img);
     }
     el.append(art);
@@ -1187,7 +1743,7 @@ document.querySelectorAll('#seg-table th[data-sort]').forEach((th) => th.querySe
   });
   dash.draw('seg-body');
 }));
-F.AXES = { 상품: ['상품군', '상품'], 채널: ['채널', '세부채널'] };
+F.AXES = { 상품: ['상품군', '상품'], 채널: ['채널', '채널세부'] };
 F.segRow = (name, a, b) => {
   const r = F.rates(a), q = F.rates(b || F.zero());
   return { name, L: a.L, r1: r.r1, r2: r.r2, r3: r.r3, rL: r.rL, dL: r.rL != null && q.rL != null ? r.rL - q.rL : null, N: a.N, P: a.P };
@@ -1212,7 +1768,7 @@ dash.draw('seg-body', (tb) => {
   const st = F.state();
   const pc = F.cut(st, pd);
   const cc = cd ? F.cut(st, cd) : null;
-  const md = axis === '채널' ? '채널중분류' : null;
+  const md = axis === '채널' ? '채널중' : null;
   const mc = md ? F.cut(st, md) : null;
   const par = F.parents();
   const parentOf = cd ? par[cd] : null;
@@ -1221,7 +1777,7 @@ dash.draw('seg-body', (tb) => {
     tr.insertCell().textContent = F.fmt.count(r.L);
     for (const k of ['r1', 'r2', 'rL']) {
       const td = tr.insertCell();
-      if (r[k] == null) { td.textContent = '표본 부족'; td.className = 'fn-na'; } else td.textContent = F.fmt.pct(r[k]);
+      if (r[k] == null) { td.textContent = '—'; td.className = 'fn-na'; } else td.textContent = F.fmt.pct(r[k]);
     }
     const d = tr.insertCell();
     if (r.dL == null) d.textContent = '—'; else { d.textContent = F.fmt.pp(r.dL); d.className = r.dL > 0 ? 'fn-up' : r.dL < 0 ? 'fn-down' : ''; }
@@ -1240,17 +1796,17 @@ dash.draw('seg-body', (tb) => {
     tr.className = 'fn-click';
     tr.onclick = () => { const key = axis + '|' + p.name; if (F.open.has(key)) F.open.delete(key); else F.open.add(key); dash.draw('seg-body'); };
     if (!open) continue;
-    const kidsOf = (mid) => F.sortRows([...cc.cur].filter(([k]) => parentOf.get(k) === p.name && (!md || par.세부중분류.get(k) === mid)).map(([k, a]) => F.segRow(k, a, cc.prev.get(k))));
-    const mids = md ? F.sortRows([...mc.cur].filter(([k]) => k && par.채널중분류.get(k) === p.name).map(([k, a]) => F.segRow(k, a, mc.prev.get(k)))) : [];
+    const kidsOf = (mid) => F.sortRows([...cc.cur].filter(([k]) => parentOf.get(k) === p.name && (!md || (par.세부중분류.get(k) || '') === mid)).map(([k, a]) => ({ ...F.segRow(F.short(k), a, cc.prev.get(k)), key: k })));
+    const mids = md ? F.sortRows([...mc.cur].filter(([k]) => k && par.채널중.get(k) === p.name).map(([k, a]) => ({ ...F.segRow(F.short(k), a, mc.prev.get(k)), key: k }))) : [];
     for (const m of mids) {
-      const mkey = `${axis}|${p.name}|${m.name}`;
+      const mkey = `${axis}|${m.key}`;
       const mopen = F.open.has(mkey);
-      const mr = tb.insertRow(); mr.className = 'fn-mid fn-click'; mr.dataset.key = m.name;
+      const mr = tb.insertRow(); mr.className = 'fn-mid fn-click'; mr.dataset.key = m.key;
       cells(mr, { ...m, name: (mopen ? '▾ ' : '▸ ') + m.name });
       mr.onclick = () => { if (F.open.has(mkey)) F.open.delete(mkey); else F.open.add(mkey); dash.draw('seg-body'); };
-      if (mopen) for (const k of kidsOf(m.name)) { const cr = tb.insertRow(); cr.className = 'fn-child fn-child2'; cr.dataset.key = k.name; cells(cr, k); }
+      if (mopen) for (const k of kidsOf(m.key)) { const cr = tb.insertRow(); cr.className = 'fn-child fn-child2'; cr.dataset.key = k.key; cells(cr, k); }
     }
-    for (const k of kidsOf('')) { const cr = tb.insertRow(); cr.className = 'fn-child'; cr.dataset.key = k.name; cells(cr, k); }
+    for (const k of kidsOf('')) { const cr = tb.insertRow(); cr.className = 'fn-child'; cr.dataset.key = k.key; cells(cr, k); }
   }
 });
 
@@ -1258,18 +1814,39 @@ dash.draw('scatter', (el) => {
   el.replaceChildren();
   if (!F.ready()) { el.textContent = '—'; return; }
   const axis = dash.params().axis || '상품';
-  const cd = axis === '상품' ? '상품' : '세부채널';
+  const cd = axis === '상품' ? '상품' : '채널세부';
   const pd = axis === '상품' ? '상품군' : '채널';
-  const c = F.cut(F.state(), cd);
+  const st = F.state(), c = F.cut(st, cd);
   const parentOf = F.parents()[cd];
-  const pts = [...c.cur].map(([k, a]) => ({ k, p: parentOf.get(k), L: a.L, r: F.rate(a.C, a.L), P: a.P })).filter((d) => d.r != null);
+  // 무료미니와 상품명 없는 미니는 이 차트에서 뺍니다: 상품 점을 없애고, 세부채널 점에서도 그 몫을 뺍니다.
+  // 무료미니는 이미 랜딩·완료 유저에서 빠져 있으므로 월P(점 크기)만, 상품명 없는 미니는 랜딩·완료·월P를 모두 뺍니다.
+  // 상품 필터로 그 상품을 직접 고른 경우만 그대로 보여 줍니다.
+  const par상품 = F.parents().상품;
+  const isBlankMini = (k) => k === '(상품명 없음)' && par상품.get(k) === '미니';
+  const drop = (k) => !st.product.includes(k) && (F.isFree(k) || isBlankMini(k));
+  const sub = new Map();
+  for (const dp of [...par상품.keys()].filter(drop)) {
+    const onlyP = F.isFree(dp);
+    for (const [k, a] of F.cut({ ...st, product: [dp] }, cd).cur) {
+      const t = sub.get(k) ?? { L: 0, C: 0, P: 0 };
+      t.P += a.P; if (!onlyP) { t.L += a.L; t.C += a.C; }
+      sub.set(k, t);
+    }
+  }
+  const pts = [...c.cur].filter(([k]) => !(cd === '상품' && drop(k)))
+    .map(([k, a]) => { const t = sub.get(k) ?? { L: 0, C: 0, P: 0 }; const L = a.L - t.L; return { k, p: parentOf.get(k), L, r: F.rate(a.C - t.C, L), P: Math.max(0, a.P - t.P) }; })
+    .filter((d) => d.r != null);
   if (!pts.length) { el.textContent = '—'; return; }
   const parents = axis === '상품' ? F.GROUPS : F.CHANNELS;
   const color = (p) => dash.colors[Math.max(0, parents.indexOf(p)) % dash.colors.length];
   const W = Math.max(280, el.clientWidth), H = 340, m = { t: 30, r: 16, b: 34, l: 8 };
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-  const y = d3.scaleLinear([0, d3.max(pts, (d) => d.r) * 1.12], [H - m.b, m.t]).nice();
-  const ya = svg.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0%')).tickSize(0)).attr('font-size', null).attr('font-family', null);
+  // 랜딩이 아주 적은 점(기준 미만)은 전환율이 0%·100%로 튀기 쉬워 축 범위에서 빼고 위쪽 가장자리에 빈 점으로 둡니다.
+  const big = pts.filter((d) => d.L >= F.CONST.MIN);
+  const yTop = d3.max(big.length ? big : pts, (d) => d.r) * 1.12 || 0.01;
+  pts.forEach((d) => { d.out = d.r > yTop; });
+  const y = d3.scaleLinear([0, yTop], [H - m.b, m.t]).nice();
+  const ya = svg.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(F.axisPct(...y.domain(), 5)).tickSize(0)).attr('font-size', null).attr('font-family', null);
   ya.select('.domain').remove();
   let lw = 0; ya.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
   m.l = lw + 12; ya.attr('transform', `translate(${m.l - 6},0)`);
@@ -1291,10 +1868,10 @@ dash.draw('scatter', (el) => {
   });
   const tip = F.tip(el);
   svg.append('g').selectAll('circle').data(pts.sort((a, b) => b.P - a.P)).join('circle')
-    .attr('cx', (d) => x(d.L)).attr('cy', (d) => y(d.r)).attr('r', (d) => rr(d.P))
-    .attr('fill', (d) => color(d.p)).attr('fill-opacity', 0.55).attr('stroke', (d) => color(d.p)).attr('stroke-width', 1)
+    .attr('cx', (d) => x(d.L)).attr('cy', (d) => (d.out ? m.t : y(d.r))).attr('r', (d) => (d.out ? 5 : rr(d.P)))
+    .attr('fill', (d) => (d.out ? 'var(--color-panel)' : color(d.p))).attr('fill-opacity', (d) => (d.out ? 1 : 0.55)).attr('stroke-width', (d) => (d.out ? 1.5 : 1)).attr('stroke', (d) => color(d.p))
     .on('pointermove', (ev, d) => {
-      F.tipLines(tip, `${d.k} · ${d.p}`, ['랜딩 ' + F.fmt.count(d.L) + '명', '랜딩 기준 전환율 ' + F.fmt.pct(d.r), '월P ' + F.fmt.won(d.P)]);
+      F.tipLines(tip, `${F.short(d.k)} · ${d.p}`, ['랜딩 ' + F.fmt.count(d.L) + '명', '랜딩 기준 전환율(랜딩 → 청약완료) ' + F.fmt.pct(d.r), '월P ' + F.fmt.won(d.P), ...(d.out ? ['표본이 작아 축 위쪽 가장자리에 표시'] : [])]);
       const [px, py] = d3.pointer(ev, el); F.place(el, tip, px, py);
     })
     .on('pointerleave', () => { tip.hidden = true; });
