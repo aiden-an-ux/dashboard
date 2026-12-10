@@ -62,6 +62,70 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-cmp-legend .sw.main { height: 10px; width: 10px; border-radius: 2px; }
 .fn-cmp-legend .t { font-weight: 700; margin-right: 4px; }
 .fn-cmp-legend .x { margin-left: auto; appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--color-fg-muted); text-decoration: underline; cursor: pointer; }
+.fn { --bp-accent: #2F6FD8; --bp-orange: #E8833A; --bp-purple: #8E5BD8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fn { --bp-accent: #7FA9EE; --bp-orange: #F2A66B; --bp-purple: #B79AF0; } }
+:root[data-theme="dark"] .fn { --bp-accent: #7FA9EE; --bp-orange: #F2A66B; --bp-purple: #B79AF0; }
+.fn-tabs { align-items: flex-end; gap: 0; }
+.fn-tabgroup { display: flex; align-items: flex-end; gap: var(--cds-gap-xs); position: relative; padding-top: 18px; flex: none; }
+.fn-tabgroup-lab { position: absolute; top: 0; left: var(--cds-pad-md); font-size: 11px; letter-spacing: .04em; color: var(--color-fg-muted); white-space: nowrap; }
+.fn-tabgroup-svc { margin-left: var(--cds-gap-md); padding-left: var(--cds-gap-md); border-left: 1px solid var(--color-border-line); }
+.fn-tab-svc[aria-selected="true"] { color: var(--bp-accent); border-bottom-color: var(--bp-accent); }
+.fn-tab-svc { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 40rem) { .fn-tabs { flex-wrap: wrap; overflow: visible; row-gap: 4px; } .fn-tabgroup { flex-wrap: wrap; } .fn-tabgroup-svc { margin-left: 0; padding-left: 0; border-left: 0; } }
+.fn-tab-svc::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--bp-accent); }
+.fn-bp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-sm); padding-left: 12px; border-left: 4px solid var(--bp-accent); }
+.fn-bp-title { margin: 0; font-size: var(--cds-font-size-heading); font-size: 22px; color: var(--color-fg); }
+.fn-bp-badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: 700; color: #fff; background: var(--bp-orange); vertical-align: 1px; }
+.fn-bp-badge:empty { display: none; }
+.fn-bp-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-md); padding: var(--cds-pad-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.fn-bp-filters .dash-select { height: 34px; box-sizing: border-box; line-height: 1.2; }
+.fn-bp-filters .fn-seg { height: 34px; }
+.fn-bp-period { margin: 0 0 4px auto; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fn-bp-msg:empty { display: none; }
+.fn-bp-msg { margin-bottom: var(--cds-gap-md); padding: var(--cds-pad-md); border: 1px dashed var(--color-border-line); border-radius: var(--cds-radius); color: var(--color-fg-muted); }
+.fn-bp-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cds-gap-md); }
+.fn-bp-kpis .fn-kpi { border-top: 3px solid var(--bp-accent); }
+@media (max-width: 56rem) { .fn-bp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 26rem) { .fn-bp-kpis { grid-template-columns: 1fr; } }
+.fn-bp-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 6px; font-size: var(--cds-font-size-caption); color: var(--color-fg); }
+.fn-bp-legend:empty { display: none; }
+.fn-bp-legend .k { display: inline-flex; align-items: center; gap: 6px; }
+.fn-bp-legend button.k { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.fn-bp-legend .k[aria-pressed="false"] { opacity: .45; }
+.fn-bp-legend .sw { width: 14px; height: 4px; border-radius: 2px; }
+.fn-bp-legend .sw.bar { width: 10px; height: 10px; border-radius: 2px; }
+.fn-bp-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.fn-bp-row { display: grid; grid-template-columns: minmax(6rem, 9rem) 1fr auto; align-items: center; gap: 10px; }
+.fn-bp-row .nm { font-size: var(--cds-font-size-body); color: var(--color-fg); }
+.fn-bp-row .bar { height: 10px; border-radius: 5px; background: var(--color-field); overflow: hidden; }
+.fn-bp-row .bar i { display: block; height: 100%; border-radius: 5px; background: var(--bp-accent); }
+.fn-bp-row .v { text-align: right; font-variant-numeric: tabular-nums; min-width: 6.5rem; }
+.fn-bp-row .v b { font-size: 18px; font-weight: 600; color: var(--color-fg); }
+.fn-bp-row .v small { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fn-bp-heat { display: grid; grid-template-columns: minmax(5rem, 8rem) 1fr; gap: 6px 10px; align-items: stretch; margin-top: 6px; }
+.fn-bp-heat .nm { align-self: center; color: var(--color-fg); }
+.fn-bp-heat .cell { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.fn-bp-heat .cell b { font-weight: 700; }
+.fn-bp-heat .cell span { font-size: var(--cds-font-size-caption); opacity: .85; }
+.fn-bp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--cds-gap-md); }
+.fn-bp-chips button { appearance: none; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-field); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 4px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.fn-bp-chips button i { width: 8px; height: 8px; border-radius: 50%; }
+.fn-bp-chips button[aria-pressed="true"] { background: var(--bp-accent); border-color: var(--bp-accent); color: var(--color-panel); font-weight: 700; }
+.fn-bp-chips button[aria-pressed="true"] i { box-shadow: 0 0 0 1.5px var(--color-panel); }
+.fn-bp-fun { display: flex; flex-direction: column; gap: 0; }
+.fn-bp-fstep { display: grid; grid-template-columns: minmax(5.5rem, 7rem) 1fr minmax(5.5rem, auto); align-items: center; gap: 10px; }
+.fn-bp-fstep .nm { font-weight: 600; color: var(--color-fg); }
+.fn-bp-fstep .bar { height: 28px; border-radius: 6px; background: var(--color-field); overflow: hidden; }
+.fn-bp-fstep .bar i { display: block; height: 100%; border-radius: 6px; background: var(--bp-accent); }
+.fn-bp-fstep .v { text-align: right; font-variant-numeric: tabular-nums; font-size: 16px; color: var(--color-fg); }
+.fn-bp-fgap { display: grid; grid-template-columns: minmax(5.5rem, 7rem) 1fr; gap: 10px; padding: 6px 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fn-bp-fgap b { color: var(--color-fg); font-size: var(--cds-font-size-body); }
+.fn-bp-ftotal { margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-sm); border-top: 1px dashed var(--color-border-line); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fn-bp-ftotal b { font-size: 18px; color: var(--color-fg); }
+.fn-bp-quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-md); min-width: 0; }
+@media (max-width: 40rem) { .fn-bp-quad { grid-template-columns: 1fr; } .fn-bp-period { margin-left: 0; } }
+.fn-bp-defs dt { font-weight: 600; margin-top: 8px; }
+.fn-bp-defs dd { margin: 2px 0 0; color: var(--color-fg-muted); }
 .fn-insel { fill: var(--color-ok); fill-opacity: 0.08; }
 .fn-ms { position: relative; }
 .fn-filters .dash-select, .fn-ms-btn { height: 34px; box-sizing: border-box; line-height: 1.2; }
@@ -187,10 +251,17 @@ main{max-width:1400px;margin:0 auto;padding:24px}
   </header>
 
   <nav class="fn-tabs" role="tablist" aria-label="대시보드 탭">
-    <button class="fn-tab" role="tab" type="button" id="tab-summary" data-tab="summary" aria-selected="true">요약</button>
-    <button class="fn-tab" role="tab" type="button" id="tab-funnel" data-tab="funnel" aria-selected="false">퍼널 진단</button>
-    <button class="fn-tab" role="tab" type="button" id="tab-segment" data-tab="segment" aria-selected="false">세그먼트 상세</button>
-    <button class="fn-tab" role="tab" type="button" id="tab-defs" data-tab="defs" aria-selected="false">지표 정의</button>
+    <div class="fn-tabgroup">
+      <span class="fn-tabgroup-lab" aria-hidden="true">상품 퍼널</span>
+      <button class="fn-tab" role="tab" type="button" id="tab-summary" data-tab="summary" aria-selected="true">요약</button>
+      <button class="fn-tab" role="tab" type="button" id="tab-funnel" data-tab="funnel" aria-selected="false">퍼널 진단</button>
+      <button class="fn-tab" role="tab" type="button" id="tab-segment" data-tab="segment" aria-selected="false">세그먼트 상세</button>
+      <button class="fn-tab" role="tab" type="button" id="tab-defs" data-tab="defs" aria-selected="false">지표 정의</button>
+    </div>
+    <div class="fn-tabgroup fn-tabgroup-svc">
+      <span class="fn-tabgroup-lab" aria-hidden="true">서비스</span>
+      <button class="fn-tab fn-tab-svc" role="tab" type="button" id="tab-barun" data-tab="barun" aria-selected="false">바른플랜</button>
+    </div>
   </nav>
 
   <div class="fn-filters" id="filters" hidden>
@@ -307,7 +378,7 @@ main{max-width:1400px;margin:0 auto;padding:24px}
     <div class="fn-section fn-grid fn-grid-wide" id="activity-area">
       <div class="fn-card" id="weekly-count">
         <div class="fn-card-title">주별 청약 건수와 활동</div>
-        <p class="fn-note">주 데이터 12주(월~일)이며, 필터에서 고른 기간이 항상 들어가도록 기간의 끝 주를 오른쪽 끝으로 잡습니다(기간이 12주보다 길면 늘어남). 고른 기간은 옅은 초록으로 칠합니다. 주 파일에 아직 없는 진행 중인 주는 표시하지 않고 나머지 필터는 적용합니다. 막대를 누르면 그 주의 활동을, 위쪽 활동 표시를 누르면 그 활동만 봅니다. 색은 활동유형이고, 흐린 막대는 데이터가 일부 날짜만 있는 주입니다.</p>
+        <p class="fn-note">막대를 누르면 그 주의 활동을, 위쪽 활동 표시를 누르면 그 활동만 봅니다. 색은 활동유형이고, 흐린 막대는 데이터가 일부 날짜만 있는 주입니다.</p>
         <div class="fn-chart" data-draw="weekbars" data-source="funnel period activities" style="min-height:280px"></div>
       </div>
       <div class="fn-card" id="activity">
@@ -330,7 +401,7 @@ main{max-width:1400px;margin:0 auto;padding:24px}
       <div class="fn-card-head">
         <div>
           <h2 class="fn-h2">전환율 추이</h2>
-          <p class="fn-sub">필터에서 고른 기간이 항상 들어가도록 기간의 끝을 오른쪽 끝으로 잡고, 고른 기간은 옅은 초록으로 칠합니다. 일별은 일 데이터 84일, 주별은 주 데이터 12주(월~일), 월별은 월 데이터 12개월(이번 달은 기준일까지)이며, 기간이 더 길면 그만큼 늘어납니다. 데이터가 시작되기 전 구간은 빼고, 그만큼 선택 기간 뒤쪽으로 채웁니다. 나머지 필터는 적용됩니다. 위쪽 숫자는 그 구간에 겹치는 활동 수이며, 차트를 누르면 그 구간의 활동을 봅니다.</p>
+          <p class="fn-sub">일별은 일 데이터 84일, 주별은 주 데이터 12주(월~일), 월별은 월 데이터 12개월(이번 달은 기준일까지)이며, 기간이 더 길면 그만큼 늘어납니다. 위쪽 숫자는 그 구간에 겹치는 활동 수이며, 차트를 누르면 그 구간의 활동을 봅니다.</p>
         </div>
         <div class="fn-seg" data-param="tunit" data-default="week" role="group" aria-label="추이 단위">
           <button type="button" data-value="day">일별</button><button type="button" data-value="week">주별</button><button type="button" data-value="month">월별</button>
@@ -405,6 +476,121 @@ main{max-width:1400px;margin:0 auto;padding:24px}
         <p class="fn-note">가로축은 랜딩 수(로그), 세로축은 랜딩 기준 청약 전환율, 점 크기는 월P입니다. 점선은 각 축의 중앙값입니다. 상품 축이면 세부상품, 그 외에는 세부채널을 찍습니다. 무료미니와 상품명 없는 미니는 표시하지 않습니다.</p>
         <div class="fn-chart" data-draw="scatter" data-source="funnel period" style="min-height:340px"></div>
       </div>
+    </div>
+  </section>
+
+  <section class="fn-page fn-bp" id="barun" role="tabpanel" aria-labelledby="tab-barun" hidden>
+    <div class="fn-bp-head">
+      <div>
+        <h2 class="fn-bp-title">바른플랜</h2>
+        <p class="fn-sub">유입 → 본인인증 → 내보험 → 맞춤설계 → 청약까지의 서비스 퍼널입니다. <span class="fn-bp-badge" data-draw="bp-badge">가상 데이터</span></p>
+      </div>
+    </div>
+    <div class="fn-bp-filters">
+      <div class="fn-fg" role="group" aria-labelledby="bp-fg-period">
+        <div class="fn-fg-h"><span id="bp-fg-period">기간</span></div>
+        <div class="fn-fg-row">
+          <label class="fn-f"><span>시작일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="start" data-source="funnel" aria-label="시작일"></label>
+          <span class="fn-fg-sep" aria-hidden="true">~</span>
+          <label class="fn-f"><span>종료일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="end" data-source="funnel" aria-label="종료일"></label>
+          <label class="fn-f"><span>빠른 선택</span><select class="dash-select" data-draw="ppreset" data-source="funnel" aria-label="빠른 기간 선택"></select></label>
+        </div>
+      </div>
+      <div class="fn-fg" role="group" aria-labelledby="bp-fg-unit">
+        <div class="fn-fg-h"><span id="bp-fg-unit">추이 단위</span></div>
+        <div class="fn-fg-row"><div class="fn-seg" data-param="bunit" data-default="day" role="group" aria-label="추이 단위"><button type="button" data-value="day">일별</button><button type="button" data-value="week">주별</button><button type="button" data-value="month">월별</button></div></div>
+      </div>
+      <p class="fn-bp-period" data-draw="bp-period"></p>
+    </div>
+    <div class="fn-bp-msg" data-draw="bp-msg"></div>
+
+    <div class="fn-section">
+      <div class="fn-bp-kpis">
+        <div class="fn-kpi"><div class="fn-kpi-label">상담 건수</div><span class="fn-kv" data-draw="bp-kpi" data-k="consult">—</span><div class="fn-kpi-foot" data-draw="bp-kpi-foot" data-k="consult"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">유입 수<span class="fn-lab-sub">(내보험 방문)</span></div><span class="fn-kv" data-draw="bp-kpi" data-k="inflow">—</span><div class="fn-kpi-foot" data-draw="bp-kpi-foot" data-k="inflow"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="bp-kpi" data-k="subs">—</span><div class="fn-kpi-foot" data-draw="bp-kpi-foot" data-k="subs"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">월P</div><span class="fn-kv" data-draw="bp-kpi" data-k="prem">—</span><div class="fn-kpi-foot" data-draw="bp-kpi-foot" data-k="prem"></div></div>
+      </div>
+    </div>
+
+    <div class="fn-section">
+      <div class="fn-card">
+        <div class="fn-card-title">유입 추이</div>
+        <p class="fn-note">내보험 방문 수. 마우스를 올리면 구간 값이 보입니다.</p>
+        <div class="fn-chart" data-draw="bp-chart" data-k="inflow" style="min-height:220px"></div>
+      </div>
+    </div>
+
+    <div class="fn-section">
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div class="fn-card-title">상담 건수 및 전환율 추이</div>
+          <div class="fn-bp-legend" data-draw="bp-legend" data-k="consult"></div>
+          <div class="fn-chart" data-draw="bp-chart" data-k="consult" style="min-height:220px"></div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">청약 건수 및 월P 추이</div>
+          <div class="fn-bp-legend" data-draw="bp-legend" data-k="subs"></div>
+          <div class="fn-chart" data-draw="bp-chart" data-k="subs" style="min-height:220px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-section">
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div class="fn-card-title">상담 전환율 <span class="fn-title-sub">(메뉴별 상담 ÷ 메뉴 진입)</span></div>
+          <div data-draw="bp-menu"></div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">버튼 클릭 히트맵</div>
+          <p class="fn-note">선택 기간 클릭 수. 색이 진할수록 많이 눌린 버튼입니다.</p>
+          <div data-draw="bp-heat"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-section">
+      <h2 class="fn-h2">본인인증 전환율</h2>
+      <p class="fn-sub">랜딩 타입별로 랜딩페이지 → 본인인증 → 내보험까지 얼마나 넘어가는지 봅니다. 타입을 고르면 오른쪽 추이에서 그 타입이 강조됩니다.</p>
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div class="fn-bp-chips" data-draw="bp-ltype" role="group" aria-label="랜딩 타입"></div>
+          <div data-draw="bp-funnel" data-k="auth"></div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">랜딩 타입별 전환율 추이 <span class="fn-title-sub">(내보험 ÷ 랜딩페이지)</span></div>
+          <div class="fn-bp-legend" data-draw="bp-legend" data-k="auth"></div>
+          <div class="fn-chart" data-draw="bp-chart" data-k="auth" style="min-height:260px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-section">
+      <h2 class="fn-h2">보장분석 전환율</h2>
+      <p class="fn-sub">내보험 → 맞춤설계 → 청약진입 → 청약완료. 랜딩 타입 전체 기준입니다.</p>
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div data-draw="bp-funnel" data-k="cov"></div>
+        </div>
+        <div class="fn-bp-quad">
+          <div class="fn-card"><div class="fn-card-title">설계 전환율 <span class="fn-title-sub">(맞춤설계 ÷ 내보험)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-plan" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">청약진입율 <span class="fn-title-sub">(청약진입 ÷ 맞춤설계)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-entry" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">청약완료율 <span class="fn-title-sub">(청약완료 ÷ 청약진입)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-done" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">청약전환율 <span class="fn-title-sub">(청약완료 ÷ 내보험)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-conv" style="min-height:150px"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-section fn-card fn-bp-defs">
+      <h2 class="fn-h2">바른플랜 지표와 데이터</h2>
+      <dl>
+        <dt>비교</dt><dd>KPI 증감은 고른 기간 바로 앞의 같은 일수 구간과 비교합니다(예: 12/1~12/8 → 11/23~11/30).</dd>
+        <dt>유입 수</dt><dd>내보험 방문 수(barun_funnel.csv의 내보험수).</dd>
+        <dt>상담 전환율(추이)</dt><dd>상담 건수 ÷ 유입 수(내보험 방문). 메뉴별 상담 전환율은 그 메뉴의 상담 건수 ÷ 그 메뉴 진입 수입니다.</dd>
+        <dt>본인인증 전환율</dt><dd>본인인증 ÷ 랜딩페이지, 내보험 ÷ 본인인증, 추이는 내보험 ÷ 랜딩페이지입니다.</dd>
+        <dt>데이터 파일</dt><dd><code>data/barun_funnel.csv</code>(일자·랜딩타입·랜딩수·본인인증수·내보험수·맞춤설계수·청약진입수·청약완료수·청약건수·월P), <code>data/barun_menu.csv</code>(일자·메뉴·진입수·상담건수), <code>data/barun_click.csv</code>(일자·버튼·클릭수). 같은 열 이름으로 실제 데이터를 넣으면 화면이 그대로 바뀝니다. 랜딩 타입·메뉴·버튼 이름은 파일에 있는 값을 그대로 씁니다.</dd>
+      </dl>
     </div>
   </section>
 
@@ -1079,7 +1265,7 @@ F.fitTicks = (axisG, W) => axisG.selectAll('.tick').each(function () {
   if (x + w / 2 > W - 2) t.setAttribute('text-anchor', 'end');
   else if (x - w / 2 < 0) t.setAttribute('text-anchor', 'start');
 });
-F.TABS = ['summary', 'funnel', 'segment', 'defs'];
+F.TABS = ['summary', 'funnel', 'segment', 'defs', 'barun'];
 F.showTab = (id) => {
   if (!F.TABS.includes(id)) id = 'summary';
   document.querySelectorAll('.fn-page').forEach((s) => { s.hidden = s.id !== id; });
@@ -1998,6 +2184,352 @@ dash.draw('scatter', (el) => {
 });
 })();</script>
 
+<script>(() => {
+// ───────── 바른플랜 탭 ─────────
+// 데이터: data/barun_funnel.csv(일자×랜딩타입), barun_menu.csv(일자×메뉴), barun_click.csv(일자×버튼). 파일이 없거나 형식이 틀려도 다른 탭은 그대로 동작합니다.
+const F = window.FN;
+const B = (F.B = {});
+const pad = (n) => String(n).padStart(2, '0');
+const normDate = (v) => {
+  const s = String(v ?? '').trim();
+  let m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+  if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+  return '';
+};
+const num = (v) => { const n = Number(String(v ?? '').replace(/[,\s원]/g, '')); return Number.isFinite(n) ? n : 0; };
+// key: 같은 값이 두 번 나오면 파일에서 뒤에 있는 행만 씁니다(같은 날을 다시 붙여도 두 배가 되지 않음).
+const mkLoader = (file, need, nums, key) => ({
+  description: `${file}: 바른플랜 데이터`,
+  fn: ({ answer }) => {
+    try {
+      const rows = d3.csvParse(String(answer).replace(/^﻿/, ''));
+      const cols = rows.columns.map((c) => c.trim());
+      const miss = need.filter((c) => !cols.includes(c));
+      if (miss.length) { const out = []; out.err = `${file}에 필요한 열이 없습니다: ${miss.join(', ')}`; return out; }
+      const out = [];
+      for (const r of rows) {
+        const o = {};
+        for (const k of rows.columns) o[k.trim()] = String(r[k] ?? '').trim();
+        o.일자 = normDate(o.일자);
+        if (!o.일자) continue;
+        for (const c of nums) o[c] = num(o[c]);
+        out.push(o);
+      }
+      const uniq = new Map();
+      for (const o of out) uniq.set(key.map((k) => o[k]).join('|'), o);
+      if (uniq.size < out.length) console.warn(`${file}: 중복 행 ${out.length - uniq.size}개는 마지막 행만 썼습니다.`);
+      const res = [...uniq.values()];
+      return res;
+    } catch (e) { const out = []; out.err = `${file}을 읽지 못했습니다: ${e.message}`; return out; }
+  },
+});
+dash.loader('barun_funnel', mkLoader('barun_funnel.csv', ['일자', '랜딩타입', '랜딩수', '본인인증수', '내보험수', '맞춤설계수', '청약진입수', '청약완료수', '청약건수', '월P'], ['랜딩수', '본인인증수', '내보험수', '맞춤설계수', '청약진입수', '청약완료수', '청약건수', '월P'], ['일자', '랜딩타입']));
+dash.loader('barun_menu', mkLoader('barun_menu.csv', ['일자', '메뉴', '진입수', '상담건수'], ['진입수', '상담건수'], ['일자', '메뉴']));
+dash.loader('barun_click', mkLoader('barun_click.csv', ['일자', '버튼', '클릭수'], ['클릭수'], ['일자', '버튼']));
+
+// 데이터 묶음(날짜별 색인)과 캐시
+let cacheRef = null, cache = new Map();
+B.data = () => {
+  const f = dash.data('barun_funnel');
+  if (f.status !== 'ok') return null;
+  const m = dash.data('barun_menu').data, c = dash.data('barun_click').data;
+  if (f.data !== cacheRef) {
+    cacheRef = f.data; cache = new Map();
+    const rows = f.data || [];
+    const by = new Map();
+    const put = (d, k, r) => { let o = by.get(d); if (!o) { o = { f: [], m: [], c: [] }; by.set(d, o); } o[k].push(r); };
+    for (const r of rows) put(r.일자, 'f', r);
+    for (const r of m || []) put(r.일자, 'm', r);
+    for (const r of c || []) put(r.일자, 'c', r);
+    const days = [...by.keys()].filter((d) => by.get(d).f.length).sort();
+    const uniq = (arr, k) => { const s = []; for (const r of arr || []) if (!s.includes(r[k])) s.push(r[k]); return s; };
+    B.D = { by, first: days[0] || '', last: days[days.length - 1] || '', types: uniq(rows, '랜딩타입').sort((a, b) => a.localeCompare(b, 'ko', { numeric: true })), menus: uniq(m, '메뉴'), buttons: uniq(c, '버튼').sort((a, b) => a.localeCompare(b, 'ko', { numeric: true })),
+      err: [f.data?.err, m?.err, c?.err].filter(Boolean), missing: !f.data };
+  }
+  return B.D;
+};
+B.memo = (k, fn) => { if (!cache.has(k)) cache.set(k, fn()); return cache.get(k); };
+B.state = () => {
+  const D = B.data(), p = dash.params();
+  const ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
+  const fs = F.ready() ? F.state() : null;
+  let start = ok(p.start) ? p.start : fs ? fs.start : D.last.slice(0, 8) + '01';
+  let end = ok(p.end) ? p.end : fs ? fs.end : D.last;
+  if (end > D.last) end = D.last;
+  if (start > end) [start, end] = [end, start];
+  const n = F.days(start, end) + 1, pe = F.addDays(start, -1), ps = F.addDays(pe, -(n - 1));
+  const unit = ['day', 'week', 'month'].includes(p.bunit) ? p.bunit : 'day';
+  const lt = D.types.includes(p.blt) ? p.blt : '';
+  return { start, end, n, ps, pe, unit, lt };
+};
+const ZERO = () => ({ L: 0, A: 0, M: 0, P: 0, E: 0, C: 0, N: 0, W: 0, cons: 0, menu: {}, click: {}, type: {} });
+// 기간 합계 (a~b, 랜딩타입 lt 지정 시 그 타입만)
+B.sum = (a, b, lt = '') => B.memo(`sum|${a}|${b}|${lt}`, () => {
+  const o = ZERO(), by = B.D.by;
+  for (let d = a; d <= b; d = F.addDays(d, 1)) {
+    const x = by.get(d);
+    if (!x) continue;
+    for (const r of x.f) {
+      const t = (o.type[r.랜딩타입] ??= { L: 0, A: 0, M: 0 });
+      t.L += r.랜딩수; t.A += r.본인인증수; t.M += r.내보험수;
+      if (lt && r.랜딩타입 !== lt) continue;
+      o.L += r.랜딩수; o.A += r.본인인증수; o.M += r.내보험수; o.P += r.맞춤설계수; o.E += r.청약진입수; o.C += r.청약완료수; o.N += r.청약건수; o.W += r.월P;
+    }
+    for (const r of x.m) { const t = (o.menu[r.메뉴] ??= { in: 0, cons: 0 }); t.in += r.진입수; t.cons += r.상담건수; o.cons += r.상담건수; }
+    for (const r of x.c) o.click[r.버튼] = (o.click[r.버튼] ?? 0) + r.클릭수;
+  }
+  return o;
+});
+// 추이 구간: 고른 기간을 일·주(월~일)·월로 나눔. 양끝 구간은 고른 기간 안쪽만 셉니다.
+B.buckets = (st) => B.memo(`bk|${st.start}|${st.end}|${st.unit}`, () => {
+  const out = [];
+  for (let k = F.keyOf(st.unit, st.start); k <= st.end; k = st.unit === 'month' ? F.shiftMonth(k, 1) : F.addDays(k, st.unit === 'week' ? 7 : 1)) {
+    const a = k < st.start ? st.start : k, e = F.endOf(st.unit, k), b = e > st.end ? st.end : e;
+    out.push({ k, a, b, part: a !== k || b !== e });
+  }
+  return out;
+});
+B.rate = (n, d) => (d > 0 ? n / d : null);
+B.pct2 = d3.format('.2%');
+B.won = (v) => d3.format(',')(Math.round(v)) + '원';
+B.cnt = (v) => d3.format(',')(Math.round(v));
+B.chg = (c, p) => (p > 0 ? c / p - 1 : null);
+B.lab = (st, bk) => (st.unit === 'day' ? F.md(bk.a) : st.unit === 'month' ? `${bk.k.slice(2, 4)}.${bk.k.slice(5, 7)}` : `${F.md(bk.k)}~`);
+B.head = (st, bk) => (st.unit === 'day' ? `${bk.a} (${'일월화수목금토'[new Date(Date.parse(bk.a + 'T00:00:00Z')).getUTCDay()]})` : `${bk.a} ~ ${bk.b}${bk.part ? ' · 기간 경계라 일부만' : ''}`);
+B.TYPEC = (i) => F.APAL[i % F.APAL.length];
+
+const ready = () => { const D = B.data(); return D && !D.missing && D.last ? D : null; };
+
+dash.draw('bp-msg', (el) => {
+  const D = B.data();
+  if (!D) { el.textContent = '데이터를 불러오는 중입니다…'; return; }
+  if (D.missing) { el.textContent = 'data/barun_funnel.csv 파일이 없어 바른플랜 화면을 그릴 수 없습니다.'; return; }
+  el.textContent = D.err.length ? D.err.join(' · ') : '';
+});
+dash.draw('bp-badge', (el) => { el.textContent = '가상 데이터'; });
+dash.draw('bp-period', (el) => {
+  const D = ready(); if (!D) { el.textContent = ''; return; }
+  const st = B.state();
+  el.textContent = `${st.start} ~ ${st.end} (${st.n}일) · 비교 직전 ${st.n}일 ${F.md(st.ps)}~${F.md(st.pe)} · 데이터 ${D.first} ~ ${D.last}`;
+});
+
+// KPI
+const KPI = {
+  consult: { v: (o) => o.cons, fmt: B.cnt, sub: (o) => `상담 전환율 ${o.M ? B.pct2(o.cons / o.M) : '—'} (상담 ÷ 유입)` },
+  inflow: { v: (o) => o.M, fmt: B.cnt, sub: (o) => `랜딩페이지 ${B.cnt(o.L)} 중 ${o.L ? B.pct2(o.M / o.L) : '—'}` },
+  subs: { v: (o) => o.N, fmt: B.cnt, sub: (o) => `청약전환율 ${o.M ? B.pct2(o.C / o.M) : '—'} (청약완료 ÷ 내보험)` },
+  prem: { v: (o) => o.W, fmt: B.won, sub: (o) => `건당 ${o.N ? B.won(o.W / o.N) : '—'}` },
+};
+dash.draw('bp-kpi', (el) => {
+  const D = ready(); if (!D) { el.textContent = '—'; return; }
+  const st = B.state(), k = KPI[el.dataset.k];
+  el.textContent = k.fmt(k.v(B.sum(st.start, st.end)));
+});
+dash.draw('bp-kpi-foot', (el) => {
+  const D = ready(); if (!D) { el.textContent = ''; return; }
+  const st = B.state(), k = KPI[el.dataset.k], c = B.sum(st.start, st.end), p = B.sum(st.ps, st.pe);
+  const ch = st.ps >= D.first ? B.chg(k.v(c), k.v(p)) : null;
+  el.replaceChildren();
+  const b = document.createElement('b');
+  b.textContent = ch == null ? '—' : F.fmt.chg(ch);
+  if (ch > 0) b.className = 'fn-up'; else if (ch < 0) b.className = 'fn-down';
+  el.append(b, document.createTextNode(` 직전 ${st.n}일 대비`), document.createElement('br'), document.createTextNode(k.sub(c)));
+});
+
+// 범례
+const LEG = {
+  consult: () => [['bar', 'var(--bp-accent)', '상담 건수 (막대·왼쪽 축)'], ['line', 'var(--bp-orange)', '상담 전환율 (선·오른쪽 축)']],
+  subs: () => [['bar', 'var(--color-ok)', '청약 건수 (막대·왼쪽 축)'], ['line', 'var(--bp-purple)', '월P (선·오른쪽 축)']],
+};
+dash.draw('bp-legend', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const k = el.dataset.k;
+  const mk = (tag, kind, c, t) => { const s = document.createElement(tag); s.className = 'k'; const i = document.createElement('i'); i.className = 'sw' + (kind === 'bar' ? ' bar' : ''); i.style.background = c; s.append(i, document.createTextNode(t)); return s; };
+  if (LEG[k]) { el.append(...LEG[k]().map(([kind, c, t]) => mk('span', kind, c, t))); return; }
+  if (k === 'auth') {
+    const st = B.state();
+    D.types.forEach((t, i) => {
+      const b = mk('button', 'line', B.TYPEC(i), t); b.type = 'button';
+      b.setAttribute('aria-pressed', String(!st.lt || st.lt === t));
+      b.onclick = () => dash.setParams({ blt: st.lt === t ? null : t });
+      el.append(b);
+    });
+  }
+});
+
+// 공통 시계열 차트: 막대(왼쪽 축) + 선(오른쪽 축) 또는 선 여러 개
+B.chart = (el, o) => {
+  el.replaceChildren();
+  const st = o.st, bks = o.bks, n = bks.length;
+  if (!n) { el.textContent = '—'; return; }
+  const W = Math.max(240, el.clientWidth), H = o.H || 220, TK = H < 200 ? 3 : 4;
+  const m = { t: 14, r: o.right ? 56 : 14, b: 24, l: 44 };
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const yAxis = (vals, zero, minSpanRatio) => {
+    const v = vals.filter((x) => x != null && Number.isFinite(x));
+    if (!v.length) return d3.scaleLinear([0, 1], [H - m.b, m.t]);
+    let [lo, hi] = d3.extent(v);
+    if (zero) { lo = 0; hi = hi * 1.1 || 1; }
+    else { const sp = Math.max((hi - lo) * 1.5, hi * (minSpanRatio ?? 0.4)); const mid = (hi + lo) / 2; lo = Math.max(0, mid - sp / 2); hi = mid + sp / 2; if (hi > 1 && d3.max(v) <= 1) { lo = Math.max(0, lo - (hi - 1)); hi = 1; } }
+    return d3.scaleLinear([lo, hi], [H - m.b, m.t]).nice(TK);
+  };
+  const yL = yAxis([...(o.bars ? o.bars.vals : []), ...(o.right ? [] : o.lines.flatMap((l) => l.vals))], !!o.bars || o.zero);
+  const yR = o.right ? yAxis(o.lines.flatMap((l) => l.vals), !!o.rightZero) : null;
+  // 축 폭
+  const axL = svg.append('g').call(d3.axisLeft(yL).ticks(TK).tickFormat(o.fmtL).tickSize(0)).attr('font-size', null).attr('font-family', null);
+  axL.select('.domain').remove();
+  let lw = 0; axL.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+  m.l = lw + 12; axL.attr('transform', `translate(${m.l - 6},0)`);
+  if (yR) {
+    const axR = svg.append('g').call(d3.axisRight(yR).ticks(TK).tickFormat(o.fmtR).tickSize(0)).attr('font-size', null).attr('font-family', null);
+    axR.select('.domain').remove();
+    let rw = 0; axR.selectAll('text').each(function () { rw = Math.max(rw, this.getComputedTextLength()); });
+    m.r = rw + 12; axR.attr('transform', `translate(${W - m.r + 6},0)`);
+  }
+  const x = d3.scaleBand(d3.range(n), [m.l, W - m.r]).paddingInner(o.bars ? 0.3 : 0).paddingOuter(0.15);
+  const cx = (i) => x(i) + x.bandwidth() / 2;
+  svg.insert('g', ':first-child').selectAll('line').data(yL.ticks(TK)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => yL(d)).attr('y2', (d) => yL(d)).attr('stroke', 'var(--cds-chart-grid)');
+  const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - m.l - m.r) / 58))));
+  const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(d3.range(n).filter((i) => (n - 1 - i) % every === 0)).tickFormat((i) => B.lab(st, bks[i])).tickSizeOuter(0)).attr('font-size', null).attr('font-family', null);
+  xa.select('.domain').attr('stroke', 'var(--color-border-line)');
+  F.fitTicks(xa, W);
+  if (o.bars) {
+    svg.append('g').selectAll('rect').data(o.bars.vals.map((v, i) => [v, i]).filter(([v]) => v != null)).join('rect')
+      .attr('x', ([, i]) => x(i)).attr('width', x.bandwidth()).attr('y', ([v]) => yL(v)).attr('height', ([v]) => Math.max(0, yL(0) - yL(v))).attr('rx', Math.min(3, x.bandwidth() / 3))
+      .attr('fill', o.bars.color).attr('fill-opacity', ([, i]) => (bks[i].part ? 0.45 : 0.9));
+  }
+  const yy = yR || yL;
+  for (const l of o.lines) {
+    const ln = d3.line().defined((v) => v != null).x((_, i) => cx(i)).y((v) => yy(v));
+    svg.append('path').attr('d', ln(l.vals)).attr('fill', 'none').attr('stroke', l.color).attr('stroke-width', l.w || 2).attr('stroke-opacity', l.dim ? 0.22 : 1).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
+    if (n <= 35) svg.append('g').selectAll('circle').data(l.vals.map((v, i) => [v, i]).filter(([v]) => v != null)).join('circle').attr('cx', ([, i]) => cx(i)).attr('cy', ([v]) => yy(v)).attr('r', l.dim ? 1.5 : 2.5).attr('fill', l.color).attr('fill-opacity', l.dim ? 0.3 : 1);
+  }
+  const tip = F.tip(el);
+  const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3').attr('visibility', 'hidden');
+  svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const px = d3.pointer(ev)[0];
+      const i = Math.max(0, Math.min(n - 1, Math.floor((px - m.l - x.step() * x.paddingOuter()) / x.step())));
+      guide.attr('x1', cx(i)).attr('x2', cx(i)).attr('visibility', 'visible');
+      const lines = [];
+      if (o.bars) lines.push(`${o.bars.name} ${o.bars.vals[i] == null ? '—' : o.fmtBarTip(o.bars.vals[i])}`);
+      for (const l of o.lines) lines.push(`${l.name} ${l.vals[i] == null ? '—' : (o.fmtLineTip || o.fmtR || o.fmtL)(l.vals[i])}${l.note ? l.note(i) : ''}`);
+      F.tipLines(tip, B.head(st, bks[i]), lines);
+      const [qx, qy] = d3.pointer(ev, el); F.place(el, tip, qx, qy);
+    })
+    .on('pointerleave', () => { tip.hidden = true; guide.attr('visibility', 'hidden'); });
+};
+const pctTick = (s) => (v) => d3.format(s)(v);
+dash.draw('bp-chart', (el) => {
+  const D = ready(); if (!D) { el.replaceChildren(); el.textContent = '—'; return; }
+  const st = B.state(), bks = B.buckets(st), k = el.dataset.k;
+  const S = bks.map((b) => B.sum(b.a, b.b));
+  if (k === 'inflow') {
+    B.chart(el, { st, bks, lines: [{ name: '유입(내보험 방문)', vals: S.map((s) => s.M), color: 'var(--bp-accent)', w: 2.5 }], zero: true, fmtL: d3.format('~s'), fmtLineTip: (v) => B.cnt(v) + '명' });
+  } else if (k === 'consult') {
+    B.chart(el, { st, bks, bars: { name: '상담 건수', vals: S.map((s) => s.cons), color: 'var(--bp-accent)' }, fmtBarTip: (v) => B.cnt(v) + '건',
+      lines: [{ name: '상담 전환율', vals: S.map((s) => B.rate(s.cons, s.M)), color: 'var(--bp-orange)' }], right: true, fmtL: d3.format('~s'), fmtR: pctTick('.1%'), fmtLineTip: B.pct2 });
+  } else if (k === 'subs') {
+    B.chart(el, { st, bks, bars: { name: '청약 건수', vals: S.map((s) => s.N), color: 'var(--color-ok)' }, fmtBarTip: (v) => B.cnt(v) + '건',
+      lines: [{ name: '월P', vals: S.map((s) => s.W), color: 'var(--bp-purple)' }], right: true, rightZero: true, fmtL: d3.format('~s'), fmtR: (v) => (v >= 1e8 ? d3.format('.1f')(v / 1e8) + '억' : d3.format('~s')(v / 1e4) + '만'), fmtLineTip: B.won });
+  } else if (k === 'auth') {
+    const lines = D.types.map((t, i) => ({ name: t, color: B.TYPEC(i), dim: !!st.lt && st.lt !== t, w: st.lt === t ? 3 : 2,
+      vals: S.map((s) => (s.type[t] ? B.rate(s.type[t].M, s.type[t].L) : null)) }));
+    lines.sort((a, b) => (a.dim === b.dim ? 0 : a.dim ? -1 : 1)); // 강조한 선을 위에
+    B.chart(el, { st, bks, lines, H: 260, fmtL: pctTick('.0%'), fmtLineTip: B.pct2 });
+  } else if (k.startsWith('r-')) {
+    const f = { 'r-plan': (s) => B.rate(s.P, s.M), 'r-entry': (s) => B.rate(s.E, s.P), 'r-done': (s) => B.rate(s.C, s.E), 'r-conv': (s) => B.rate(s.C, s.M) }[k];
+    const vals = S.map(f);
+    const hi = d3.max(vals.filter((v) => v != null)) || 0;
+    B.chart(el, { st, bks, H: 150, lines: [{ name: el.closest('.fn-card').querySelector('.fn-card-title').firstChild.textContent.trim(), vals, color: 'var(--bp-accent)' }], fmtL: pctTick(hi < 0.1 ? '.1%' : '.0%'), fmtLineTip: B.pct2 });
+  }
+});
+
+// 상담 전환율(메뉴별)
+dash.draw('bp-menu', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = B.state(), c = B.sum(st.start, st.end), p = B.sum(st.ps, st.pe);
+  const rows = D.menus.map((mn) => { const a = c.menu[mn] || { in: 0, cons: 0 }, b = p.menu[mn]; return { mn, r: B.rate(a.cons, a.in), a, pr: b ? B.rate(b.cons, b.in) : null }; });
+  const mx = d3.max(rows, (r) => r.r) || 1;
+  const box = document.createElement('div'); box.className = 'fn-bp-rows';
+  for (const r of rows) {
+    const row = document.createElement('div'); row.className = 'fn-bp-row';
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.mn;
+    const bar = document.createElement('span'); bar.className = 'bar'; const i = document.createElement('i'); i.style.width = `${((r.r || 0) / mx) * 100}%`; bar.append(i);
+    const v = document.createElement('span'); v.className = 'v';
+    const bb = document.createElement('b'); bb.textContent = r.r == null ? '—' : B.pct2(r.r);
+    const sm = document.createElement('small');
+    const d = r.r != null && r.pr != null && st.ps >= D.first ? r.r - r.pr : null;
+    sm.textContent = `상담 ${B.cnt(r.a.cons)} / 진입 ${B.cnt(r.a.in)}${d == null ? '' : ` · ${F.fmt.pp(d)}`}`;
+    v.append(bb, sm); row.append(nm, bar, v); box.append(row);
+  }
+  el.append(box);
+});
+// 버튼 클릭 히트맵
+dash.draw('bp-heat', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = B.state(), c = B.sum(st.start, st.end);
+  const tot = d3.sum(D.buttons, (b) => c.click[b] || 0) || 1, mx = d3.max(D.buttons, (b) => c.click[b] || 0) || 1;
+  const heat = d3.scaleSequential([0, 1], d3.interpolateRgb('rgba(47,111,216,0.08)', 'rgba(47,111,216,0.95)'));
+  const box = document.createElement('div'); box.className = 'fn-bp-heat';
+  for (const b of D.buttons) {
+    const v = c.click[b] || 0, t = v / mx;
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = b;
+    const cell = document.createElement('span'); cell.className = 'cell'; cell.style.background = heat(t); cell.style.color = t > 0.55 ? '#fff' : 'var(--color-fg)';
+    cell.title = `${b}: ${B.cnt(v)}건 (${d3.format('.1%')(v / tot)})`;
+    const bb = document.createElement('b'); bb.textContent = `${B.cnt(v)}건`;
+    const sp = document.createElement('span'); sp.textContent = d3.format('.1%')(v / tot);
+    cell.append(bb, sp); box.append(nm, cell);
+  }
+  el.append(box);
+});
+// 랜딩 타입 선택
+dash.draw('bp-ltype', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = B.state();
+  const mk = (val, text, color) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(st.lt === val));
+    if (color) { const i = document.createElement('i'); i.style.background = color; b.append(i); }
+    b.append(document.createTextNode(text)); b.onclick = () => dash.setParams({ blt: val || null }); return b;
+  };
+  el.append(mk('', '전체'), ...D.types.map((t, i) => mk(t, t, B.TYPEC(i))));
+});
+// 퍼널(본인인증·보장분석)
+dash.draw('bp-funnel', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = B.state(), k = el.dataset.k;
+  const s = k === 'auth' ? B.sum(st.start, st.end, st.lt) : B.sum(st.start, st.end);
+  const steps = k === 'auth' ? [['랜딩페이지', s.L], ['본인인증', s.A], ['내보험', s.M]] : [['내보험', s.M], ['맞춤설계', s.P], ['청약진입', s.E], ['청약완료', s.C]];
+  const mx = steps[0][1] || 1;
+  const box = document.createElement('div'); box.className = 'fn-bp-fun';
+  const title = document.createElement('div'); title.className = 'fn-card-title'; title.textContent = k === 'auth' ? `${st.lt || '전체'} · 랜딩페이지 › 본인인증 › 내보험` : '내보험 › 맞춤설계 › 청약진입 › 청약완료';
+  box.append(title);
+  steps.forEach(([nm, v], i) => {
+    if (i) {
+      const g = document.createElement('div'); g.className = 'fn-bp-fgap';
+      const r = B.rate(v, steps[i - 1][1]);
+      g.append(document.createElement('span'));
+      const t = document.createElement('span'); t.innerHTML = '↓ '; const b = document.createElement('b'); b.textContent = r == null ? '—' : B.pct2(r); t.append(b, document.createTextNode(` ${steps[i - 1][0]} → ${nm}`)); g.append(t);
+      box.append(g);
+    }
+    const row = document.createElement('div'); row.className = 'fn-bp-fstep';
+    const a = document.createElement('span'); a.className = 'nm'; a.textContent = nm;
+    const bar = document.createElement('span'); bar.className = 'bar'; const ii = document.createElement('i'); ii.style.width = `${Math.max(0.5, (v / mx) * 100)}%`;
+    if (k === 'auth' && st.lt) ii.style.background = B.TYPEC(D.types.indexOf(st.lt));
+    bar.append(ii);
+    const c = document.createElement('span'); c.className = 'v'; c.textContent = B.cnt(v);
+    row.append(a, bar, c); box.append(row);
+  });
+  const tot = document.createElement('div'); tot.className = 'fn-bp-ftotal';
+  const last = steps[steps.length - 1];
+  const b = document.createElement('b'); b.textContent = B.rate(last[1], steps[0][1]) == null ? '—' : B.pct2(last[1] / steps[0][1]);
+  tot.append(document.createTextNode(`전체 전환율 (${last[0]} ÷ ${steps[0][0]}) `), b);
+  box.append(tot);
+  el.append(box);
+});
+})();</script>
 </main>
 <script>window.__dashBoot();</script>
 </body></html>
