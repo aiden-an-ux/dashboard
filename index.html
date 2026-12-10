@@ -42,6 +42,26 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-md); padding: var(--cds-pad-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
 .fn-f { display: flex; flex-direction: column; gap: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-width: 8rem; }
 .fn-f input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-field); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 5px 8px; }
+.fn-fg { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); min-width: 0; }
+.fn-fg[data-on="1"] { border-color: var(--color-ok); box-shadow: inset 3px 0 0 var(--color-ok); }
+.fn-fg-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: var(--cds-font-size-caption); font-weight: 700; color: var(--color-fg); line-height: 1.2; }
+.fn-fg-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--cds-gap-sm); }
+.fn-fg-sep { height: 34px; display: flex; align-items: center; color: var(--color-fg-muted); font-size: 16px; }
+.fn-fg-clear { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-weight: 400; color: var(--color-fg-muted); text-decoration: underline; cursor: pointer; }
+.fn-fg-clear:hover { color: var(--color-fg); }
+.fn-filters > .fn-reset { align-self: flex-end; }
+@media (max-width: 40rem) { .fn-fg { flex: 1 1 100%; } .fn-fg-row > .fn-f { flex: 1 1 8rem; } .fn-fg-sep { display: none; } }
+.fn-fg-act { display: inline-flex; align-items: center; gap: 10px; }
+.fn-fg-cmp { appearance: none; font: inherit; font-weight: 600; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-field); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.fn-fg-cmp:hover { border-color: var(--color-fg-muted); }
+.fn-fg-cmp[aria-pressed="true"] { background: var(--color-ok); border-color: var(--color-ok); color: #fff; }
+.fn-cmp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0 0 var(--cds-gap-sm); padding: 8px 12px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); color: var(--color-fg); }
+.fn-cmp-legend:empty { display: none; }
+.fn-cmp-legend .k { display: inline-flex; align-items: center; gap: 6px; }
+.fn-cmp-legend .sw { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+.fn-cmp-legend .sw.main { height: 10px; width: 10px; border-radius: 2px; }
+.fn-cmp-legend .t { font-weight: 700; margin-right: 4px; }
+.fn-cmp-legend .x { margin-left: auto; appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--color-fg-muted); text-decoration: underline; cursor: pointer; }
 .fn-insel { fill: var(--color-ok); fill-opacity: 0.08; }
 .fn-ms { position: relative; }
 .fn-filters .dash-select, .fn-ms-btn { height: 34px; box-sizing: border-box; line-height: 1.2; }
@@ -168,13 +188,31 @@ main{max-width:1400px;margin:0 auto;padding:24px}
   </nav>
 
   <div class="fn-filters" id="filters" hidden>
-    <label class="fn-f"><span>시작일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="start" data-source="funnel" aria-label="시작일"></label>
-    <label class="fn-f"><span>종료일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="end" data-source="funnel" aria-label="종료일"></label>
-    <label class="fn-f"><span>빠른 선택</span><select class="dash-select" data-draw="ppreset" data-source="funnel" aria-label="빠른 기간 선택"></select></label>
-    <div class="fn-f"><span>상품군</span><div class="fn-ms" data-draw="opt" data-dim="group" data-label="상품군" data-source="funnel"></div></div>
-    <div class="fn-f"><span>상품</span><div class="fn-ms" data-draw="opt" data-dim="product" data-label="상품" data-source="funnel"></div></div>
-    <div class="fn-f"><span>채널</span><div class="fn-ms" data-draw="opt" data-dim="channel" data-label="채널" data-source="funnel"></div></div>
-    <div class="fn-f"><span>세부채널</span><div class="fn-ms" data-draw="opt" data-dim="subch" data-label="세부채널" data-source="funnel"></div></div>
+    <div class="fn-fg" role="group" aria-labelledby="fg-period">
+      <div class="fn-fg-h"><span id="fg-period">기간</span></div>
+      <div class="fn-fg-row">
+        <label class="fn-f"><span>시작일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="start" data-source="funnel" aria-label="시작일"></label>
+        <span class="fn-fg-sep" aria-hidden="true">~</span>
+        <label class="fn-f"><span>종료일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="end" data-source="funnel" aria-label="종료일"></label>
+        <label class="fn-f"><span>빠른 선택</span><select class="dash-select" data-draw="ppreset" data-source="funnel" aria-label="빠른 기간 선택"></select></label>
+      </div>
+    </div>
+    <div class="fn-fg" role="group" aria-labelledby="fg-prod" data-draw="fgroup" data-dims="group,product" data-source="funnel">
+      <div class="fn-fg-h"><span id="fg-prod">상품</span><span class="fn-fg-act"><button class="fn-fg-cmp" type="button" data-grp="prod" hidden>비교하기</button><button class="fn-fg-clear" type="button" hidden>지우기</button></span></div>
+      <div class="fn-fg-row">
+        <div class="fn-f"><span>상품군</span><div class="fn-ms" data-draw="opt" data-dim="group" data-label="상품군" data-source="funnel"></div></div>
+        <span class="fn-fg-sep" aria-hidden="true">›</span>
+        <div class="fn-f"><span>상품</span><div class="fn-ms" data-draw="opt" data-dim="product" data-label="상품" data-source="funnel"></div></div>
+      </div>
+    </div>
+    <div class="fn-fg" role="group" aria-labelledby="fg-ch" data-draw="fgroup" data-dims="channel,subch" data-source="funnel">
+      <div class="fn-fg-h"><span id="fg-ch">채널</span><span class="fn-fg-act"><button class="fn-fg-cmp" type="button" data-grp="ch" hidden>비교하기</button><button class="fn-fg-clear" type="button" hidden>지우기</button></span></div>
+      <div class="fn-fg-row">
+        <div class="fn-f"><span>채널</span><div class="fn-ms" data-draw="opt" data-dim="channel" data-label="채널" data-source="funnel"></div></div>
+        <span class="fn-fg-sep" aria-hidden="true">›</span>
+        <div class="fn-f"><span>세부채널</span><div class="fn-ms" data-draw="opt" data-dim="subch" data-label="세부채널" data-source="funnel"></div></div>
+      </div>
+    </div>
     <button class="fn-btn fn-reset" type="button">필터 초기화</button>
   </div>
 
@@ -292,6 +330,7 @@ main{max-width:1400px;margin:0 auto;padding:24px}
           <button type="button" data-value="day">일별</button><button type="button" data-value="week">주별</button><button type="button" data-value="month">월별</button>
         </div>
       </div>
+      <div class="fn-cmp-legend" data-draw="tr-legend" data-source="funnel"></div>
       <div class="fn-grid fn-grid2">
         <div class="fn-card"><div class="fn-card-title">랜딩 기준 청약 전환율 <span class="fn-title-sub">(랜딩 → 청약완료)</span></div><div class="fn-chart" data-draw="weekly" data-metric="rL" data-source="funnel period activities" style="min-height:176px"></div></div>
         <div class="fn-card"><div class="fn-card-title">설계 단계 전환율 <span class="fn-title-sub">(랜딩 → 설계)</span></div><div class="fn-chart" data-draw="weekly" data-metric="r1" data-source="funnel period activities" style="min-height:176px"></div></div>
@@ -1046,7 +1085,7 @@ F.go = (id, params) => { dash.setParams(params); F.showTab(id); window.scrollTo?
 
 document.querySelectorAll('.fn-tab').forEach((b) => b.addEventListener('click', () => F.showTab(b.dataset.tab)));
 document.querySelectorAll('.fn-seg').forEach((seg) => seg.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => dash.setParams({ [seg.dataset.param]: b.dataset.value }))));
-document.querySelectorAll('.fn-reset').forEach((b) => b.addEventListener('click', () => dash.setParams({ start: null, end: null, group: null, product: null, channel: null, subch: null, asel: null, atype: null })));
+document.querySelectorAll('.fn-reset').forEach((b) => b.addEventListener('click', () => dash.setParams({ start: null, end: null, group: null, product: null, channel: null, subch: null, asel: null, atype: null, cmp: null })));
 document.querySelectorAll('.fn-act-clear').forEach((b) => b.addEventListener('click', () => dash.setParams({ asel: null })));
 dash.onData(() => {
   const p = dash.params();
@@ -1333,6 +1372,46 @@ dash.draw('opt', (box) => {
 });
 
 
+// 비교하기: 상품(상품군·상품) 또는 채널(채널·세부채널) 중 하나. 하위에서 2개 이상 골랐으면 하위, 아니면 상위로 나눠 봅니다.
+F.PASTEL = ['#8DB8F2', '#F7A699', '#BBA4EE', '#F2CB72', '#86D3C2', '#EE9DC0', '#A9D18E', '#9BBCDD', '#F8B784', '#CDAFE0'];
+F.cmpDims = { prod: [['product', '상품'], ['group', '상품군']], ch: [['subch', '세부채널'], ['channel', '채널']] };
+F.cmpAvail = (grp, p = dash.params()) => F.cmpDims[grp].find(([d]) => F.list(p[d]).length >= 2) || null;
+F.cmpInfo = () => {
+  const p = dash.params(), grp = p.cmp;
+  if (!F.cmpDims[grp]) return null;
+  const hit = F.cmpAvail(grp, p);
+  if (!hit) return null;
+  const vals = F.list(p[hit[0]]);
+  return { grp, dim: hit[0], label: hit[1], values: vals.slice(0, F.PASTEL.length), more: Math.max(0, vals.length - F.PASTEL.length) };
+};
+// 상품·채널 필터 묶음: 하나라도 고르면 테두리를 강조하고 '지우기'를 보여 줍니다.
+dash.draw('fgroup', (box) => {
+  const dims = box.dataset.dims.split(','), p = dash.params();
+  const on = dims.some((d) => F.list(p[d]).length);
+  box.dataset.on = on ? '1' : '';
+  const btn = box.querySelector('.fn-fg-clear');
+  btn.hidden = !on;
+  btn.onclick = () => dash.setParams(Object.fromEntries([...dims.map((d) => [d, null]), ['asel', null], ...(dash.params().cmp === box.querySelector('.fn-fg-cmp')?.dataset.grp ? [['cmp', null]] : [])]));
+  const cb = box.querySelector('.fn-fg-cmp');
+  if (cb) {
+    const grp = cb.dataset.grp, avail = F.cmpAvail(grp, p), active = p.cmp === grp && !!avail;
+    cb.hidden = !avail;
+    cb.textContent = active ? '비교 중' : '비교하기';
+    cb.setAttribute('aria-pressed', active ? 'true' : 'false');
+    cb.title = avail ? `${avail[1]}별로 전환율 추이를 나눠 봅니다` : '';
+    cb.onclick = () => { dash.setParams({ cmp: active ? null : grp }); if (!active) document.getElementById('weekly')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+});
+// 비교 범례
+dash.draw('tr-legend', (el) => {
+  const info = F.ready() ? F.cmpInfo() : null;
+  if (!info) { el.replaceChildren(); return; }
+  const k = (sw, text) => { const s = document.createElement('span'); s.className = 'k'; const i = document.createElement('i'); i.className = sw.cls; i.style.background = sw.c; s.append(i, document.createTextNode(text)); return s; };
+  const t = document.createElement('span'); t.className = 't'; t.textContent = `${info.label} 비교`;
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '비교 끄기'; x.onclick = () => dash.setParams({ cmp: null });
+  el.replaceChildren(t, k({ cls: 'sw main', c: dash.colors[0] }, `선택 전체 (${info.values.length + info.more}개 합)`), ...info.values.map((v, i) => k({ cls: 'sw', c: F.PASTEL[i] }, v)),
+    ...(info.more ? [document.createTextNode(`외 ${info.more}개는 선택 전체에만 포함`)] : []), x);
+});
 // 시작일·종료일 입력
 dash.draw('pdate', (inp) => {
   if (!F.ready()) return;
@@ -1483,6 +1562,14 @@ dash.draw('weekly', (el) => {
   const denKey = { rL: 'L', r1: 'L', r2: 'S', r3: 'A', N: 'L', L: 'L' }[k];
   const denLab = { L: '랜딩', S: '설계 진입', A: '청약 진입' }[denKey];
   const series = F.trend(st, unit).map((w) => ({ d: w.d, v: w[k], den: w[denKey], to: w.to, from: w.from, open: w.open, part: w.part, insel: w.insel }));
+  // 비교: 고른 항목마다 따로 추이를 구합니다(분모가 그 항목 평소의 10% 미만인 점은 빈칸).
+  const info = F.cmpInfo();
+  const comps = info ? info.values.map((val, i) => {
+    const pts = F.trend({ ...st, [info.dim]: [val] }, unit).map((w) => ({ d: w.d, from: w.from, v: w[k], den: w[denKey] }));
+    const md = d3.median(pts.filter((q) => q.v != null), (q) => q.den) || 0;
+    pts.forEach((q) => { if (q.v != null && q.den < md * 0.1) q.v = null; });
+    return { name: val, color: F.PASTEL[i], pts, by: new Map(pts.map((q) => [q.from, q])) };
+  }) : [];
   const all = series.filter((s) => s.v != null);
   // 분모가 평소의 10%도 안 되는 점(예: 덜 들어온 날)은 축 범위를 정할 때 빼고 가장자리에 빈 점으로 표시합니다.
   const medDen = d3.median(all, (s) => s.den) || 0;
@@ -1495,7 +1582,7 @@ dash.draw('weekly', (el) => {
   const W = Math.max(240, el.clientWidth), H = 176, m = { t: 28, r: 52, b: 22, l: 8 };
   // 청약 건수: 이번 달처럼 아직 진행 중인 월 구간은 값이 작게 나오므로 축 범위에는 넣되 빈 점·점선으로 구분합니다.
   if (isN) series.forEach((s) => { s.cur = !!s.open; });
-  const ext = d3.extent(vals, (s) => s.v);
+  const ext = d3.extent([...vals.map((s) => s.v), ...comps.flatMap((c) => c.pts.filter((q) => q.v != null && series.some((s) => s.from === q.from)).map((q) => q.v))]);
   // 변화가 작을 때 축을 너무 좁히면 작은 차이가 급변처럼 보이므로, 축 폭을 최고값의 50% 이상으로 둡니다.
   let lo = ext[0] - (ext[1] - ext[0]) * 0.25, hi = ext[1] + (ext[1] - ext[0]) * 0.25;
   const minSpan = ext[1] * 0.5;
@@ -1505,6 +1592,7 @@ dash.draw('weekly', (el) => {
   if (isN) { lo = 0; hi = (ext[1] || 1) * 1.12; }
   const y = isN ? d3.scaleLinear([lo, hi], [H - m.b, m.t]).nice(3) : d3.scaleLinear([lo, hi || 0.01], [H - m.b, m.t]);
   const fmtV = isN ? (v) => d3.format(',')(v) : F.fmt.pct;
+  if (comps.length) m.r = Math.max(m.r, 52);
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
   const ya = svg.append('g').call(d3.axisLeft(y).ticks(3).tickFormat(isN ? d3.format('~s') : F.axisPct(...y.domain(), 3)).tickSize(0)).attr('font-size', null).attr('font-family', null);
   ya.select('.domain').remove();
@@ -1534,15 +1622,26 @@ dash.draw('weekly', (el) => {
   const [y0, y1] = y.domain();
   const yc = (v) => y(Math.max(y0, Math.min(y1, v)));
   const line = d3.line().defined((s) => s.v != null && !s.thin).x((s) => x(s.d)).y((s) => y(s.v));
+  function drawComps() {
+    const keep = new Set(series.map((s) => s.from));
+    const cl = d3.line().defined((q) => q.v != null).x((q) => x(q.d)).y((q) => yc(q.v));
+    for (const c of comps) {
+      const pts = c.pts.filter((q) => keep.has(q.from));
+      svg.append('path').attr('d', cl(pts)).attr('fill', 'none').attr('stroke', c.color).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+      if (series.length <= 16) svg.append('g').selectAll('circle').data(pts.filter((q) => q.v != null)).join('circle').attr('cx', (q) => x(q.d)).attr('cy', (q) => yc(q.v)).attr('r', 2.25).attr('fill', c.color);
+    }
+  }
   if (isN) {
     // 막대: 진행 중인 달·덜 들어온 날은 흐리게
     const bw = Math.max(2, Math.min(28, slot * 0.66));
     svg.append('g').selectAll('rect').data(series.filter((s) => s.v != null)).join('rect')
       .attr('x', (s) => x(s.d) - bw / 2).attr('width', bw).attr('y', (s) => yc(s.v)).attr('height', (s) => Math.max(0, y(0) - yc(s.v))).attr('rx', Math.min(3, bw / 3))
       .attr('fill', dash.colors[0]).attr('fill-opacity', (s) => (s.cur || s.thin ? 0.35 : 1));
+    drawComps();
     const lastB = series.filter((s) => s.v != null).pop();
     if (lastB) svg.append('text').attr('class', 'fn-strong').attr('x', x(lastB.d) + bw / 2 + 6).attr('y', yc(lastB.v) + 4).text(fmtV(lastB.v));
   } else {
+  drawComps();
   svg.append('g').selectAll('circle').data(all.filter((s) => s.thin)).join('circle').attr('cx', (s) => x(s.d)).attr('cy', (s) => yc(s.v)).attr('r', 3.5)
     .attr('fill', 'var(--color-panel)').attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 1.5);
   const solid = isN ? series.filter((s) => !s.thin && !s.cur) : series.filter((s) => !s.thin);
@@ -1567,7 +1666,7 @@ dash.draw('weekly', (el) => {
       dot.attr('cx', x(s.d)).attr('cy', yc(s.v)).attr('visibility', s.thin || isN ? 'hidden' : 'visible');
       const md = (d) => d.slice(5).replace('-', '/');
       const head = unit === 'day' ? md(s.from) : unit === 'month' ? `${+s.from.slice(5, 7)}월${s.open ? ` (${md(s.to)}까지)` : ''}` : `${md(s.from)} ~ ${md(s.to)}`;
-      F.tipLines(tip, head + (s.part ? ' · 데이터 일부' : ''), [k === 'L' ? `랜딩 ${d3.format(',')(s.v)}명` : isN ? `청약 ${d3.format(',')(s.v)}건 (${denLab} ${d3.format(',')(s.den)}명)` : `${F.fmt.pct(s.v)} (${denLab} ${d3.format(',')(s.den)}명)`, ...(s.cur ? ['진행 중인 달이라 기준일까지 누적'] : []), ...(s.thin ? [isN ? '평소보다 매우 적은 구간(덜 들어온 날 등)' : '표본이 평소보다 매우 적어 축 범위에서 뺐습니다'] : []), `활동 ${s.n}건`]);
+      F.tipLines(tip, head + (s.part ? ' · 데이터 일부' : ''), [(comps.length ? '선택 전체 · ' : '') + (k === 'L' ? `랜딩 ${d3.format(',')(s.v)}명` : isN ? `청약 ${d3.format(',')(s.v)}건 (${denLab} ${d3.format(',')(s.den)}명)` : `${F.fmt.pct(s.v)} (${denLab} ${d3.format(',')(s.den)}명)`), ...(s.cur ? ['진행 중인 달이라 기준일까지 누적'] : []), ...(s.thin ? [isN ? '평소보다 매우 적은 구간(덜 들어온 날 등)' : '표본이 평소보다 매우 적어 축 범위에서 뺐습니다'] : []), ...comps.map((c) => { const q = c.by.get(s.from); return `${c.name}: ${q && q.v != null ? fmtV(q.v) : '—'}`; }), `활동 ${s.n}건`]);
       const [px, py] = d3.pointer(ev, el); F.place(el, tip, px, py);
     })
     .on('pointerleave', () => { tip.hidden = true; dot.attr('visibility', 'hidden'); })
