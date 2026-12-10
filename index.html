@@ -169,7 +169,13 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-subgroup-title { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
 .fn-kpis3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cds-gap-sm); }
 .fn-kpis3 .fn-kv { font-size: var(--cds-font-size-heading); font-size: 22px; }
-@media (max-width: 26rem) { .fn-kpis2, .fn-kpis3 { grid-template-columns: 1fr; } }
+.fn-kpis4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cds-gap-sm); }
+.fn-kpis4 .fn-kpi { min-width: 0; padding-left: var(--cds-pad-md); padding-right: var(--cds-pad-md); }
+/* 숫자는 한 줄로. 칸보다 길면 스크립트가 네 칸을 같은 크기로 줄입니다(예: 17,899,360원). */
+.fn-kpis4 .fn-kv { font-size: 22px; white-space: nowrap; overflow: hidden; }
+@media (min-width: 70rem) { .fn-groups:has(#group-cov .fn-kpis4) { grid-template-columns: 4fr 3fr; } }
+@media (max-width: 56rem) { .fn-kpis4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 26rem) { .fn-kpis2, .fn-kpis3, .fn-kpis4 { grid-template-columns: 1fr; } }
 </style>
 <div class="fn">
   <header class="fn-head" id="top">
@@ -223,7 +229,7 @@ main{max-width:1400px;margin:0 auto;padding:24px}
       <div class="fn-groups">
       <section class="fn-group" id="group-cov">
         <h2 class="fn-group-title">보장성</h2>
-        <div class="fn-kpis2">
+        <div class="fn-kpis4">
           <div class="fn-kpi"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="청약건수" data-where="상품군=보장성" data-fmt="count">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b> 월말 예상 vs 전월 · 월말 예상 달성률 <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b></div></div>
           <div class="fn-kpi"><div class="fn-kpi-label">월P</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="월P" data-where="상품군=보장성" data-fmt="won">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="월P_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b> 월말 예상 vs 전월 · 월말 예상 달성률 <b data-draw="kv" data-source="kpi" data-field="월P_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b></div></div>
           <div class="fn-kpi"><div class="fn-kpi-label">랜딩 기준 청약 전환율<span class="fn-lab-sub">(랜딩 → 청약완료)</span></div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="랜딩기준전환율" data-where="상품군=보장성" data-fmt="pct">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="랜딩기준전환율_증감" data-where="상품군=보장성" data-fmt="pp" data-tone="1">—</b> 전월 대비</div></div>
@@ -1114,7 +1120,22 @@ dash.draw('kv', (el) => {
   if (v == null || (typeof v === 'number' && !Number.isFinite(v))) { el.textContent = '—'; return; }
   el.textContent = F.fmt[el.dataset.fmt || 'raw'](v);
   if (el.dataset.tone) { if (v > 0) el.classList.add('fn-up'); else if (v < 0) el.classList.add('fn-down'); }
+  if (el.closest('.fn-kpis4')) F.fitKpis4();
 });
+// 보장성 4칸: 가장 긴 값이 한 줄에 들어가는 크기로 네 칸 숫자를 똑같이 맞춥니다(22px → 최소 14px).
+F.fitKpis4 = () => {
+  if (F._fit4) return;
+  F._fit4 = requestAnimationFrame(() => {
+    F._fit4 = 0;
+    document.querySelectorAll('.fn-kpis4').forEach((g) => {
+      const vs = [...g.querySelectorAll(':scope > .fn-kpi > .fn-kv')];
+      vs.forEach((v) => { v.style.fontSize = ''; });
+      const base = parseFloat(getComputedStyle(vs[0] || g).fontSize) || 22;
+      const ratio = Math.min(1, ...vs.map((v) => (v.scrollWidth > 0 ? v.clientWidth / v.scrollWidth : 1)));
+      if (ratio < 1) { const fs = Math.max(14, Math.floor(base * ratio * 0.98)); vs.forEach((v) => { v.style.fontSize = fs + 'px'; }); }
+    });
+  });
+};
 
 dash.draw('asof-note', (el) => {
   const p = F.period();
