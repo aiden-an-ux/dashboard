@@ -586,10 +586,11 @@ main{max-width:1400px;margin:0 auto;padding:24px}
       <h2 class="fn-h2">바른플랜 지표와 데이터</h2>
       <dl>
         <dt>비교</dt><dd>KPI 증감은 고른 기간 바로 앞의 같은 일수 구간과 비교합니다(예: 12/1~12/8 → 11/23~11/30).</dd>
-        <dt>유입 수</dt><dd>내보험 방문 수(barun_funnel.csv의 내보험수).</dd>
+        <dt>유입 수</dt><dd>내보험 방문 수(보장분석 데이터 barun_cov의 내보험수). 상담 전환율·청약전환율·보장분석 전환율의 분모입니다.</dd>
         <dt>상담 전환율(추이)</dt><dd>상담 건수 ÷ 유입 수(내보험 방문). 메뉴별 상담 전환율은 그 메뉴의 상담 건수 ÷ 그 메뉴 진입 수입니다.</dd>
-        <dt>본인인증 전환율</dt><dd>본인인증 ÷ 랜딩페이지, 내보험 ÷ 본인인증, 추이는 내보험 ÷ 랜딩페이지입니다.</dd>
-        <dt>데이터 파일</dt><dd><code>data/barun_funnel.csv</code>(일자·랜딩타입·랜딩수·본인인증수·내보험수·맞춤설계수·청약진입수·청약완료수·청약건수·월P), <code>data/barun_menu.csv</code>(일자·메뉴·진입수·상담건수), <code>data/barun_click.csv</code>(일자·버튼·클릭수). 같은 열 이름으로 실제 데이터를 넣으면 화면이 그대로 바뀝니다. 랜딩 타입·메뉴·버튼 이름은 파일에 있는 값을 그대로 씁니다.</dd>
+        <dt>본인인증 전환율</dt><dd>본인인증 데이터(barun_auth)로 계산합니다. 본인인증 ÷ 랜딩페이지, 내보험 ÷ 본인인증, 추이는 내보험 ÷ 랜딩페이지입니다. 랜딩 타입 선택은 이 영역에만 적용됩니다.</dd>
+        <dt>보장분석 전환율</dt><dd>보장분석 데이터(barun_cov)로 계산합니다. 맞춤설계 ÷ 내보험, 청약진입 ÷ 맞춤설계, 청약완료 ÷ 청약진입, 청약완료 ÷ 내보험입니다(랜딩 타입 전체).</dd>
+        <dt>데이터 파일</dt><dd><code>data/barun_auth.csv</code>(본인인증: 일자·랜딩타입·랜딩수·본인인증수·내보험수), <code>data/barun_cov.csv</code>(보장분석: 일자·내보험수·맞춤설계수·청약진입수·청약완료수·청약건수·월P), <code>data/barun_menu.csv</code>(일자·메뉴·진입수·상담건수), <code>data/barun_click.csv</code>(일자·버튼·클릭수). 같은 열 이름으로 실제 데이터를 넣으면 화면이 그대로 바뀝니다. 예전 <code>barun_funnel.csv</code>만 있으면 그 파일로 대신 그립니다.</dd>
       </dl>
     </div>
   </section>
@@ -2186,7 +2187,8 @@ dash.draw('scatter', (el) => {
 
 <script>(() => {
 // ───────── 바른플랜 탭 ─────────
-// 데이터: data/barun_funnel.csv(일자×랜딩타입), barun_menu.csv(일자×메뉴), barun_click.csv(일자×버튼). 파일이 없거나 형식이 틀려도 다른 탭은 그대로 동작합니다.
+// 데이터: barun_auth.csv(본인인증: 일자×랜딩타입), barun_cov.csv(보장분석: 일자), barun_menu.csv(일자×메뉴), barun_click.csv(일자×버튼).
+// 예전 barun_funnel.csv(두 파일을 합친 형식)만 있으면 그 파일로 두 데이터를 대신합니다. 파일이 없거나 형식이 틀려도 다른 탭은 그대로 동작합니다.
 const F = window.FN;
 const B = (F.B = {});
 const pad = (n) => String(n).padStart(2, '0');
@@ -2200,7 +2202,7 @@ const normDate = (v) => {
 };
 const num = (v) => { const n = Number(String(v ?? '').replace(/[,\s원]/g, '')); return Number.isFinite(n) ? n : 0; };
 // key: 같은 값이 두 번 나오면 파일에서 뒤에 있는 행만 씁니다(같은 날을 다시 붙여도 두 배가 되지 않음).
-const mkLoader = (file, need, nums, key) => ({
+const mkLoader = (file, need, nums, key, optKey = []) => ({
   description: `${file}: 바른플랜 데이터`,
   fn: ({ answer }) => {
     try {
@@ -2217,8 +2219,9 @@ const mkLoader = (file, need, nums, key) => ({
         for (const c of nums) o[c] = num(o[c]);
         out.push(o);
       }
+      const kk = key.concat(optKey.filter((c) => cols.includes(c)));
       const uniq = new Map();
-      for (const o of out) uniq.set(key.map((k) => o[k]).join('|'), o);
+      for (const o of out) uniq.set(kk.map((k) => o[k]).join('|'), o);
       if (uniq.size < out.length) console.warn(`${file}: 중복 행 ${out.length - uniq.size}개는 마지막 행만 썼습니다.`);
       const res = [...uniq.values()];
       return res;
@@ -2226,27 +2229,32 @@ const mkLoader = (file, need, nums, key) => ({
   },
 });
 dash.loader('barun_funnel', mkLoader('barun_funnel.csv', ['일자', '랜딩타입', '랜딩수', '본인인증수', '내보험수', '맞춤설계수', '청약진입수', '청약완료수', '청약건수', '월P'], ['랜딩수', '본인인증수', '내보험수', '맞춤설계수', '청약진입수', '청약완료수', '청약건수', '월P'], ['일자', '랜딩타입']));
+dash.loader('barun_auth', mkLoader('barun_auth.csv', ['일자', '랜딩타입', '랜딩수', '본인인증수', '내보험수'], ['랜딩수', '본인인증수', '내보험수'], ['일자', '랜딩타입']));
+dash.loader('barun_cov', mkLoader('barun_cov.csv', ['일자', '내보험수', '맞춤설계수', '청약진입수', '청약완료수', '청약건수', '월P'], ['내보험수', '맞춤설계수', '청약진입수', '청약완료수', '청약건수', '월P'], ['일자'], ['랜딩타입']));
 dash.loader('barun_menu', mkLoader('barun_menu.csv', ['일자', '메뉴', '진입수', '상담건수'], ['진입수', '상담건수'], ['일자', '메뉴']));
 dash.loader('barun_click', mkLoader('barun_click.csv', ['일자', '버튼', '클릭수'], ['클릭수'], ['일자', '버튼']));
 
 // 데이터 묶음(날짜별 색인)과 캐시
-let cacheRef = null, cache = new Map();
+let cacheA = null, cacheV = null, cache = new Map();
 B.data = () => {
-  const f = dash.data('barun_funnel');
-  if (f.status !== 'ok') return null;
+  const fa = dash.data('barun_auth'), fv = dash.data('barun_cov'), f = dash.data('barun_funnel');
+  if (fa.status !== 'ok' || fv.status !== 'ok') return null;
+  // 새 파일이 없으면 예전 합본(barun_funnel.csv)으로 대신합니다.
+  const legacy = f.status === 'ok' ? f.data : null;
+  const A = fa.data || legacy, V = fv.data || legacy;
   const m = dash.data('barun_menu').data, c = dash.data('barun_click').data;
-  if (f.data !== cacheRef) {
-    cacheRef = f.data; cache = new Map();
-    const rows = f.data || [];
+  if (A !== cacheA || V !== cacheV || !B.D) {
+    cacheA = A; cacheV = V; cache = new Map();
     const by = new Map();
-    const put = (d, k, r) => { let o = by.get(d); if (!o) { o = { f: [], m: [], c: [] }; by.set(d, o); } o[k].push(r); };
-    for (const r of rows) put(r.일자, 'f', r);
+    const put = (d, k, r) => { let o = by.get(d); if (!o) { o = { a: [], v: [], m: [], c: [] }; by.set(d, o); } o[k].push(r); };
+    for (const r of A || []) put(r.일자, 'a', r);
+    for (const r of V || []) put(r.일자, 'v', r);
     for (const r of m || []) put(r.일자, 'm', r);
     for (const r of c || []) put(r.일자, 'c', r);
-    const days = [...by.keys()].filter((d) => by.get(d).f.length).sort();
+    const days = [...by.keys()].filter((d) => by.get(d).a.length || by.get(d).v.length).sort();
     const uniq = (arr, k) => { const s = []; for (const r of arr || []) if (!s.includes(r[k])) s.push(r[k]); return s; };
-    B.D = { by, first: days[0] || '', last: days[days.length - 1] || '', types: uniq(rows, '랜딩타입').sort((a, b) => a.localeCompare(b, 'ko', { numeric: true })), menus: uniq(m, '메뉴'), buttons: uniq(c, '버튼').sort((a, b) => a.localeCompare(b, 'ko', { numeric: true })),
-      err: [f.data?.err, m?.err, c?.err].filter(Boolean), missing: !f.data };
+    B.D = { by, first: days[0] || '', last: days[days.length - 1] || '', types: uniq(A, '랜딩타입').sort((a, b) => a.localeCompare(b, 'ko', { numeric: true })), menus: uniq(m, '메뉴'), buttons: uniq(c, '버튼').sort((a, b) => a.localeCompare(b, 'ko', { numeric: true })),
+      err: [...new Set([A?.err, V?.err, m?.err, c?.err].filter(Boolean))], missing: !A && !V, noAuth: !A, noCov: !V };
   }
   return B.D;
 };
@@ -2264,19 +2272,22 @@ B.state = () => {
   const lt = D.types.includes(p.blt) ? p.blt : '';
   return { start, end, n, ps, pe, unit, lt };
 };
-const ZERO = () => ({ L: 0, A: 0, M: 0, P: 0, E: 0, C: 0, N: 0, W: 0, cons: 0, menu: {}, click: {}, type: {} });
+const ZERO = () => ({ L: 0, A: 0, MA: 0, M: 0, P: 0, E: 0, C: 0, N: 0, W: 0, cons: 0, menu: {}, click: {}, type: {} });
 // 기간 합계 (a~b, 랜딩타입 lt 지정 시 그 타입만)
 B.sum = (a, b, lt = '') => B.memo(`sum|${a}|${b}|${lt}`, () => {
   const o = ZERO(), by = B.D.by;
   for (let d = a; d <= b; d = F.addDays(d, 1)) {
     const x = by.get(d);
     if (!x) continue;
-    for (const r of x.f) {
+    // 본인인증(랜딩타입별): 랜딩 → 본인인증 → 내보험(MA)
+    for (const r of x.a) {
       const t = (o.type[r.랜딩타입] ??= { L: 0, A: 0, M: 0 });
       t.L += r.랜딩수; t.A += r.본인인증수; t.M += r.내보험수;
       if (lt && r.랜딩타입 !== lt) continue;
-      o.L += r.랜딩수; o.A += r.본인인증수; o.M += r.내보험수; o.P += r.맞춤설계수; o.E += r.청약진입수; o.C += r.청약완료수; o.N += r.청약건수; o.W += r.월P;
+      o.L += r.랜딩수; o.A += r.본인인증수; o.MA += r.내보험수;
     }
+    // 보장분석(랜딩타입 전체): 내보험(M = 유입 수) → 맞춤설계 → 청약진입 → 청약완료, 청약건수·월P
+    for (const r of x.v) { o.M += r.내보험수; o.P += r.맞춤설계수; o.E += r.청약진입수; o.C += r.청약완료수; o.N += r.청약건수; o.W += r.월P; }
     for (const r of x.m) { const t = (o.menu[r.메뉴] ??= { in: 0, cons: 0 }); t.in += r.진입수; t.cons += r.상담건수; o.cons += r.상담건수; }
     for (const r of x.c) o.click[r.버튼] = (o.click[r.버튼] ?? 0) + r.클릭수;
   }
@@ -2305,8 +2316,11 @@ const ready = () => { const D = B.data(); return D && !D.missing && D.last ? D :
 dash.draw('bp-msg', (el) => {
   const D = B.data();
   if (!D) { el.textContent = '데이터를 불러오는 중입니다…'; return; }
-  if (D.missing) { el.textContent = 'data/barun_funnel.csv 파일이 없어 바른플랜 화면을 그릴 수 없습니다.'; return; }
-  el.textContent = D.err.length ? D.err.join(' · ') : '';
+  if (D.missing) { el.textContent = 'data/barun_auth.csv·barun_cov.csv 파일이 없어 바른플랜 화면을 그릴 수 없습니다.'; return; }
+  const warn = [...D.err];
+  if (D.noAuth) warn.push('본인인증 데이터(barun_auth)가 없어 본인인증 전환율을 그리지 않습니다.');
+  if (D.noCov) warn.push('보장분석 데이터(barun_cov)가 없어 유입·청약·보장분석 지표를 그리지 않습니다.');
+  el.textContent = warn.join(' · ');
 });
 dash.draw('bp-badge', (el) => { el.textContent = '가상 데이터'; });
 dash.draw('bp-period', (el) => {
@@ -2318,17 +2332,19 @@ dash.draw('bp-period', (el) => {
 // KPI
 const KPI = {
   consult: { v: (o) => o.cons, fmt: B.cnt, sub: (o) => `상담 전환율 ${o.M ? B.pct2(o.cons / o.M) : '—'} (상담 ÷ 유입)` },
-  inflow: { v: (o) => o.M, fmt: B.cnt, sub: (o) => `랜딩페이지 ${B.cnt(o.L)} 중 ${o.L ? B.pct2(o.M / o.L) : '—'}` },
+  inflow: { v: (o) => o.M, fmt: B.cnt, sub: (o) => `랜딩페이지 ${B.cnt(o.L)} 중 내보험 도달 ${o.L ? B.pct2(o.MA / o.L) : '—'}` },
   subs: { v: (o) => o.N, fmt: B.cnt, sub: (o) => `청약전환율 ${o.M ? B.pct2(o.C / o.M) : '—'} (청약완료 ÷ 내보험)` },
   prem: { v: (o) => o.W, fmt: B.won, sub: (o) => `건당 ${o.N ? B.won(o.W / o.N) : '—'}` },
 };
 dash.draw('bp-kpi', (el) => {
   const D = ready(); if (!D) { el.textContent = '—'; return; }
   const st = B.state(), k = KPI[el.dataset.k];
+  if (D.noCov && el.dataset.k !== 'consult') { el.textContent = '—'; return; } // 보장분석 데이터 없음
   el.textContent = k.fmt(k.v(B.sum(st.start, st.end)));
 });
 dash.draw('bp-kpi-foot', (el) => {
   const D = ready(); if (!D) { el.textContent = ''; return; }
+  if (D.noCov && el.dataset.k !== 'consult') { el.textContent = ''; return; }
   const st = B.state(), k = KPI[el.dataset.k], c = B.sum(st.start, st.end), p = B.sum(st.ps, st.pe);
   const ch = st.ps >= D.first ? B.chg(k.v(c), k.v(p)) : null;
   el.replaceChildren();
@@ -2501,7 +2517,7 @@ dash.draw('bp-funnel', (el) => {
   const D = ready(); el.replaceChildren(); if (!D) return;
   const st = B.state(), k = el.dataset.k;
   const s = k === 'auth' ? B.sum(st.start, st.end, st.lt) : B.sum(st.start, st.end);
-  const steps = k === 'auth' ? [['랜딩페이지', s.L], ['본인인증', s.A], ['내보험', s.M]] : [['내보험', s.M], ['맞춤설계', s.P], ['청약진입', s.E], ['청약완료', s.C]];
+  const steps = k === 'auth' ? [['랜딩페이지', s.L], ['본인인증', s.A], ['내보험', s.MA]] : [['내보험', s.M], ['맞춤설계', s.P], ['청약진입', s.E], ['청약완료', s.C]];
   const mx = steps[0][1] || 1;
   const box = document.createElement('div'); box.className = 'fn-bp-fun';
   const title = document.createElement('div'); title.className = 'fn-card-title'; title.textContent = k === 'auth' ? `${st.lt || '전체'} · 랜딩페이지 › 본인인증 › 내보험` : '내보험 › 맞춤설계 › 청약진입 › 청약완료';
