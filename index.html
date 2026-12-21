@@ -102,7 +102,7 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-bp-row .v { text-align: right; font-variant-numeric: tabular-nums; min-width: 6.5rem; }
 .fn-bp-row .v b { font-size: 18px; font-weight: 600; color: var(--color-fg); }
 .fn-bp-row .v small { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.fn-bp-heat { display: grid; grid-template-columns: minmax(5rem, 8rem) 1fr; gap: 6px 10px; align-items: stretch; margin-top: 6px; }
+.fn-bp-heat { display: grid; grid-template-columns: minmax(8rem, 20rem) 1fr; gap: 6px 10px; align-items: stretch; margin-top: 6px; }
 .fn-bp-heat .nm { align-self: center; color: var(--color-fg); }
 .fn-bp-heat .cell { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; font-variant-numeric: tabular-nums; }
 .fn-bp-heat .cell b { font-weight: 700; }
@@ -120,6 +120,7 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-bp-fstep .v { text-align: right; font-variant-numeric: tabular-nums; font-size: 16px; color: var(--color-fg); }
 .fn-bp-fgap { display: grid; grid-template-columns: minmax(5.5rem, 7rem) 1fr; gap: 10px; padding: 6px 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .fn-bp-fgap b { color: var(--color-fg); font-size: var(--cds-font-size-body); }
+.fn-bp-warn { color: var(--color-bad); }
 .fn-bp-ftotal { margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-sm); border-top: 1px dashed var(--color-border-line); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .fn-bp-ftotal b { font-size: 18px; color: var(--color-fg); }
 .fn-bp-quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-md); min-width: 0; }
@@ -538,7 +539,7 @@ button.fn-rf-path:hover { background: var(--color-field); }
     <div class="fn-bp-head">
       <div>
         <h2 class="fn-bp-title">바른플랜</h2>
-        <p class="fn-sub">유입 → 본인인증 → 내보험 → 맞춤설계 → 청약까지의 서비스 퍼널입니다. <span class="fn-bp-badge" data-draw="bp-badge">가상 데이터</span></p>
+        <p class="fn-sub">유입 → 본인인증 → 내보험 → 맞춤설계 → 청약까지의 서비스 퍼널입니다.</p>
       </div>
     </div>
     <div class="fn-bp-filters">
@@ -599,7 +600,7 @@ button.fn-rf-path:hover { background: var(--color-field); }
         </div>
         <div class="fn-card">
           <div class="fn-card-title">버튼 클릭 히트맵</div>
-          <p class="fn-note">선택 기간 클릭 수. 색이 진할수록 많이 눌린 버튼입니다.</p>
+          <p class="fn-note">선택 기간 클릭 수, 많이 눌린 순입니다. 색이 진할수록 많이 눌린 버튼입니다.</p>
           <div data-draw="bp-heat"></div>
         </div>
       </div>
@@ -623,16 +624,16 @@ button.fn-rf-path:hover { background: var(--color-field); }
 
     <div class="fn-section">
       <h2 class="fn-h2">보장분석 전환율</h2>
-      <p class="fn-sub">내보험 → 맞춤설계 → 청약진입 → 청약완료. 랜딩 타입 전체 기준입니다.</p>
+      <p class="fn-sub">내보험 → 맞춤설계 → 청약진입 → 청약완료. 랜딩 타입 전체 기준입니다. 맞춤설계 값이 모두 0이면 그 단계를 빼고 봅니다.</p>
       <div class="fn-grid fn-grid2">
         <div class="fn-card">
           <div data-draw="bp-funnel" data-k="cov"></div>
         </div>
         <div class="fn-bp-quad">
-          <div class="fn-card"><div class="fn-card-title">설계 전환율 <span class="fn-title-sub">(맞춤설계 ÷ 내보험)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-plan" style="min-height:150px"></div></div>
-          <div class="fn-card"><div class="fn-card-title">청약진입율 <span class="fn-title-sub">(청약진입 ÷ 맞춤설계)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-entry" style="min-height:150px"></div></div>
+          <div class="fn-card" data-bp-plan><div class="fn-card-title">설계 전환율 <span class="fn-title-sub">(맞춤설계 ÷ 내보험)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-plan" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">청약진입율 <span class="fn-title-sub" data-bp-entry-sub>(청약진입 ÷ 맞춤설계)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-entry" style="min-height:150px"></div></div>
           <div class="fn-card"><div class="fn-card-title">청약완료율 <span class="fn-title-sub">(청약완료 ÷ 청약진입)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-done" style="min-height:150px"></div></div>
-          <div class="fn-card"><div class="fn-card-title">청약전환율 <span class="fn-title-sub">(청약완료 ÷ 내보험)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-conv" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">청약전환율 <span class="fn-title-sub">(청약 건수 ÷ 내보험)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-conv" style="min-height:150px"></div></div>
         </div>
       </div>
     </div>
@@ -644,7 +645,8 @@ button.fn-rf-path:hover { background: var(--color-field); }
         <dt>유입 수</dt><dd>내보험 방문 수(보장분석 데이터 barun_cov의 내보험수). 상담 전환율·청약전환율·보장분석 전환율의 분모입니다.</dd>
         <dt>상담 전환율(추이)</dt><dd>상담 건수 ÷ 유입 수(내보험 방문). 메뉴별 상담 전환율은 그 메뉴의 상담 건수 ÷ 그 메뉴 진입 수입니다.</dd>
         <dt>본인인증 전환율</dt><dd>본인인증 데이터(barun_auth)로 계산합니다. 본인인증 ÷ 랜딩페이지, 내보험 ÷ 본인인증, 추이는 내보험 ÷ 랜딩페이지입니다. 랜딩 타입 선택은 이 영역에만 적용됩니다.</dd>
-        <dt>보장분석 전환율</dt><dd>보장분석 데이터(barun_cov)로 계산합니다. 맞춤설계 ÷ 내보험, 청약진입 ÷ 맞춤설계, 청약완료 ÷ 청약진입, 청약완료 ÷ 내보험입니다(랜딩 타입 전체).</dd>
+        <dt>보장분석 전환율</dt><dd>보장분석 데이터(barun_cov)로 계산합니다. 맞춤설계 ÷ 내보험, 청약진입 ÷ 맞춤설계, 청약완료 ÷ 청약진입입니다(랜딩 타입 전체). 맞춤설계 값이 모두 0이면 맞춤설계 단계를 빼고 청약진입 ÷ 내보험으로 봅니다. 뒤 단계가 앞 단계보다 많으면 같은 사람을 따라간 수치가 아니므로 퍼널에 경고를 표시합니다.</dd>
+        <dt>청약전환율</dt><dd>청약 건수 ÷ 내보험(유입 수)입니다. 청약완료수는 실제 청약 건수와 기준이 달라 분자로 쓰지 않습니다.</dd>
         <dt>데이터 파일</dt><dd><code>data/barun_auth.csv</code>(본인인증: 일자·랜딩타입·랜딩수·본인인증수·내보험수), <code>data/barun_cov.csv</code>(보장분석: 일자·내보험수·맞춤설계수·청약진입수·청약완료수·청약건수·월P), <code>data/barun_menu.csv</code>(일자·메뉴·진입수·상담건수), <code>data/barun_click.csv</code>(일자·버튼·클릭수). 같은 열 이름으로 실제 데이터를 넣으면 화면이 그대로 바뀝니다. 예전 <code>barun_funnel.csv</code>만 있으면 그 파일로 대신 그립니다.</dd>
       </dl>
     </div>
@@ -1820,20 +1822,29 @@ dash.draw('tr-legend', (el) => {
     ...(info.more ? [document.createTextNode(`외 ${info.more}개는 선택 전체에만 포함`)] : []), x);
 });
 // 시작일·종료일 입력
+// 서비스 탭(바른플랜·라플피드)은 그 탭 데이터의 첫날~마지막 날로 기간을 고릅니다(상품 퍼널 기준일과 따로).
+F.svcCtx = (el) => {
+  const sec = el.closest('#barun, #rfeed'); if (!sec) return null;
+  const S = sec.id === 'barun' ? F.B : F.R; const D = S && S.data();
+  if (!D || D.missing || !D.last) return null;
+  return { st: () => S.state(), first: D.first, cap: D.last };
+};
 dash.draw('pdate', (inp) => {
   if (!F.ready()) return;
-  const st = F.state(), which = inp.dataset.end;
-  const first = F.memo('firstDay', (rows) => rows.reduce((m, r) => (r.일자 < m ? r.일자 : m), '9999'));
-  inp.min = first; inp.max = F.period().기준일;
+  const sv = F.svcCtx(inp), stf = () => (sv ? sv.st() : F.state());
+  const st = stf(), which = inp.dataset.end;
+  const first = sv ? sv.first : F.memo('firstDay', (rows) => rows.reduce((m, r) => (r.일자 < m ? r.일자 : m), '9999'));
+  inp.min = first; inp.max = sv ? sv.cap : F.period().기준일;
   // 입력 중(아직 날짜가 완성되지 않음)일 때만 건드리지 않습니다.
   if (inp !== document.activeElement || (inp.value && inp.validity.valid)) inp.value = st[which];
   inp.onchange = () => { if (inp.value && inp.validity.valid) dash.setParams({ [which]: inp.value, ...(which === 'start' && !dash.params().end ? { end: st.end } : {}), ...(which === 'end' && !dash.params().start ? { start: st.start } : {}), asel: null }); };
-  inp.onblur = () => { inp.value = F.state()[which]; };
+  inp.onblur = () => { inp.value = stf()[which]; };
 });
 // 빠른 선택: 자주 보는 구간
-F.presets = () => {
-  const cap = F.period().기준일, m1 = cap.slice(0, 8) + '01', pm = F.shiftMonth(m1, -1);
-  const lw = F.lastKey('week');
+F.presets = (svcCap) => {
+  const cap = svcCap || F.period().기준일, m1 = cap.slice(0, 8) + '01', pm = F.shiftMonth(m1, -1);
+  const dow = (new Date(cap + 'T00:00:00Z').getUTCDay() + 6) % 7; // 월=0
+  const lw = svcCap ? (dow === 6 ? F.addDays(cap, -6) : F.addDays(cap, -dow - 7)) : F.lastKey('week');
   return [
     ['이번 달', m1, cap],
     ['지난달', pm, F.endOf('month', pm)],
@@ -1845,7 +1856,7 @@ F.presets = () => {
 };
 dash.draw('ppreset', (sel) => {
   if (!F.ready()) { sel.replaceChildren(new Option('—', '')); return; }
-  const st = F.state(), list = F.presets();
+  const sv = F.svcCtx(sel), st = sv ? sv.st() : F.state(), list = F.presets(sv ? sv.cap : null);
   sel.replaceChildren(new Option('직접 지정', ''), ...list.map(([t, a, b], i) => new Option(t, String(i))));
   const hit = list.findIndex(([, a, b]) => a === st.start && b === st.end);
   sel.value = hit >= 0 ? String(hit) : '';
@@ -2390,6 +2401,8 @@ dash.draw('scatter', (el) => {
 // 예전 barun_funnel.csv(두 파일을 합친 형식)만 있으면 그 파일로 두 데이터를 대신합니다. 파일이 없거나 형식이 틀려도 다른 탭은 그대로 동작합니다.
 const F = window.FN;
 const B = (F.B = {});
+// 건수 축: 작은 수에서 0.5 같은 소수 눈금(500m)을 찍지 않습니다.
+B.intTick = (v) => (Number.isInteger(v) ? d3.format('~s')(v) : '');
 const pad = (n) => String(n).padStart(2, '0');
 const normDate = (v) => {
   const s = String(v ?? '').trim();
@@ -2453,7 +2466,8 @@ B.data = () => {
     const days = [...by.keys()].filter((d) => by.get(d).a.length || by.get(d).v.length).sort();
     const uniq = (arr, k) => { const s = []; for (const r of arr || []) if (!s.includes(r[k])) s.push(r[k]); return s; };
     B.D = { by, first: days[0] || '', last: days[days.length - 1] || '', types: uniq(A, '랜딩타입').sort((a, b) => a.localeCompare(b, 'ko', { numeric: true })), menus: uniq(m, '메뉴'), buttons: uniq(c, '버튼').sort((a, b) => a.localeCompare(b, 'ko', { numeric: true })),
-      err: [...new Set([A?.err, V?.err, m?.err, c?.err].filter(Boolean))], missing: !A && !V, noAuth: !A, noCov: !V };
+      err: [...new Set([A?.err, V?.err, m?.err, c?.err].filter(Boolean))], missing: !A && !V, noAuth: !A, noCov: !V,
+      noPlan: !!V && V.length > 0 && V.every((r) => !r.맞춤설계수) }; // 맞춤설계를 수집하지 않으면 그 단계를 뺍니다
   }
   return B.D;
 };
@@ -2461,9 +2475,9 @@ B.memo = (k, fn) => { if (!cache.has(k)) cache.set(k, fn()); return cache.get(k)
 B.state = () => {
   const D = B.data(), p = dash.params();
   const ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
-  const fs = F.ready() ? F.state() : null;
-  let start = ok(p.start) ? p.start : fs ? fs.start : D.last.slice(0, 8) + '01';
-  let end = ok(p.end) ? p.end : fs ? fs.end : D.last;
+  // 기간을 고르지 않았으면 이 탭 데이터 마지막 날이 속한 달(1일~마지막 날)
+  let start = ok(p.start) ? p.start : D.last.slice(0, 8) + '01';
+  let end = ok(p.end) ? p.end : D.last;
   if (end > D.last) end = D.last;
   if (start > end) [start, end] = [end, start];
   const n = F.days(start, end) + 1, pe = F.addDays(start, -1), ps = F.addDays(pe, -(n - 1));
@@ -2532,7 +2546,7 @@ dash.draw('bp-period', (el) => {
 const KPI = {
   consult: { v: (o) => o.cons, fmt: B.cnt, sub: (o) => `상담 전환율 ${o.M ? B.pct2(o.cons / o.M) : '—'} (상담 ÷ 유입)` },
   inflow: { v: (o) => o.M, fmt: B.cnt, sub: (o) => `랜딩페이지 ${B.cnt(o.L)} 중 내보험 도달 ${o.L ? B.pct2(o.MA / o.L) : '—'}` },
-  subs: { v: (o) => o.N, fmt: B.cnt, sub: (o) => `청약전환율 ${o.M ? B.pct2(o.C / o.M) : '—'} (청약완료 ÷ 내보험)` },
+  subs: { v: (o) => o.N, fmt: B.cnt, sub: (o) => `청약전환율 ${o.M ? B.pct2(o.N / o.M) : '—'} (청약 건수 ÷ 내보험)` },
   prem: { v: (o) => o.W, fmt: B.won, sub: (o) => `건당 ${o.N ? B.won(o.W / o.N) : '—'}` },
 };
 dash.draw('bp-kpi', (el) => {
@@ -2642,20 +2656,20 @@ dash.draw('bp-chart', (el) => {
   const st = B.state(), bks = B.buckets(st), k = el.dataset.k;
   const S = bks.map((b) => B.sum(b.a, b.b));
   if (k === 'inflow') {
-    B.chart(el, { st, bks, lines: [{ name: '유입(내보험 방문)', vals: S.map((s) => s.M), color: 'var(--bp-accent)', w: 2.5 }], zero: true, fmtL: d3.format('~s'), fmtLineTip: (v) => B.cnt(v) + '명' });
+    B.chart(el, { st, bks, lines: [{ name: '유입(내보험 방문)', vals: S.map((s) => s.M), color: 'var(--bp-accent)', w: 2.5 }], zero: true, fmtL: B.intTick, fmtLineTip: (v) => B.cnt(v) + '명' });
   } else if (k === 'consult') {
     B.chart(el, { st, bks, bars: { name: '상담 건수', vals: S.map((s) => s.cons), color: 'var(--bp-accent)' }, fmtBarTip: (v) => B.cnt(v) + '건',
-      lines: [{ name: '상담 전환율', vals: S.map((s) => B.rate(s.cons, s.M)), color: 'var(--bp-orange)' }], right: true, fmtL: d3.format('~s'), fmtR: pctTick('.1%'), fmtLineTip: B.pct2 });
+      lines: [{ name: '상담 전환율', vals: S.map((s) => B.rate(s.cons, s.M)), color: 'var(--bp-orange)' }], right: true, fmtL: B.intTick, fmtR: pctTick('.1%'), fmtLineTip: B.pct2 });
   } else if (k === 'subs') {
     B.chart(el, { st, bks, bars: { name: '청약 건수', vals: S.map((s) => s.N), color: 'var(--color-ok)' }, fmtBarTip: (v) => B.cnt(v) + '건',
-      lines: [{ name: '월P', vals: S.map((s) => s.W), color: 'var(--bp-purple)' }], right: true, rightZero: true, fmtL: d3.format('~s'), fmtR: (v) => (v >= 1e8 ? d3.format('.1f')(v / 1e8) + '억' : d3.format('~s')(v / 1e4) + '만'), fmtLineTip: B.won });
+      lines: [{ name: '월P', vals: S.map((s) => s.W), color: 'var(--bp-purple)' }], right: true, rightZero: true, fmtL: B.intTick, fmtR: (v) => (v >= 1e8 ? d3.format('.1f')(v / 1e8) + '억' : d3.format('~s')(v / 1e4) + '만'), fmtLineTip: B.won });
   } else if (k === 'auth') {
     const lines = D.types.map((t, i) => ({ name: t, color: B.TYPEC(i), dim: !!st.lt && st.lt !== t, w: st.lt === t ? 3 : 2,
       vals: S.map((s) => (s.type[t] ? B.rate(s.type[t].M, s.type[t].L) : null)) }));
     lines.sort((a, b) => (a.dim === b.dim ? 0 : a.dim ? -1 : 1)); // 강조한 선을 위에
     B.chart(el, { st, bks, lines, H: 260, fmtL: pctTick('.0%'), fmtLineTip: B.pct2 });
   } else if (k.startsWith('r-')) {
-    const f = { 'r-plan': (s) => B.rate(s.P, s.M), 'r-entry': (s) => B.rate(s.E, s.P), 'r-done': (s) => B.rate(s.C, s.E), 'r-conv': (s) => B.rate(s.C, s.M) }[k];
+    const f = { 'r-plan': (s) => B.rate(s.P, s.M), 'r-entry': (s) => (D.noPlan ? B.rate(s.E, s.M) : B.rate(s.E, s.P)), 'r-done': (s) => B.rate(s.C, s.E), 'r-conv': (s) => B.rate(s.N, s.M) }[k];
     const vals = S.map(f);
     const hi = d3.max(vals.filter((v) => v != null)) || 0;
     B.chart(el, { st, bks, H: 150, lines: [{ name: el.closest('.fn-card').querySelector('.fn-card-title').firstChild.textContent.trim(), vals, color: 'var(--bp-accent)' }], fmtL: pctTick(hi < 0.1 ? '.1%' : '.0%'), fmtLineTip: B.pct2 });
@@ -2689,7 +2703,8 @@ dash.draw('bp-heat', (el) => {
   const tot = d3.sum(D.buttons, (b) => c.click[b] || 0) || 1, mx = d3.max(D.buttons, (b) => c.click[b] || 0) || 1;
   const heat = d3.scaleSequential([0, 1], d3.interpolateRgb('rgba(47,111,216,0.08)', 'rgba(47,111,216,0.95)'));
   const box = document.createElement('div'); box.className = 'fn-bp-heat';
-  for (const b of D.buttons) {
+  const order = [...D.buttons].sort((a, b) => (c.click[b] || 0) - (c.click[a] || 0) || a.localeCompare(b, 'ko')); // 많이 눌린 순
+  for (const b of order) {
     const v = c.click[b] || 0, t = v / mx;
     const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = b;
     const cell = document.createElement('span'); cell.className = 'cell'; cell.style.background = heat(t); cell.style.color = t > 0.55 ? '#fff' : 'var(--color-fg)';
@@ -2716,17 +2731,23 @@ dash.draw('bp-funnel', (el) => {
   const D = ready(); el.replaceChildren(); if (!D) return;
   const st = B.state(), k = el.dataset.k;
   const s = k === 'auth' ? B.sum(st.start, st.end, st.lt) : B.sum(st.start, st.end);
-  const steps = k === 'auth' ? [['랜딩페이지', s.L], ['본인인증', s.A], ['내보험', s.MA]] : [['내보험', s.M], ['맞춤설계', s.P], ['청약진입', s.E], ['청약완료', s.C]];
-  const mx = steps[0][1] || 1;
+  const steps = k === 'auth' ? [['랜딩페이지', s.L], ['본인인증', s.A], ['내보험', s.MA]] : [['내보험', s.M], ...(D.noPlan ? [] : [['맞춤설계', s.P]]), ['청약진입', s.E], ['청약완료', s.C]];
+  if (k === 'cov') { // 맞춤설계가 없으면 설계 전환율 카드를 숨기고 청약진입율 분모를 내보험으로
+    document.querySelectorAll('[data-bp-plan]').forEach((c) => { c.hidden = D.noPlan; });
+    document.querySelectorAll('[data-bp-entry-sub]').forEach((c) => { c.textContent = D.noPlan ? '(청약진입 ÷ 내보험)' : '(청약진입 ÷ 맞춤설계)'; });
+  }
+  const mx = d3.max(steps, (x) => x[1]) || 1;
   const box = document.createElement('div'); box.className = 'fn-bp-fun';
-  const title = document.createElement('div'); title.className = 'fn-card-title'; title.textContent = k === 'auth' ? `${st.lt || '전체'} · 랜딩페이지 › 본인인증 › 내보험` : '내보험 › 맞춤설계 › 청약진입 › 청약완료';
+  const title = document.createElement('div'); title.className = 'fn-card-title'; title.textContent = k === 'auth' ? `${st.lt || '전체'} · 랜딩페이지 › 본인인증 › 내보험` : steps.map((x) => x[0]).join(' › ');
   box.append(title);
   steps.forEach(([nm, v], i) => {
     if (i) {
       const g = document.createElement('div'); g.className = 'fn-bp-fgap';
       const r = B.rate(v, steps[i - 1][1]);
       g.append(document.createElement('span'));
-      const t = document.createElement('span'); t.innerHTML = '↓ '; const b = document.createElement('b'); b.textContent = r == null ? '—' : B.pct2(r); t.append(b, document.createTextNode(` ${steps[i - 1][0]} → ${nm}`)); g.append(t);
+      const t = document.createElement('span'); t.innerHTML = '↓ '; const b = document.createElement('b'); b.textContent = r == null ? '—' : B.pct2(r); t.append(b, document.createTextNode(` ${steps[i - 1][0]} → ${nm}`));
+      if (r != null && r > 1) { const w = document.createElement('span'); w.className = 'fn-bp-warn'; w.textContent = ` · ${nm}이 앞 단계보다 많음(집계 기준 확인 필요)`; t.append(w); }
+      g.append(t);
       box.append(g);
     }
     const row = document.createElement('div'); row.className = 'fn-bp-fstep';
@@ -2738,9 +2759,10 @@ dash.draw('bp-funnel', (el) => {
     row.append(a, bar, c); box.append(row);
   });
   const tot = document.createElement('div'); tot.className = 'fn-bp-ftotal';
-  const last = steps[steps.length - 1];
+  const last = k === 'auth' ? steps[steps.length - 1] : ['청약 건수', s.N]; // 보장분석은 실제 청약 건수 기준
   const b = document.createElement('b'); b.textContent = B.rate(last[1], steps[0][1]) == null ? '—' : B.pct2(last[1] / steps[0][1]);
   tot.append(document.createTextNode(`전체 전환율 (${last[0]} ÷ ${steps[0][0]}) `), b);
+  if (k === 'cov') tot.append(document.createTextNode(` · 청약 건수 ${B.cnt(s.N)}건`));
   box.append(tot);
   el.append(box);
 });
@@ -2832,9 +2854,9 @@ const ready = () => { const D = R.data(); return D && !D.missing && D.last ? D :
 R.state = () => {
   const D = R.data(), p = dash.params();
   const ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
-  const fs = F.ready() ? F.state() : null;
-  let start = ok(p.start) ? p.start : fs ? fs.start : D.last.slice(0, 8) + '01';
-  let end = ok(p.end) ? p.end : fs ? fs.end : D.last;
+  // 기간을 고르지 않았으면 이 탭 데이터 마지막 날이 속한 달(1일~마지막 날)
+  let start = ok(p.start) ? p.start : D.last.slice(0, 8) + '01';
+  let end = ok(p.end) ? p.end : D.last;
   if (end > D.last) end = D.last;
   if (start > end) [start, end] = [end, start];
   const n = F.days(start, end) + 1, pe = F.addDays(start, -1), ps = F.addDays(pe, -(n - 1));
@@ -3016,18 +3038,18 @@ dash.draw('rf-chart', (el) => {
   if (k === 'tag') {
     const tags = topTags(st);
     if (!tags.length) { el.replaceChildren(); el.textContent = '—'; return; }
-    B.chart(el, { st, bks, lines: tags.map((t, i) => ({ name: t, color: B.TYPEC(i), vals: bks.map((b) => tagViews(b.a, b.b, t)), w: st.tag ? 2.5 : 2 })), zero: true, fmtL: d3.format('~s'), fmtLineTip: (v) => cnt(v) + '회' });
+    B.chart(el, { st, bks, lines: tags.map((t, i) => ({ name: t, color: B.TYPEC(i), vals: bks.map((b) => tagViews(b.a, b.b, t)), w: st.tag ? 2.5 : 2 })), zero: true, fmtL: B.intTick, fmtLineTip: (v) => cnt(v) + '회' });
   } else if (k === 'path') {
     const lines = D.paths.map((p, i) => ({ name: p, color: B.TYPEC(i), dim: !!st.path && st.path !== p, w: st.path === p ? 3 : 1.8, vals: S.map((s) => s.paths[p]?.n ?? null) }));
     lines.sort((a, b) => (a.dim === b.dim ? 0 : a.dim ? -1 : 1));
-    B.chart(el, { st, bks, lines, H: 260, zero: true, fmtL: d3.format('~s'), fmtLineTip: (v) => cnt(v) + '명' });
+    B.chart(el, { st, bks, lines, H: 260, zero: true, fmtL: B.intTick, fmtLineTip: (v) => cnt(v) + '명' });
   } else if (k.startsWith('s-')) {
     const f = { 's-view': (s) => rate(s.F.cv, s.F.n), 's-cta': (s) => rate(s.F.cta, s.F.cv), 's-land': (s) => rate(s.F.land, s.F.cta), 's-done': (s) => rate(s.F.done, s.F.n) }[k];
     const vals = S.map(f), hi = d3.max(vals.filter((v) => v != null)) || 0;
     B.chart(el, { st, bks, H: 150, lines: [{ name: el.closest('.fn-card').querySelector('.fn-card-title').firstChild.textContent.trim(), vals, color: 'var(--bp-accent)' }], fmtL: P(hi < 0.05 ? '.1%' : '.0%'), fmtLineTip: pct2 });
   } else if (k === 'per') {
     B.chart(el, { st, bks, bars: { name: '콘텐츠 조회자', vals: S.map((s) => s.cu), color: 'var(--bp-accent)' }, fmtBarTip: (v) => cnt(v) + '명',
-      lines: [{ name: '1인당 소비수', vals: S.map((s) => rate(s.cv, s.cu)), color: 'var(--bp-orange)' }], right: true, fmtL: d3.format('~s'), fmtR: (v) => d3.format('.1f')(v) + '편', fmtLineTip: (v) => f2(v) + '편' });
+      lines: [{ name: '1인당 소비수', vals: S.map((s) => rate(s.cv, s.cu)), color: 'var(--bp-orange)' }], right: true, fmtL: B.intTick, fmtR: (v) => d3.format('.1f')(v) + '편', fmtLineTip: (v) => f2(v) + '편' });
   } else if (k === 'rev') {
     B.chart(el, { st, bks, H: 200, lines: REV.map((N, i) => ({ name: N === 7 ? '일주일 내' : N === 30 ? '한 달 내' : `${N}일 내`, color: REVC[i], vals: S.map((s) => rate(s.rev[N].num, s.rev[N].den)) })), zero: true, fmtL: P('.0%'), fmtLineTip: pct1 });
   }
