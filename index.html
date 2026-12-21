@@ -127,6 +127,60 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-bp-defs dt { font-weight: 600; margin-top: 8px; }
 .fn-bp-defs dd { margin: 2px 0 0; color: var(--color-fg-muted); }
 .fn-insel { fill: var(--color-ok); fill-opacity: 0.08; }
+/* 라플피드 탭 */
+.fn-rf, .fn-tab-rf { --bp-accent: #0F9D8A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fn-rf, :root:not([data-theme="light"]) .fn-tab-rf { --bp-accent: #4FD1BE; } }
+:root[data-theme="dark"] .fn-rf, :root[data-theme="dark"] .fn-tab-rf { --bp-accent: #4FD1BE; }
+.fn-rf-grid-top { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+@media (max-width: 56rem) { .fn-rf-grid-top { grid-template-columns: minmax(0, 1fr); } }
+.fn-rf-mt { margin-top: var(--cds-gap-md); }
+.fn-rf-topbox { max-height: 34rem; margin-top: var(--cds-pad-sm); }
+.fn table.fn-rf-top td.fn-rf-ttl { white-space: normal; text-align: left; min-width: 14rem; }
+.fn table.fn-rf-top th:nth-child(2) { text-align: left; }
+.fn-rf-rank { font-weight: 700; color: var(--color-fg); }
+.fn-rf-t { font-size: var(--cds-font-size-body); color: var(--color-fg); line-height: 1.4; }
+.fn-rf-ttags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.fn-rf-ttags button { appearance: none; font: inherit; font-size: 11px; color: var(--color-fg-muted); background: var(--color-field); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 0 7px; cursor: pointer; }
+.fn-rf-ttags button:hover { color: var(--color-fg); }
+.fn-rf-ttags button.on { background: var(--bp-accent); border-color: var(--bp-accent); color: var(--color-panel); font-weight: 700; }
+.fn-rf-mv { font-weight: 600; color: var(--color-fg-muted); }
+.fn-rf-mv.new { color: var(--bp-orange); }
+.fn-rf-tagsel:empty { display: none; }
+.fn-rf-tagsel { margin-bottom: var(--cds-gap-sm); }
+.fn-rf-tagchip { appearance: none; display: inline-flex; gap: 10px; align-items: center; font: inherit; font-size: var(--cds-font-size-caption); font-weight: 700; color: var(--color-panel); background: var(--bp-accent); border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.fn-rf-tagchip span { font-weight: 400; opacity: .9; }
+.fn-rf-cats { margin: var(--cds-gap-sm) 0; }
+.fn-rf-tagbox { max-height: 31rem; overflow-y: auto; }
+.fn-rf-tags { display: flex; flex-direction: column; gap: 2px; }
+.fn-rf-tag { appearance: none; display: grid; grid-template-columns: 1.8rem minmax(6.5rem, 9rem) minmax(3rem, 1fr) 5.2rem 3.8rem; align-items: center; gap: 8px; width: 100%; padding: 5px 6px; font: inherit; color: var(--color-fg); text-align: left; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.fn-rf-tag:hover { background: var(--color-field); }
+.fn-rf-tag.on { background: color-mix(in srgb, var(--bp-accent) 14%, transparent); }
+.fn-rf-tag .rk { font-weight: 700; color: var(--color-fg-muted); text-align: right; }
+.fn-rf-tag .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fn-rf-tag .nm small { display: block; font-size: 11px; color: var(--color-fg-muted); }
+.fn-rf-tag .bar, .fn-rf-path .bar { height: 10px; border-radius: 5px; background: var(--color-field); overflow: hidden; }
+.fn-rf-tag .bar i, .fn-rf-path .bar i { display: block; height: 100%; border-radius: 5px; background: var(--bp-accent); }
+.fn-rf-tag .v, .fn-rf-path .v { text-align: right; font-variant-numeric: tabular-nums; }
+.fn-rf-tag .v b { display: block; font-weight: 600; }
+.fn-rf-tag .dv { text-align: right; font-size: var(--cds-font-size-caption); }
+.fn-rf-tag .v small, .fn-rf-path .v small { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fn-rf-unused { margin-top: var(--cds-gap-sm) !important; }
+.fn-rf-pathlist { display: flex; flex-direction: column; gap: 2px; }
+.fn-rf-path { appearance: none; display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem 6rem; align-items: center; gap: 10px; width: 100%; padding: 6px; font: inherit; color: var(--color-fg); text-align: left; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+button.fn-rf-path:hover { background: var(--color-field); }
+.fn-rf-path.on { background: color-mix(in srgb, var(--bp-accent) 14%, transparent); }
+.fn-rf-path-h { cursor: default; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding-bottom: 2px; }
+.fn-rf-path-h span:not(:first-child) { text-align: right; }
+.fn-rf-path .l { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fn-rf-path .nm { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fn-rf-path .nm i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.fn-rf-path .v b { display: block; font-weight: 600; }
+.fn-rf-clear { margin-top: var(--cds-gap-sm); }
+.fn-rf-rev { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cds-gap-sm); margin: var(--cds-gap-sm) 0; }
+.fn-rf-revt { border: 1px solid var(--color-border-line); border-top: 3px solid var(--bp-accent); border-radius: var(--cds-radius); padding: 8px 10px; background: var(--color-field); min-width: 0; }
+.fn-rf-revt .fn-kv { font-size: 22px; }
+@media (max-width: 40rem) { .fn-rf-rev { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fn-rf-path { grid-template-columns: minmax(0, 1fr) 4.5rem 5rem; } .fn-rf-tag { grid-template-columns: 1.6rem minmax(5.5rem, 7rem) 1fr 3.4rem; } .fn-rf-tag .v { grid-column: 2 / 4; text-align: left; } .fn-rf-tag .v b { display: inline; margin-right: 6px; } .fn-rf-tag .dv { grid-row: 1; grid-column: 4; } }
+
 .fn-ms { position: relative; }
 .fn-filters .dash-select, .fn-ms-btn { height: 34px; box-sizing: border-box; line-height: 1.2; }
 .fn-ms-btn { appearance: none; font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-field); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 5px 28px 5px 8px; min-width: 8rem; max-width: 14rem; text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; width: 100%; }
@@ -261,6 +315,7 @@ main{max-width:1400px;margin:0 auto;padding:24px}
     <div class="fn-tabgroup fn-tabgroup-svc">
       <span class="fn-tabgroup-lab" aria-hidden="true">서비스</span>
       <button class="fn-tab fn-tab-svc" role="tab" type="button" id="tab-barun" data-tab="barun" aria-selected="false">바른플랜</button>
+      <button class="fn-tab fn-tab-svc fn-tab-rf" role="tab" type="button" id="tab-rfeed" data-tab="rfeed" aria-selected="false">라플피드</button>
     </div>
   </nav>
 
@@ -591,6 +646,150 @@ main{max-width:1400px;margin:0 auto;padding:24px}
         <dt>본인인증 전환율</dt><dd>본인인증 데이터(barun_auth)로 계산합니다. 본인인증 ÷ 랜딩페이지, 내보험 ÷ 본인인증, 추이는 내보험 ÷ 랜딩페이지입니다. 랜딩 타입 선택은 이 영역에만 적용됩니다.</dd>
         <dt>보장분석 전환율</dt><dd>보장분석 데이터(barun_cov)로 계산합니다. 맞춤설계 ÷ 내보험, 청약진입 ÷ 맞춤설계, 청약완료 ÷ 청약진입, 청약완료 ÷ 내보험입니다(랜딩 타입 전체).</dd>
         <dt>데이터 파일</dt><dd><code>data/barun_auth.csv</code>(본인인증: 일자·랜딩타입·랜딩수·본인인증수·내보험수), <code>data/barun_cov.csv</code>(보장분석: 일자·내보험수·맞춤설계수·청약진입수·청약완료수·청약건수·월P), <code>data/barun_menu.csv</code>(일자·메뉴·진입수·상담건수), <code>data/barun_click.csv</code>(일자·버튼·클릭수). 같은 열 이름으로 실제 데이터를 넣으면 화면이 그대로 바뀝니다. 예전 <code>barun_funnel.csv</code>만 있으면 그 파일로 대신 그립니다.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="fn-page fn-bp fn-rf" id="rfeed" role="tabpanel" aria-labelledby="tab-rfeed" hidden>
+    <div class="fn-bp-head">
+      <div>
+        <h2 class="fn-bp-title">라플피드</h2>
+        <p class="fn-sub">콘텐츠 조회, 유입 경로, 피드 이후 전환, 재방문과 소비층을 봅니다. <span class="fn-bp-badge" data-draw="bp-badge">가상 데이터</span></p>
+      </div>
+    </div>
+    <div class="fn-bp-filters">
+      <div class="fn-fg" role="group" aria-labelledby="rf-fg-period">
+        <div class="fn-fg-h"><span id="rf-fg-period">기간</span></div>
+        <div class="fn-fg-row">
+          <label class="fn-f"><span>시작일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="start" data-source="funnel" aria-label="시작일"></label>
+          <span class="fn-fg-sep" aria-hidden="true">~</span>
+          <label class="fn-f"><span>종료일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="end" data-source="funnel" aria-label="종료일"></label>
+          <label class="fn-f"><span>빠른 선택</span><select class="dash-select" data-draw="ppreset" data-source="funnel" aria-label="빠른 기간 선택"></select></label>
+        </div>
+      </div>
+      <div class="fn-fg" role="group" aria-labelledby="rf-fg-unit">
+        <div class="fn-fg-h"><span id="rf-fg-unit">추이 단위</span></div>
+        <div class="fn-fg-row"><div class="fn-seg" data-param="runit" data-default="day" role="group" aria-label="추이 단위"><button type="button" data-value="day">일별</button><button type="button" data-value="week">주별</button><button type="button" data-value="month">월별</button></div></div>
+      </div>
+      <p class="fn-bp-period" data-draw="rf-period"></p>
+    </div>
+    <div class="fn-bp-msg" data-draw="rf-msg"></div>
+
+    <div class="fn-section">
+      <div class="fn-bp-kpis">
+        <div class="fn-kpi"><div class="fn-kpi-label">피드 방문자</div><span class="fn-kv" data-draw="rf-kpi" data-k="vis">—</span><div class="fn-kpi-foot" data-draw="rf-kpi-foot" data-k="vis"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">콘텐츠 조회수</div><span class="fn-kv" data-draw="rf-kpi" data-k="views">—</span><div class="fn-kpi-foot" data-draw="rf-kpi-foot" data-k="views"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">1인당 콘텐츠 소비수<span class="fn-lab-sub">(조회수 ÷ 조회자)</span></div><span class="fn-kv" data-draw="rf-kpi" data-k="per">—</span><div class="fn-kpi-foot" data-draw="rf-kpi-foot" data-k="per"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">일주일 내 재방문율</div><span class="fn-kv" data-draw="rf-kpi" data-k="rev7">—</span><div class="fn-kpi-foot" data-draw="rf-kpi-foot" data-k="rev7"></div></div>
+      </div>
+    </div>
+
+    <!-- 1. 콘텐츠 조회수 -->
+    <div class="fn-section">
+      <h2 class="fn-h2">콘텐츠 조회수</h2>
+      <p class="fn-sub">해시태그를 누르면 Top 100과 추이가 그 해시태그 콘텐츠로 바뀝니다.</p>
+      <div class="fn-rf-tagsel" data-draw="rf-tagsel"></div>
+      <div class="fn-grid fn-rf-grid-top">
+        <div class="fn-card">
+          <div class="fn-card-title">조회수 Top 100</div>
+          <p class="fn-note">선택 기간 조회수 순. 순위 변동은 직전 같은 일수 구간 대비입니다.</p>
+          <div class="fn-tablebox fn-rf-topbox">
+            <table class="fn-rf-top">
+              <thead><tr><th>순위</th><th>콘텐츠</th><th>조회수</th><th>조회자</th><th>변동</th></tr></thead>
+              <tbody data-draw="rf-top"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">해시태그 순위</div>
+          <p class="fn-note">해시태그가 붙은 콘텐츠 조회수의 합입니다. 콘텐츠 하나에 해시태그가 여러 개라 합계는 전체 조회수보다 큽니다.</p>
+          <div class="fn-bp-chips fn-rf-cats" data-draw="rf-cats"></div>
+          <div class="fn-rf-tagbox" data-draw="rf-tags"></div>
+        </div>
+      </div>
+      <div class="fn-card fn-rf-mt">
+        <div class="fn-card-title" data-draw="rf-tagtrend-title">해시태그별 조회 추이</div>
+        <div class="fn-bp-legend" data-draw="rf-legend" data-k="tag"></div>
+        <div class="fn-chart" data-draw="rf-chart" data-k="tag" style="min-height:220px"></div>
+      </div>
+    </div>
+
+    <!-- 2. 유입 퍼널 -->
+    <div class="fn-section">
+      <h2 class="fn-h2">라플피드 유입 퍼널</h2>
+      <p class="fn-sub">어디서 라플피드로 들어왔는지와 들어온 뒤 콘텐츠를 본 비율입니다. 경로를 누르면 아래 이후 퍼널이 그 경로로 바뀝니다.</p>
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div class="fn-card-title">유입 경로별 방문</div>
+          <div class="fn-rf-paths" data-draw="rf-paths"></div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">유입 경로별 방문 추이</div>
+          <div class="fn-bp-legend" data-draw="rf-legend" data-k="path"></div>
+          <div class="fn-chart" data-draw="rf-chart" data-k="path" style="min-height:260px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 이후 퍼널 -->
+    <div class="fn-section">
+      <h2 class="fn-h2">라플피드 이후 퍼널</h2>
+      <p class="fn-sub">피드 방문 → 콘텐츠 조회 → 콘텐츠 안 상품 버튼(CTA) 클릭 → 상품 랜딩 → 청약 완료. 유입 경로를 고르면 그 경로만 봅니다.</p>
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card"><div data-draw="rf-funnel"></div></div>
+        <div class="fn-bp-quad">
+          <div class="fn-card"><div class="fn-card-title">콘텐츠 조회율 <span class="fn-title-sub">(조회 ÷ 방문)</span></div><div class="fn-chart" data-draw="rf-chart" data-k="s-view" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">CTA 클릭률 <span class="fn-title-sub">(클릭 ÷ 조회)</span></div><div class="fn-chart" data-draw="rf-chart" data-k="s-cta" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">상품 랜딩률 <span class="fn-title-sub">(랜딩 ÷ 클릭)</span></div><div class="fn-chart" data-draw="rf-chart" data-k="s-land" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">청약 전환율 <span class="fn-title-sub">(완료 ÷ 방문)</span></div><div class="fn-chart" data-draw="rf-chart" data-k="s-done" style="min-height:150px"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 1인당 + 5. 재방문 -->
+    <div class="fn-section">
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div class="fn-card-title">1인당 콘텐츠 소비수</div>
+          <div class="fn-bp-legend" data-draw="rf-legend" data-k="per"></div>
+          <div class="fn-chart" data-draw="rf-chart" data-k="per" style="min-height:240px"></div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">콘텐츠 재방문율</div>
+          <p class="fn-note">선택 기간에 처음 방문한 사람 중 N일 안에 다시 온 비율. 기간 끝 쪽은 N일이 아직 지나지 않아 빼고 셉니다.</p>
+          <div class="fn-rf-rev" data-draw="rf-rev"></div>
+          <div class="fn-bp-legend" data-draw="rf-legend" data-k="rev"></div>
+          <div class="fn-chart" data-draw="rf-chart" data-k="rev" style="min-height:200px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. 소비 통계 -->
+    <div class="fn-section">
+      <div class="fn-card">
+        <div class="fn-card-head">
+          <div>
+            <div class="fn-card-title">소비 통계 · 연령/성별</div>
+            <p class="fn-note" data-draw="rf-demo-note"></p>
+          </div>
+          <div class="fn-seg" data-param="rdm" data-default="v" role="group" aria-label="소비 통계 지표">
+            <button type="button" data-value="v">조회수</button><button type="button" data-value="u">조회자</button><button type="button" data-value="p">1인당</button>
+          </div>
+        </div>
+        <div class="fn-chart" data-draw="rf-demo" style="min-height:260px"></div>
+      </div>
+    </div>
+
+    <div class="fn-section fn-card fn-bp-defs">
+      <div class="fn-card-title">라플피드 지표와 데이터</div>
+      <dl>
+        <dt>비교</dt><dd>증감은 고른 기간 바로 앞의 같은 일수 구간과 비교합니다.</dd>
+        <dt>피드 방문자 · 콘텐츠 조회수</dt><dd>rf_daily.csv의 일별 고유 방문자·조회자·조회수를 더한 값입니다. 여러 날 방문한 사람은 날마다 셉니다.</dd>
+        <dt>1인당 콘텐츠 소비수</dt><dd>콘텐츠 조회수 ÷ 콘텐츠 조회자(일별 합계)입니다.</dd>
+        <dt>조회수 Top 100 · 해시태그 순위</dt><dd>rf_views.csv(일자·콘텐츠ID·조회수·조회자수)와 rf_contents.csv(콘텐츠ID·제목·해시태그·게시일)로 계산합니다. 해시태그는 쉼표로 나눠 적습니다. 해시태그 분류(주제·효용·시즌·생애이벤트·감정·보험상품·미니보험)는 rf_tags.csv에서 읽습니다.</dd>
+        <dt>유입·이후 퍼널</dt><dd>rf_inflow.csv(일자·유입경로·방문수·콘텐츠조회수·CTA클릭수·상품랜딩수·청약완료수, 모두 사람 수)로 계산합니다. 경로가 여럿인 사람은 경로마다 셉니다.</dd>
+        <dt>재방문율</dt><dd>rf_revisit.csv(첫 방문일·신규방문자수·재방문2일·5일·7일·30일). 재방문 N일 ÷ 신규방문자수이며, 아직 N일이 지나지 않은 날은 빈칸으로 두면 계산에서 뺍니다.</dd>
+        <dt>소비 통계</dt><dd>rf_demo.csv(일자·연령대·성별·조회자수·조회수).</dd>
       </dl>
     </div>
   </section>
@@ -1266,7 +1465,7 @@ F.fitTicks = (axisG, W) => axisG.selectAll('.tick').each(function () {
   if (x + w / 2 > W - 2) t.setAttribute('text-anchor', 'end');
   else if (x - w / 2 < 0) t.setAttribute('text-anchor', 'start');
 });
-F.TABS = ['summary', 'funnel', 'segment', 'defs', 'barun'];
+F.TABS = ['summary', 'funnel', 'segment', 'defs', 'barun', 'rfeed'];
 F.showTab = (id) => {
   if (!F.TABS.includes(id)) id = 'summary';
   document.querySelectorAll('.fn-page').forEach((s) => { s.hidden = s.id !== id; });
@@ -2544,6 +2743,391 @@ dash.draw('bp-funnel', (el) => {
   tot.append(document.createTextNode(`전체 전환율 (${last[0]} ÷ ${steps[0][0]}) `), b);
   box.append(tot);
   el.append(box);
+});
+})();</script>
+<script>(() => {
+// ───────── 라플피드 탭 (가상 데이터) ─────────
+// 데이터(모두 선택, 없으면 이 탭만 '데이터 없음'):
+//   rf_contents.csv 콘텐츠ID·제목·해시태그(쉼표로 구분)·게시일 / rf_views.csv 일자·콘텐츠ID·조회수·조회자수
+//   rf_daily.csv 일자·방문자수·콘텐츠조회자수·콘텐츠조회수 / rf_inflow.csv 일자·유입경로·방문수·콘텐츠조회수·CTA클릭수·상품랜딩수·청약완료수
+//   rf_revisit.csv 일자(첫 방문일)·신규방문자수·재방문2일·재방문5일·재방문7일·재방문30일(아직 N일이 안 지났으면 빈칸)
+//   rf_demo.csv 일자·연령대·성별·조회자수·조회수 / rf_tags.csv 분류·해시태그
+const F = window.FN, B = F.B;
+const pad = (n) => String(n).padStart(2, '0');
+const normDate = (v) => {
+  const s = String(v ?? '').trim();
+  let m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+  if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+  return '';
+};
+const num = (v) => { const n = Number(String(v ?? '').replace(/[,\s]/g, '')); return Number.isFinite(n) ? n : 0; };
+const numOrNull = (v) => (String(v ?? '').trim() === '' ? null : num(v));
+// 같은 키가 두 번 나오면 뒤 행만 씁니다.
+const mk = (file, need, nums, key, { date = '일자', blank = false } = {}) => ({
+  description: `${file}: 라플피드 데이터`,
+  fn: ({ answer }) => {
+    try {
+      const rows = d3.csvParse(String(answer).replace(/^\uFEFF/, ''));
+      const cols = rows.columns.map((c) => c.trim());
+      const miss = need.filter((c) => !cols.includes(c));
+      if (miss.length) { const out = []; out.err = `${file}에 필요한 열이 없습니다: ${miss.join(', ')}`; return out; }
+      const uniq = new Map();
+      for (const r of rows) {
+        const o = {};
+        for (const k of rows.columns) o[k.trim()] = String(r[k] ?? '').trim();
+        if (date) { o[date] = normDate(o[date]); if (!o[date]) continue; }
+        for (const c of nums) o[c] = blank ? numOrNull(o[c]) : num(o[c]);
+        uniq.set(key.map((k) => o[k]).join('|'), o);
+      }
+      return [...uniq.values()];
+    } catch (e) { const out = []; out.err = `${file}을 읽지 못했습니다: ${e.message}`; return out; }
+  },
+});
+dash.loader('rf_contents', mk('rf_contents.csv', ['콘텐츠ID', '제목', '해시태그'], [], ['콘텐츠ID'], { date: null }));
+dash.loader('rf_views', mk('rf_views.csv', ['일자', '콘텐츠ID', '조회수', '조회자수'], ['조회수', '조회자수'], ['일자', '콘텐츠ID']));
+dash.loader('rf_daily', mk('rf_daily.csv', ['일자', '방문자수', '콘텐츠조회자수', '콘텐츠조회수'], ['방문자수', '콘텐츠조회자수', '콘텐츠조회수'], ['일자']));
+dash.loader('rf_inflow', mk('rf_inflow.csv', ['일자', '유입경로', '방문수', '콘텐츠조회수', 'CTA클릭수', '상품랜딩수', '청약완료수'], ['방문수', '콘텐츠조회수', 'CTA클릭수', '상품랜딩수', '청약완료수'], ['일자', '유입경로']));
+dash.loader('rf_revisit', mk('rf_revisit.csv', ['일자', '신규방문자수', '재방문2일', '재방문5일', '재방문7일', '재방문30일'], ['신규방문자수', '재방문2일', '재방문5일', '재방문7일', '재방문30일'], ['일자'], { blank: true }));
+dash.loader('rf_demo', mk('rf_demo.csv', ['일자', '연령대', '성별', '조회자수', '조회수'], ['조회자수', '조회수'], ['일자', '연령대', '성별']));
+dash.loader('rf_tags', mk('rf_tags.csv', ['분류', '해시태그'], [], ['해시태그'], { date: null }));
+
+const IDS = ['rf_contents', 'rf_views', 'rf_daily', 'rf_inflow', 'rf_revisit', 'rf_demo', 'rf_tags'];
+const REV = [2, 5, 7, 30];
+const REVC = ['#7FB8AE', '#1FA3B8', 'var(--bp-accent)', '#8E5BD8'];
+const SEXC = { 남: '#2F6FD8', 여: '#E0567A' };
+const tagsOf = (s) => String(s || '').split(/[,|]/).map((t) => t.trim()).filter(Boolean).map((t) => (t.startsWith('#') ? t : '#' + t));
+const R = (F.R = {});
+let ref = null, cache = new Map();
+R.memo = (k, fn) => { if (!cache.has(k)) cache.set(k, fn()); return cache.get(k); };
+R.data = () => {
+  const g = IDS.map((id) => dash.data(id));
+  if (g.some((x) => x.status !== 'ok')) return null;
+  const [C, V, Dd, I, Rv, G, T] = g.map((x) => x.data);
+  const key = g.map((x) => x.data);
+  if (ref && key.every((x, i) => x === ref[i]) && R.D) return R.D;
+  ref = key; cache = new Map();
+  const by = new Map();
+  const put = (d, k, r) => { let o = by.get(d); if (!o) { o = { v: [], f: [], d: [], r: [], g: [] }; by.set(d, o); } o[k].push(r); };
+  for (const r of V || []) put(r.일자, 'v', r);
+  for (const r of I || []) put(r.일자, 'f', r);
+  for (const r of Dd || []) put(r.일자, 'd', r);
+  for (const r of Rv || []) put(r.일자, 'r', r);
+  for (const r of G || []) put(r.일자, 'g', r);
+  const days = [...by.keys()].filter((d) => { const o = by.get(d); return o.d.length || o.f.length || o.v.length; }).sort();
+  const contents = new Map();
+  for (const r of C || []) contents.set(r.콘텐츠ID, { id: r.콘텐츠ID, title: r.제목, tags: tagsOf(r.해시태그), pub: normDate(r.게시일) });
+  const tagCat = new Map(), cats = [];
+  for (const r of T || []) { const t = tagsOf(r.해시태그)[0]; if (!t) continue; tagCat.set(t, r.분류); if (!cats.includes(r.분류)) cats.push(r.분류); }
+  const uniq = (arr, k) => { const s = []; for (const r of arr || []) if (!s.includes(r[k])) s.push(r[k]); return s; };
+  const AGE = ['10대', '20대', '30대', '40대', '50대', '60대 이상'];
+  const ages = uniq(G, '연령대').sort((a, b) => (AGE.indexOf(a) + 1 || 99) - (AGE.indexOf(b) + 1 || 99) || a.localeCompare(b, 'ko'));
+  R.D = { by, first: days[0] || '', last: days[days.length - 1] || '', contents, tagCat, cats, paths: uniq(I, '유입경로'), ages,
+    err: [...new Set([C, V, Dd, I, Rv, G, T].map((x) => x?.err).filter(Boolean))],
+    missing: !Dd && !I && !V, has: { c: !!C, v: !!V, d: !!Dd, f: !!I, r: !!Rv, g: !!G, t: !!T } };
+  return R.D;
+};
+const ready = () => { const D = R.data(); return D && !D.missing && D.last ? D : null; };
+R.state = () => {
+  const D = R.data(), p = dash.params();
+  const ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
+  const fs = F.ready() ? F.state() : null;
+  let start = ok(p.start) ? p.start : fs ? fs.start : D.last.slice(0, 8) + '01';
+  let end = ok(p.end) ? p.end : fs ? fs.end : D.last;
+  if (end > D.last) end = D.last;
+  if (start > end) [start, end] = [end, start];
+  const n = F.days(start, end) + 1, pe = F.addDays(start, -1), ps = F.addDays(pe, -(n - 1));
+  const unit = ['day', 'week', 'month'].includes(p.runit) ? p.runit : 'day';
+  const path = D.paths.includes(p.rpath) ? p.rpath : '';
+  const tag = p.rtag || '';
+  const cat = D.cats.includes(p.rtcat) ? p.rtcat : '';
+  const dm = ['v', 'u', 'p'].includes(p.rdm) ? p.rdm : 'v';
+  return { start, end, n, ps, pe, unit, path, tag, cat, dm, prevOk: ps >= D.first };
+};
+const Z5 = () => ({ n: 0, cv: 0, cta: 0, land: 0, done: 0 });
+// 기간 합계(a~b). path를 주면 퍼널(F)은 그 경로만
+R.sum = (a, b, path = '') => R.memo(`s|${a}|${b}|${path}`, () => {
+  const o = { vis: 0, cu: 0, cv: 0, paths: {}, F: Z5(), views: new Map(), tags: new Map(), demo: {}, rev: {} };
+  for (const N of REV) o.rev[N] = { num: 0, den: 0 };
+  const D = R.D;
+  for (let d = a; d <= b; d = F.addDays(d, 1)) {
+    const x = D.by.get(d);
+    if (!x) continue;
+    for (const r of x.d) { o.vis += r.방문자수; o.cu += r.콘텐츠조회자수; o.cv += r.콘텐츠조회수; }
+    for (const r of x.f) {
+      const t = (o.paths[r.유입경로] ??= Z5());
+      const add = (z) => { z.n += r.방문수; z.cv += r.콘텐츠조회수; z.cta += r.CTA클릭수; z.land += r.상품랜딩수; z.done += r.청약완료수; };
+      add(t); if (!path || r.유입경로 === path) add(o.F);
+    }
+    for (const r of x.v) {
+      const c = o.views.get(r.콘텐츠ID) || { v: 0, u: 0 }; c.v += r.조회수; c.u += r.조회자수; o.views.set(r.콘텐츠ID, c);
+      const ct = D.contents.get(r.콘텐츠ID);
+      for (const t of ct ? ct.tags : []) { const z = o.tags.get(t) || { v: 0, ids: new Set() }; z.v += r.조회수; z.ids.add(r.콘텐츠ID); o.tags.set(t, z); }
+    }
+    for (const r of x.r) for (const N of REV) { const v = r['재방문' + N + '일']; if (v == null) continue; o.rev[N].num += v; o.rev[N].den += r.신규방문자수; }
+    for (const r of x.g) { const z = (o.demo[r.연령대 + '|' + r.성별] ??= { u: 0, v: 0 }); z.u += r.조회자수; z.v += r.조회수; }
+  }
+  return o;
+});
+const rate = (n, d) => (d > 0 ? n / d : null);
+const pct1 = d3.format('.1%'), pct2 = B.pct2, cnt = B.cnt, f2 = d3.format('.2f');
+const el$ = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const deltaB = (v, kind) => {
+  const b = el$('b', null, v == null ? '—' : kind === 'pp' ? F.fmt.pp(v) : kind === 'abs' ? (v > 0 ? '+' : v < 0 ? '−' : '') + f2(Math.abs(v)) + '편' : F.fmt.chg(v));
+  if (v > 0) b.className = 'fn-up'; else if (v < 0) b.className = 'fn-down';
+  return b;
+};
+// 같은 탭 안에서만 쓰는 필터(유입경로·해시태그)는 기간과 함께 비웁니다.
+dash.draw('rf-msg', (el) => {
+  const D = R.data();
+  if (!D) { el.textContent = '데이터를 불러오는 중입니다…'; return; }
+  if (D.missing) { el.textContent = 'data/rf_*.csv 파일이 없어 라플피드 화면을 그릴 수 없습니다.'; return; }
+  const w = [...D.err];
+  const name = { c: 'rf_contents', v: 'rf_views', d: 'rf_daily', f: 'rf_inflow', r: 'rf_revisit', g: 'rf_demo', t: 'rf_tags' };
+  const miss = Object.entries(D.has).filter(([, v]) => !v).map(([k]) => name[k]);
+  if (miss.length) w.push(`없는 파일: ${miss.join(', ')} — 해당 영역은 비워 둡니다.`);
+  el.textContent = w.join(' · ');
+});
+dash.draw('rf-period', (el) => {
+  const D = ready(); if (!D) { el.textContent = ''; return; }
+  const st = R.state();
+  el.textContent = `${st.start} ~ ${st.end} (${st.n}일) · 비교 직전 ${st.n}일 ${F.md(st.ps)}~${F.md(st.pe)} · 데이터 ${D.first} ~ ${D.last}`;
+});
+
+// KPI
+const KPI = {
+  vis: { v: (o) => o.vis, fmt: (v) => cnt(v) + '명', sub: (o) => `콘텐츠 조회 전환 ${o.vis ? pct1(o.cu / o.vis) : '—'} (조회자 ÷ 방문자)` },
+  views: { v: (o) => o.cv, fmt: (v) => cnt(v) + '회', sub: (o) => `조회자 ${cnt(o.cu)}명` },
+  per: { v: (o) => rate(o.cv, o.cu), fmt: (v) => f2(v) + '편', kind: 'abs', sub: (o) => `조회 ${cnt(o.cv)} ÷ 조회자 ${cnt(o.cu)}` },
+  rev7: { v: (o) => rate(o.rev[7].num, o.rev[7].den), fmt: pct1, kind: 'pp', sub: (o) => `신규 ${cnt(o.rev[7].den)}명 중 ${cnt(o.rev[7].num)}명` },
+};
+dash.draw('rf-kpi', (el) => {
+  const D = ready(); if (!D) { el.textContent = '—'; return; }
+  const st = R.state(), k = KPI[el.dataset.k], v = k.v(R.sum(st.start, st.end));
+  el.textContent = v == null ? '—' : k.fmt(v);
+});
+dash.draw('rf-kpi-foot', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = R.state(), k = KPI[el.dataset.k], c = R.sum(st.start, st.end), p = R.sum(st.ps, st.pe);
+  const cv = k.v(c), pv = k.v(p);
+  const d = !st.prevOk || cv == null || pv == null ? null : k.kind ? cv - pv : B.chg(cv, pv);
+  el.append(deltaB(d, k.kind), document.createTextNode(` 직전 ${st.n}일 대비`), el$('br'), document.createTextNode(k.sub(c)));
+});
+
+// 선택한 해시태그 표시
+dash.draw('rf-tagsel', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = R.state(); if (!st.tag) return;
+  const b = el$('button', 'fn-rf-tagchip'); b.type = 'button';
+  b.append(document.createTextNode(`${st.tag} 콘텐츠만 보는 중`), el$('span', null, '선택 해제 ✕'));
+  b.onclick = () => dash.setParams({ rtag: null });
+  el.append(b);
+});
+// Top 100
+const rankOf = (o) => [...o.views.entries()].sort((a, b) => b[1].v - a[1].v || a[0].localeCompare(b[0]));
+dash.draw('rf-top', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = R.state(), c = R.sum(st.start, st.end), p = R.sum(st.ps, st.pe);
+  const flt = ([id]) => !st.tag || (D.contents.get(id)?.tags || []).includes(st.tag);
+  const cur = rankOf(c).filter(flt).slice(0, 100);
+  const prev = new Map(rankOf(p).filter(flt).map(([id], i) => [id, i + 1]));
+  if (!cur.length) { const tr = el$('tr'); const td = el$('td', 'fn-na', '선택 기간에 조회된 콘텐츠가 없습니다.'); td.colSpan = 5; tr.append(td); el.append(tr); return; }
+  cur.forEach(([id, z], i) => {
+    const ct = D.contents.get(id) || { title: id, tags: [] };
+    const tr = el$('tr');
+    tr.append(el$('td', 'fn-rf-rank', String(i + 1)));
+    const td = el$('td', 'fn-rf-ttl'); td.append(el$('div', 'fn-rf-t', ct.title));
+    const tg = el$('div', 'fn-rf-ttags');
+    for (const t of ct.tags) { const b = el$('button', t === st.tag ? 'on' : '', t); b.type = 'button'; b.onclick = () => dash.setParams({ rtag: st.tag === t ? null : t }); tg.append(b); }
+    td.append(tg); tr.append(td);
+    tr.append(el$('td', null, cnt(z.v)), el$('td', null, cnt(z.u)));
+    const pr = prev.get(id), d = el$('td', 'fn-rf-mv');
+    if (!st.prevOk) d.textContent = '—';
+    else if (!pr) { d.textContent = 'NEW'; d.classList.add('new'); }
+    else if (pr === i + 1) d.textContent = '–';
+    else { d.textContent = (pr > i + 1 ? '▲' : '▼') + Math.abs(pr - (i + 1)); d.classList.add(pr > i + 1 ? 'fn-up' : 'fn-down'); }
+    tr.append(d); el.append(tr);
+  });
+});
+// 해시태그 분류 칩
+dash.draw('rf-cats', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = R.state();
+  const mkb = (v, t) => { const b = el$('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', String(st.cat === v)); b.onclick = () => dash.setParams({ rtcat: v || null }); return b; };
+  el.append(mkb('', '전체'), ...D.cats.map((c) => mkb(c, c)));
+});
+// 해시태그 순위
+const tagRank = (o, cat) => [...o.tags.entries()].filter(([t]) => !cat || R.D.tagCat.get(t) === cat).sort((a, b) => b[1].v - a[1].v || a[0].localeCompare(b[0], 'ko'));
+dash.draw('rf-tags', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = R.state(), c = R.sum(st.start, st.end), p = R.sum(st.ps, st.pe);
+  const rows = tagRank(c, st.cat), mx = rows.length ? rows[0][1].v : 1;
+  const used = new Set(rows.map(([t]) => t));
+  const unused = [...D.tagCat.keys()].filter((t) => (!st.cat || D.tagCat.get(t) === st.cat) && !used.has(t));
+  const box = el$('div', 'fn-rf-tags');
+  rows.forEach(([t, z], i) => {
+    const row = el$('button', 'fn-rf-tag' + (t === st.tag ? ' on' : '')); row.type = 'button';
+    row.onclick = () => dash.setParams({ rtag: st.tag === t ? null : t });
+    row.append(el$('span', 'rk', String(i + 1)));
+    const nm = el$('span', 'nm', t); const cat = D.tagCat.get(t); if (cat) nm.append(el$('small', null, cat));
+    const bar = el$('span', 'bar'); const ii = el$('i'); ii.style.width = `${(z.v / mx) * 100}%`; bar.append(ii);
+    const pv = p.tags.get(t)?.v || 0;
+    const v = el$('span', 'v'); v.append(el$('b', null, cnt(z.v)), el$('small', null, `콘텐츠 ${z.ids.size}개`));
+    const dv = el$('span', 'dv'); dv.append(deltaB(st.prevOk && pv ? B.chg(z.v, pv) : null));
+    row.append(nm, bar, v, dv); box.append(row);
+  });
+  el.append(box);
+  if (unused.length) el.append(el$('p', 'fn-note fn-rf-unused', `이 기간 조회가 없는 해시태그 ${unused.length}개: ${unused.join(' ')}`));
+});
+dash.draw('rf-tagtrend-title', (el) => {
+  const D = ready(); if (!D) return;
+  const st = R.state();
+  el.textContent = st.tag ? `${st.tag} 조회 추이` : `해시태그별 조회 추이 · ${st.cat || '전체'} 상위 5개`;
+});
+
+// 범례
+const legend = (el, items) => {
+  for (const [kind, c, t, onclick, pressed] of items) {
+    const s = el$(onclick ? 'button' : 'span', 'k'); if (onclick) { s.type = 'button'; s.onclick = onclick; s.setAttribute('aria-pressed', String(pressed)); }
+    const i = el$('i', 'sw' + (kind === 'bar' ? ' bar' : '')); i.style.background = c; s.append(i, document.createTextNode(t)); el.append(s);
+  }
+};
+const topTags = (st) => (st.tag ? [st.tag] : tagRank(R.sum(st.start, st.end), st.cat).slice(0, 5).map(([t]) => t));
+dash.draw('rf-legend', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = R.state(), k = el.dataset.k;
+  if (k === 'tag') legend(el, topTags(st).map((t, i) => ['line', B.TYPEC(i), t]));
+  else if (k === 'path') legend(el, D.paths.map((p, i) => ['line', B.TYPEC(i), p, () => dash.setParams({ rpath: st.path === p ? null : p }), !st.path || st.path === p]));
+  else if (k === 'per') legend(el, [['bar', 'var(--bp-accent)', '콘텐츠 조회자 (막대·왼쪽 축)'], ['line', 'var(--bp-orange)', '1인당 소비수 (선·오른쪽 축)']]);
+  else if (k === 'rev') legend(el, REV.map((N, i) => ['line', REVC[i], N === 7 ? '일주일 내' : N === 30 ? '한 달 내' : `${N}일 내`]));
+});
+// 차트
+const tagViews = (a, b, t) => R.memo(`tv|${a}|${b}|${t}`, () => {
+  let v = 0;
+  for (let d = a; d <= b; d = F.addDays(d, 1)) { const x = R.D.by.get(d); if (!x) continue; for (const r of x.v) if (R.D.contents.get(r.콘텐츠ID)?.tags.includes(t)) v += r.조회수; }
+  return v;
+});
+dash.draw('rf-chart', (el) => {
+  const D = ready(); if (!D) { el.replaceChildren(); el.textContent = '—'; return; }
+  const st = R.state(), bks = B.buckets(st), k = el.dataset.k;
+  const S = bks.map((b) => R.sum(b.a, b.b, st.path));
+  const P = (f) => (v) => d3.format(f)(v);
+  if (k === 'tag') {
+    const tags = topTags(st);
+    if (!tags.length) { el.replaceChildren(); el.textContent = '—'; return; }
+    B.chart(el, { st, bks, lines: tags.map((t, i) => ({ name: t, color: B.TYPEC(i), vals: bks.map((b) => tagViews(b.a, b.b, t)), w: st.tag ? 2.5 : 2 })), zero: true, fmtL: d3.format('~s'), fmtLineTip: (v) => cnt(v) + '회' });
+  } else if (k === 'path') {
+    const lines = D.paths.map((p, i) => ({ name: p, color: B.TYPEC(i), dim: !!st.path && st.path !== p, w: st.path === p ? 3 : 1.8, vals: S.map((s) => s.paths[p]?.n ?? null) }));
+    lines.sort((a, b) => (a.dim === b.dim ? 0 : a.dim ? -1 : 1));
+    B.chart(el, { st, bks, lines, H: 260, zero: true, fmtL: d3.format('~s'), fmtLineTip: (v) => cnt(v) + '명' });
+  } else if (k.startsWith('s-')) {
+    const f = { 's-view': (s) => rate(s.F.cv, s.F.n), 's-cta': (s) => rate(s.F.cta, s.F.cv), 's-land': (s) => rate(s.F.land, s.F.cta), 's-done': (s) => rate(s.F.done, s.F.n) }[k];
+    const vals = S.map(f), hi = d3.max(vals.filter((v) => v != null)) || 0;
+    B.chart(el, { st, bks, H: 150, lines: [{ name: el.closest('.fn-card').querySelector('.fn-card-title').firstChild.textContent.trim(), vals, color: 'var(--bp-accent)' }], fmtL: P(hi < 0.05 ? '.1%' : '.0%'), fmtLineTip: pct2 });
+  } else if (k === 'per') {
+    B.chart(el, { st, bks, bars: { name: '콘텐츠 조회자', vals: S.map((s) => s.cu), color: 'var(--bp-accent)' }, fmtBarTip: (v) => cnt(v) + '명',
+      lines: [{ name: '1인당 소비수', vals: S.map((s) => rate(s.cv, s.cu)), color: 'var(--bp-orange)' }], right: true, fmtL: d3.format('~s'), fmtR: (v) => d3.format('.1f')(v) + '편', fmtLineTip: (v) => f2(v) + '편' });
+  } else if (k === 'rev') {
+    B.chart(el, { st, bks, H: 200, lines: REV.map((N, i) => ({ name: N === 7 ? '일주일 내' : N === 30 ? '한 달 내' : `${N}일 내`, color: REVC[i], vals: S.map((s) => rate(s.rev[N].num, s.rev[N].den)) })), zero: true, fmtL: P('.0%'), fmtLineTip: pct1 });
+  }
+});
+// 유입 경로
+dash.draw('rf-paths', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = R.state(), c = R.sum(st.start, st.end), p = R.sum(st.ps, st.pe);
+  const rows = D.paths.map((pt, i) => ({ pt, i, z: c.paths[pt] || Z5(), q: p.paths[pt] })).sort((a, b) => b.z.n - a.z.n);
+  const tot = d3.sum(rows, (r) => r.z.n) || 1, mx = d3.max(rows, (r) => r.z.n) || 1;
+  const head = el$('div', 'fn-rf-path fn-rf-path-h');
+  head.append(el$('span', null, '유입 경로'), el$('span', null, '방문'), el$('span', null, '콘텐츠 조회율'));
+  const box = el$('div', 'fn-rf-pathlist'); box.append(head);
+  for (const r of rows) {
+    const b = el$('button', 'fn-rf-path' + (st.path === r.pt ? ' on' : '')); b.type = 'button';
+    b.onclick = () => dash.setParams({ rpath: st.path === r.pt ? null : r.pt });
+    const nm = el$('span', 'nm'); const dot = el$('i'); dot.style.background = B.TYPEC(r.i); nm.append(dot, document.createTextNode(r.pt));
+    const bar = el$('span', 'bar'); const ii = el$('i'); ii.style.width = `${(r.z.n / mx) * 100}%`; ii.style.background = B.TYPEC(r.i); bar.append(ii);
+    const v = el$('span', 'v'); v.append(el$('b', null, cnt(r.z.n)), el$('small', null, pct1(r.z.n / tot)));
+    const cr = rate(r.z.cv, r.z.n), pr = r.q ? rate(r.q.cv, r.q.n) : null;
+    const v2 = el$('span', 'v'); v2.append(el$('b', null, cr == null ? '—' : pct1(cr)), el$('small'));
+    v2.lastChild.append(deltaB(st.prevOk && cr != null && pr != null ? cr - pr : null, 'pp'));
+    const left = el$('span', 'l'); left.append(nm, bar);
+    b.append(left, v, v2); box.append(b);
+  }
+  el.append(box);
+  if (st.path) { const x = el$('button', 'fn-btn fn-rf-clear', '경로 선택 해제'); x.type = 'button'; x.onclick = () => dash.setParams({ rpath: null }); el.append(x); }
+});
+// 이후 퍼널
+dash.draw('rf-funnel', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = R.state(), s = R.sum(st.start, st.end, st.path).F;
+  const steps = [['피드 방문', s.n], ['콘텐츠 조회', s.cv], ['CTA 클릭', s.cta], ['상품 랜딩', s.land], ['청약 완료', s.done]];
+  const mx = steps[0][1] || 1;
+  const box = el$('div', 'fn-bp-fun');
+  box.append(el$('div', 'fn-card-title', `${st.path || '전체 경로'} · 피드 이후 퍼널`));
+  steps.forEach(([nm, v], i) => {
+    if (i) {
+      const g = el$('div', 'fn-bp-fgap'), r = rate(v, steps[i - 1][1]);
+      g.append(el$('span')); const t = el$('span', null, '↓ '); t.append(el$('b', null, r == null ? '—' : pct2(r)), document.createTextNode(` ${steps[i - 1][0]} → ${nm}`)); g.append(t); box.append(g);
+    }
+    const row = el$('div', 'fn-bp-fstep');
+    const bar = el$('span', 'bar'); const ii = el$('i'); ii.style.width = `${Math.max(0.5, (v / mx) * 100)}%`;
+    if (st.path) ii.style.background = B.TYPEC(D.paths.indexOf(st.path));
+    bar.append(ii);
+    row.append(el$('span', 'nm', nm), bar, el$('span', 'v', cnt(v))); box.append(row);
+  });
+  const tot = el$('div', 'fn-bp-ftotal'); const r = rate(s.done, s.n);
+  tot.append(document.createTextNode('전체 전환율 (청약 완료 ÷ 피드 방문) '), el$('b', null, r == null ? '—' : pct2(r)));
+  box.append(tot); el.append(box);
+});
+// 재방문율 4칸
+dash.draw('rf-rev', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = R.state(), c = R.sum(st.start, st.end), p = R.sum(st.ps, st.pe);
+  REV.forEach((N, i) => {
+    const t = el$('div', 'fn-rf-revt'); t.style.borderTopColor = REVC[i];
+    const v = rate(c.rev[N].num, c.rev[N].den), pv = rate(p.rev[N].num, p.rev[N].den);
+    t.append(el$('div', 'fn-kpi-label', N === 7 ? '일주일 내' : N === 30 ? '한 달 내' : `${N}일 내`), el$('span', 'fn-kv', v == null ? '—' : pct1(v)));
+    const f = el$('div', 'fn-kpi-foot'); f.append(deltaB(st.prevOk && v != null && pv != null ? v - pv : null, 'pp'), el$('br'), document.createTextNode(c.rev[N].den ? `신규 ${cnt(c.rev[N].den)}명 기준` : `N일이 아직 안 지남`));
+    t.append(f); el.append(t);
+  });
+});
+// 연령/성별 나비 차트
+dash.draw('rf-demo-note', (el) => {
+  const D = ready(); if (!D) { el.textContent = ''; return; }
+  const st = R.state(), c = R.sum(st.start, st.end);
+  const tot = { 남: { u: 0, v: 0 }, 여: { u: 0, v: 0 } }, age = {};
+  for (const [k, z] of Object.entries(c.demo)) { const [a, g] = k.split('|'); if (tot[g]) { tot[g].u += z.u; tot[g].v += z.v; } const q = (age[a] ??= { v: 0 }); q.v += z.v; }
+  const all = tot.남.v + tot.여.v;
+  const topA = Object.entries(age).sort((a, b) => b[1].v - a[1].v)[0];
+  el.textContent = all ? `조회수 기준 여성 ${pct1(tot.여.v / all)} · 남성 ${pct1(tot.남.v / all)}, 가장 많이 본 연령대 ${topA[0]}(${pct1(topA[1].v / all)}). 왼쪽 남성, 오른쪽 여성.` : '';
+});
+dash.draw('rf-demo', (el) => {
+  const D = ready(); el.replaceChildren(); if (!D) return;
+  const st = R.state(), c = R.sum(st.start, st.end);
+  const val = (a, g) => { const z = c.demo[a + '|' + g] || { u: 0, v: 0 }; return st.dm === 'v' ? z.v : st.dm === 'u' ? z.u : rate(z.v, z.u); };
+  const fmt = st.dm === 'p' ? (v) => (v == null ? '—' : f2(v) + '편') : (v) => cnt(v);
+  const all = st.dm === 'p' ? null : d3.sum(D.ages, (a) => (val(a, '남') || 0) + (val(a, '여') || 0)) || 1;
+  const W = Math.max(300, el.clientWidth), rowH = 34, mt = 26, H = mt + D.ages.length * rowH + 8;
+  const mid = W / 2, lab = 64, half = mid - lab / 2 - 8;
+  const mx = d3.max(D.ages.flatMap((a) => [val(a, '남') || 0, val(a, '여') || 0])) || 1;
+  const x = d3.scaleLinear([0, mx], [0, half - 96]);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  svg.append('text').attr('x', mid - lab / 2 - 6).attr('y', 14).attr('text-anchor', 'end').attr('class', 'fn-strong').text('남성');
+  svg.append('text').attr('x', mid + lab / 2 + 6).attr('y', 14).attr('class', 'fn-strong').text('여성');
+  const tip = F.tip(el);
+  D.ages.forEach((a, i) => {
+    const y = mt + i * rowH, bh = rowH - 12;
+    svg.append('text').attr('x', mid).attr('y', y + bh / 2 + 4).attr('text-anchor', 'middle').attr('class', 'fn-strong').text(a);
+    for (const g of ['남', '여']) {
+      const v = val(a, g) || 0, w = x(v), left = g === '남';
+      const x0 = left ? mid - lab / 2 - w : mid + lab / 2;
+      svg.append('rect').attr('x', x0).attr('y', y).attr('width', Math.max(1, w)).attr('height', bh).attr('rx', 3).attr('fill', SEXC[g]).attr('fill-opacity', 0.85)
+        .on('pointermove', (ev) => { const z = c.demo[a + '|' + g] || { u: 0, v: 0 }; F.tipLines(tip, `${a} ${g === '남' ? '남성' : '여성'}`, [`조회수 ${cnt(z.v)}회`, `조회자 ${cnt(z.u)}명`, `1인당 ${z.u ? f2(z.v / z.u) : '—'}편`]); const [qx, qy] = d3.pointer(ev, el); F.place(el, tip, qx, qy); })
+        .on('pointerleave', () => { tip.hidden = true; });
+      const txt = fmt(val(a, g)) + (all ? ` (${pct1(v / all)})` : '');
+      svg.append('text').attr('x', left ? x0 - 6 : x0 + w + 6).attr('y', y + bh / 2 + 4).attr('text-anchor', left ? 'end' : 'start').text(txt);
+    }
+  });
 });
 })();</script>
 </main>
