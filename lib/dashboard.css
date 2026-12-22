@@ -53,6 +53,8 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-cmp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0 0 var(--cds-gap-sm); padding: 8px 12px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); color: var(--color-fg); }
 .fn-cmp-legend:empty { display: none; }
 .fn-cmp-legend .k { display: inline-flex; align-items: center; gap: 6px; }
+.fn-cmp-legend button.k { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.fn-cmp-legend .k[aria-pressed="false"], .fn-bp-legend .k[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
 .fn-cmp-legend .sw { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
 .fn-cmp-legend .sw.main { height: 10px; width: 10px; border-radius: 2px; }
 .fn-cmp-legend .t { font-weight: 700; margin-right: 4px; }
