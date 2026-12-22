@@ -407,13 +407,12 @@
         </div>
         <div class="fn-card">
           <div class="fn-card-title">해시태그 순위</div>
-          <p class="fn-note">해시태그가 붙은 콘텐츠 조회수의 합입니다. 콘텐츠 하나에 해시태그가 여러 개라 합계는 전체 조회수보다 큽니다.</p>
-          <div class="fn-bp-chips fn-rf-cats" data-draw="rf-cats"></div>
+          <p class="fn-note">대분류 순위입니다. 분류를 누르면 그 분류 안의 해시태그 순위로 바뀌고, 해시태그를 누르면 Top 100과 추이가 그 해시태그 콘텐츠로 바뀝니다.</p>
           <div class="fn-rf-tagbox" data-draw="rf-tags"></div>
         </div>
       </div>
       <div class="fn-card fn-rf-mt">
-        <div class="fn-card-title" data-draw="rf-tagtrend-title">해시태그별 조회 추이</div>
+        <div class="fn-card-title" data-draw="rf-tagtrend-title">대분류별 조회 추이</div>
         <div class="fn-bp-legend" data-draw="rf-legend" data-k="tag"></div>
         <div class="fn-chart" data-draw="rf-chart" data-k="tag" style="min-height:220px"></div>
       </div>
@@ -491,7 +490,7 @@
         <dt>비교</dt><dd>증감은 고른 기간 바로 앞의 같은 일수 구간과 비교합니다.</dd>
         <dt>피드 방문자 · 콘텐츠 조회수</dt><dd>rf_daily.csv의 일별 고유 방문자·조회자·조회수를 더한 값입니다. 여러 날 방문한 사람은 날마다 셉니다.</dd>
         <dt>1인당 콘텐츠 소비수</dt><dd>콘텐츠 조회수 ÷ 콘텐츠 조회자(일별 합계)입니다.</dd>
-        <dt>조회수 Top 100 · 해시태그 순위</dt><dd>rf_views.csv(일자·콘텐츠ID·조회수·조회자수)와 rf_contents.csv(콘텐츠ID·제목·해시태그·게시일)로 계산합니다. 해시태그는 쉼표로 나눠 적습니다. 해시태그 분류(주제·효용·시즌·생애이벤트·감정·보험상품·미니보험)는 rf_tags.csv에서 읽습니다.</dd>
+        <dt>조회수 Top 100 · 해시태그 순위</dt><dd>rf_views.csv(일자·콘텐츠ID·조회수·조회자수)와 rf_contents.csv(콘텐츠ID·제목·해시태그·게시일)로 계산합니다. 해시태그는 쉼표로 나눠 적습니다. 해시태그 대분류(주제핵심키워드·고객기대효과·시즌성·라이프이벤트·감정·보험연결)는 rf_tags.csv에서 읽습니다.</dd>
         <dt>유입·이후 퍼널</dt><dd>rf_inflow.csv(일자·유입경로·방문수·콘텐츠조회수·CTA클릭수·상품랜딩수·청약완료수, 모두 사람 수)로 계산합니다. 경로가 여럿인 사람은 경로마다 셉니다.</dd>
         <dt>재방문율</dt><dd>rf_revisit.csv(첫 방문일·신규방문자수·재방문2일·5일·7일·30일). 재방문 N일 ÷ 신규방문자수이며, 아직 N일이 지나지 않은 날은 빈칸으로 두면 계산에서 뺍니다.</dd>
         <dt>소비 통계</dt><dd>rf_demo.csv(일자·연령대·성별·조회자수·조회수).</dd>

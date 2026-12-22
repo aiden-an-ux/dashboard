@@ -161,6 +161,12 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-rf-tag .dv { text-align: right; font-size: var(--cds-font-size-caption); }
 .fn-rf-tag .v small, .fn-rf-path .v small { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .fn-rf-unused { margin-top: var(--cds-gap-sm) !important; }
+.fn-rf-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: var(--cds-gap-sm) 0; }
+.fn-rf-crumb b { font-size: var(--cds-font-size-body); }
+.fn-rf-crumb span { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fn-rf-tag.fn-rf-cat { padding-top: 8px; padding-bottom: 8px; }
+.fn-rf-tag.fn-rf-cat .nm { font-weight: 600; }
+.fn-rf-tag.fn-rf-cat .nm small { font-weight: 400; }
 .fn-rf-pathlist { display: flex; flex-direction: column; gap: 2px; }
 .fn-rf-path { appearance: none; display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem 6rem; align-items: center; gap: 10px; width: 100%; padding: 6px; font: inherit; color: var(--color-fg); text-align: left; background: none; border: 0; border-radius: 6px; cursor: pointer; }
 button.fn-rf-path:hover { background: var(--color-field); }
