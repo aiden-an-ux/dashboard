@@ -1,0 +1,540 @@
+<!-- 대시보드 화면 틀. 런타임이 불러와 <main id="app">에 넣습니다. -->
+<div class="fn">
+  <header class="fn-head" id="top">
+    <div>
+      <h1 class="fn-title">보험 상품 퍼널 대시보드</h1>
+      <p class="fn-take">이번 달 보장성 청약은 월말 예상 기준 전월 대비 <b class="fn-tk" data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b>, 월말 예상 목표 달성률 <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b>입니다. 미니는 각각 <b data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=미니" data-fmt="chg" data-tone="1">—</b>, <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=미니" data-fmt="pct0">—</b>입니다.</p>
+    </div>
+    <p class="fn-asof">데이터 기준일 <span data-draw="kv" data-source="period" data-field="기준일" data-row="0">—</span><span class="fn-asof-note" data-draw="asof-note" data-source="period"></span></p>
+  </header>
+
+  <nav class="fn-tabs" role="tablist" aria-label="대시보드 탭">
+    <div class="fn-tabgroup">
+      <span class="fn-tabgroup-lab" aria-hidden="true">상품 퍼널</span>
+      <button class="fn-tab" role="tab" type="button" id="tab-summary" data-tab="summary" aria-selected="true">요약</button>
+      <button class="fn-tab" role="tab" type="button" id="tab-funnel" data-tab="funnel" aria-selected="false">퍼널 진단</button>
+      <button class="fn-tab" role="tab" type="button" id="tab-segment" data-tab="segment" aria-selected="false">세그먼트 상세</button>
+      <button class="fn-tab" role="tab" type="button" id="tab-defs" data-tab="defs" aria-selected="false">지표 정의</button>
+    </div>
+    <div class="fn-tabgroup fn-tabgroup-svc">
+      <span class="fn-tabgroup-lab" aria-hidden="true">서비스</span>
+      <button class="fn-tab fn-tab-svc" role="tab" type="button" id="tab-barun" data-tab="barun" aria-selected="false">바른플랜</button>
+      <button class="fn-tab fn-tab-svc fn-tab-rf" role="tab" type="button" id="tab-rfeed" data-tab="rfeed" aria-selected="false">라플피드</button>
+    </div>
+  </nav>
+
+  <div class="fn-filters" id="filters" hidden>
+    <div class="fn-fg" role="group" aria-labelledby="fg-period">
+      <div class="fn-fg-h"><span id="fg-period">기간</span></div>
+      <div class="fn-fg-row">
+        <label class="fn-f"><span>시작일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="start" data-source="funnel" aria-label="시작일"></label>
+        <span class="fn-fg-sep" aria-hidden="true">~</span>
+        <label class="fn-f"><span>종료일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="end" data-source="funnel" aria-label="종료일"></label>
+        <label class="fn-f"><span>빠른 선택</span><select class="dash-select" data-draw="ppreset" data-source="funnel" aria-label="빠른 기간 선택"></select></label>
+      </div>
+    </div>
+    <div class="fn-fg" role="group" aria-labelledby="fg-prod" data-draw="fgroup" data-dims="group,product" data-source="funnel">
+      <div class="fn-fg-h"><span id="fg-prod">상품</span><span class="fn-fg-act"><button class="fn-fg-cmp" type="button" data-grp="prod" hidden>비교하기</button><button class="fn-fg-clear" type="button" hidden>지우기</button></span></div>
+      <div class="fn-fg-row">
+        <div class="fn-f"><span>상품군</span><div class="fn-ms" data-draw="opt" data-dim="group" data-label="상품군" data-source="funnel"></div></div>
+        <span class="fn-fg-sep" aria-hidden="true">›</span>
+        <div class="fn-f"><span>상품</span><div class="fn-ms" data-draw="opt" data-dim="product" data-label="상품" data-source="funnel"></div></div>
+      </div>
+    </div>
+    <div class="fn-fg" role="group" aria-labelledby="fg-ch" data-draw="fgroup" data-dims="channel,subch" data-source="funnel">
+      <div class="fn-fg-h"><span id="fg-ch">채널</span><span class="fn-fg-act"><button class="fn-fg-cmp" type="button" data-grp="ch" hidden>비교하기</button><button class="fn-fg-clear" type="button" hidden>지우기</button></span></div>
+      <div class="fn-fg-row">
+        <div class="fn-f"><span>채널</span><div class="fn-ms" data-draw="opt" data-dim="channel" data-label="채널" data-source="funnel"></div></div>
+        <span class="fn-fg-sep" aria-hidden="true">›</span>
+        <div class="fn-f"><span>세부채널</span><div class="fn-ms" data-draw="opt" data-dim="subch" data-label="세부채널" data-source="funnel"></div></div>
+      </div>
+    </div>
+    <button class="fn-btn fn-reset" type="button">필터 초기화</button>
+  </div>
+
+  <section class="fn-page" id="summary" role="tabpanel" aria-labelledby="tab-summary">
+    <div class="fn-section" id="summary-kpi">
+      <h2 class="fn-h2">이번 달 실적</h2>
+      <p class="fn-sub"><span data-draw="kv" data-source="period" data-field="기간시작" data-row="0">—</span> ~ <span data-draw="kv" data-source="period" data-field="기준일" data-row="0">—</span>, 월 데이터 기준. 청약 건수·월P 증감은 지금 속도대로 간 월말 예상을 전월 실적과 비교하고, 전환율·방문수 증감은 기준일까지 누적을 전월 전체와 비교합니다(방문수는 월말 전까지 낮게 나옵니다). 월P는 상품군별로 따로 봅니다.</p>
+      <div class="fn-groups">
+      <section class="fn-group" id="group-cov">
+        <h2 class="fn-group-title">보장성</h2>
+        <div class="fn-kpis4">
+          <div class="fn-kpi"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="청약건수" data-where="상품군=보장성" data-fmt="count">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b> 월말 예상 vs 전월 · 월말 예상 달성률 <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b></div></div>
+          <div class="fn-kpi"><div class="fn-kpi-label">월P</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="월P" data-where="상품군=보장성" data-fmt="won">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="월P_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b> 월말 예상 vs 전월 · 월말 예상 달성률 <b data-draw="kv" data-source="kpi" data-field="월P_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b></div></div>
+          <div class="fn-kpi"><div class="fn-kpi-label">랜딩 기준 청약 전환율<span class="fn-lab-sub">(랜딩 → 청약완료)</span></div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="랜딩기준전환율" data-where="상품군=보장성" data-fmt="pct">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="랜딩기준전환율_증감" data-where="상품군=보장성" data-fmt="pp" data-tone="1">—</b> 전월 대비</div></div>
+          <div class="fn-kpi"><div class="fn-kpi-label">상품랜딩 방문수</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="랜딩유저수" data-where="상품군=보장성" data-fmt="count">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="랜딩유저수_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b> 전월 대비</div></div>
+        </div>
+        <div class="fn-card" id="pace-cov">
+          <div class="fn-card-title">월 누적 월P</div>
+          <p class="fn-note">실선은 실적, 같은 색 점선은 지금 속도대로 간 월말 예상, 회색 점선은 월P 목표 페이스입니다.</p>
+          <div class="fn-chart" data-draw="pace" data-group="보장성" data-metric="P" data-source="pacing" style="min-height:220px"></div>
+        </div>
+      </section>
+      <section class="fn-group" id="group-mini">
+        <h2 class="fn-group-title">미니</h2>
+        <div class="fn-kpis3">
+          <div class="fn-kpi"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="청약건수" data-where="상품군=미니" data-fmt="count">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=미니" data-fmt="chg" data-tone="1">—</b> 월말 예상 vs 전월 · 예상 달성률 <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=미니" data-fmt="pct0">—</b></div></div>
+          <div class="fn-kpi"><div class="fn-kpi-label">랜딩 기준 청약 전환율<span class="fn-lab-sub">(랜딩 → 청약완료)</span></div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="랜딩기준전환율" data-where="상품군=미니" data-fmt="pct">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="랜딩기준전환율_증감" data-where="상품군=미니" data-fmt="pp" data-tone="1">—</b> 전월 대비</div></div>
+          <div class="fn-kpi"><div class="fn-kpi-label">상품랜딩 방문수</div><span class="fn-kv" data-draw="kv" data-source="kpi" data-field="랜딩유저수" data-where="상품군=미니" data-fmt="count">—</span><div class="fn-kpi-foot"><b data-draw="kv" data-source="kpi" data-field="랜딩유저수_증감률" data-where="상품군=미니" data-fmt="chg" data-tone="1">—</b> 전월 대비</div></div>
+        </div>
+        <div class="fn-card" id="pace-mini">
+          <div class="fn-card-title">월 누적 청약 건수</div>
+          <p class="fn-note">실선은 실적, 같은 색 점선은 지금 속도대로 간 월말 예상, 회색 점선은 월 목표 페이스입니다.</p>
+          <div class="fn-chart" data-draw="pace" data-group="미니" data-source="pacing" style="min-height:220px"></div>
+        </div>
+      </section>
+      </div>
+    </div>
+
+    <div class="fn-section">
+      <div class="fn-card-head">
+        <div>
+          <h2 class="fn-h2">채널과 변동률</h2>
+          <p class="fn-sub">아래 두 카드에 적용할 상품군을 고르세요.</p>
+        </div>
+        <div class="fn-seg" data-param="sgroup" data-default="전체" role="group" aria-label="상품군">
+          <button type="button" data-value="전체">전체</button><button type="button" data-value="보장성">보장성</button><button type="button" data-value="미니">미니</button>
+        </div>
+      </div>
+      <div class="fn-grid">
+        <div class="fn-card" id="mix">
+          <div class="fn-card-title">채널별 청약 건수 비중</div>
+          <p class="fn-note">굵은 막대는 이번 달, 얇은 막대는 전월입니다. 막대를 누르면 퍼널 진단으로 이동합니다.</p>
+          <div class="fn-chart" data-draw="mix" data-source="mix" style="min-height:264px"></div>
+        </div>
+        <div class="fn-card" id="movers">
+          <div class="fn-card-title">전환율 변동 세그먼트</div>
+          <p class="fn-note">상품 × 채널 중 표본이 충분하고 랜딩 기준 청약 전환율이 크게 변한 상위 5개입니다. 행을 누르면 그 상품·채널로 필터한 퍼널 진단으로 이동합니다. 기준은 지표 정의 탭에 있습니다.</p>
+          <div class="fn-tablebox">
+            <table data-source="movers" data-row-key="세그먼트">
+              <thead><tr><th data-field="세그먼트">세그먼트</th><th data-field="랜딩유저수">랜딩</th><th data-field="랜딩기준전환율">이번 달</th><th data-field="랜딩기준전환율_전월">전월</th><th data-field="변화율">변화율</th></tr></thead>
+              <tbody data-draw="movers-body" data-source="movers"></tbody>
+            </table>
+          </div>
+          <p class="fn-empty fn-movers-none" hidden>변동 기준을 넘은 세그먼트가 없습니다.</p>
+          <span data-draw="movers-empty" data-source="movers"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fn-page" id="funnel" role="tabpanel" aria-labelledby="tab-funnel" hidden>
+    <div class="fn-section" id="funnel-metrics">
+      <h2 class="fn-h2">선택 구간 퍼널</h2>
+      <p class="fn-sub"><span data-draw="f-period" data-source="funnel period">—</span></p>
+      <div class="fn-card" data-source="funnel">
+        <div class="fn-chips">
+          <div class="fn-chip"><div class="fn-kpi-label">설계 단계 전환율<span class="fn-lab-sub">(랜딩 → 설계)</span></div><span class="fn-kv" data-draw="f-chip" data-metric="r1" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="r1" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
+          <div class="fn-chip"><div class="fn-kpi-label">청약 단계 전환율<span class="fn-lab-sub">(설계 → 청약진입)</span></div><span class="fn-kv" data-draw="f-chip" data-metric="r2" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="r2" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
+          <div class="fn-chip"><div class="fn-kpi-label">청약 완료율<span class="fn-lab-sub">(청약진입 → 청약완료)</span></div><span class="fn-kv" data-draw="f-chip" data-metric="r3" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="r3" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
+          <div class="fn-chip"><div class="fn-kpi-label">랜딩 기준 청약 전환율<span class="fn-lab-sub">(랜딩 → 청약완료)</span></div><span class="fn-kv" data-draw="f-chip" data-metric="rL" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="rL" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
+          <div class="fn-chip"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="f-chip" data-metric="N" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="N" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
+          <div class="fn-chip"><div class="fn-kpi-label">월P</div><span class="fn-kv" data-draw="f-chip" data-metric="P" data-part="val" data-source="funnel period">—</span><div class="fn-kpi-foot"><b data-draw="f-chip" data-metric="P" data-part="delta" data-source="funnel period">—</b> <span data-draw="cmp-lab" data-source="funnel period">전월</span> 대비</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="fn-section fn-grid fn-grid-wide" id="activity-area">
+      <div class="fn-card" id="weekly-count">
+        <div class="fn-card-title">주별 청약 건수와 활동</div>
+        <p class="fn-note">막대를 누르면 그 주의 활동을, 위쪽 활동 표시를 누르면 그 활동만 봅니다. 색은 활동유형이고, 흐린 막대는 데이터가 일부 날짜만 있는 주입니다.</p>
+        <div class="fn-chart" data-draw="weekbars" data-source="funnel period activities" style="min-height:280px"></div>
+      </div>
+      <div class="fn-card" id="activity">
+        <div class="fn-card-head">
+          <div>
+            <div class="fn-card-title">활동 기록</div>
+            <p class="fn-note">보는 범위 <b data-draw="act-sel" data-source="activities funnel period">—</b> · 현재 필터와 범위가 겹치는 활동</p>
+          </div>
+          <div class="fn-act-ctl">
+            <select class="dash-select" data-draw="act-type" data-source="activities" aria-label="활동유형"></select>
+            <button class="fn-btn fn-act-clear" type="button" hidden>선택 해제</button>
+          </div>
+        </div>
+        <div class="fn-acts" data-draw="act-list" data-source="activities funnel period"></div>
+        <p class="fn-empty fn-acts-none" hidden>이 범위에 현재 필터와 맞는 활동이 없습니다.</p>
+        <span data-draw="act-empty" data-source="activities funnel period"></span>
+      </div>
+    </div>
+    <div class="fn-section" id="weekly">
+      <div class="fn-card-head">
+        <div>
+          <h2 class="fn-h2">전환율 추이</h2>
+          <p class="fn-sub">일별은 일 데이터 84일, 주별은 주 데이터 12주(월~일), 월별은 월 데이터 12개월(이번 달은 기준일까지)이며, 기간이 더 길면 그만큼 늘어납니다. 위쪽 숫자는 그 구간에 겹치는 활동 수이며, 차트를 누르면 그 구간의 활동을 봅니다.</p>
+        </div>
+        <div class="fn-seg" data-param="tunit" data-default="week" role="group" aria-label="추이 단위">
+          <button type="button" data-value="day">일별</button><button type="button" data-value="week">주별</button><button type="button" data-value="month">월별</button>
+        </div>
+      </div>
+      <div class="fn-cmp-legend" data-draw="tr-legend" data-source="funnel"></div>
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card"><div class="fn-card-title">랜딩 기준 청약 전환율 <span class="fn-title-sub">(랜딩 → 청약완료)</span></div><div class="fn-chart" data-draw="weekly" data-metric="rL" data-source="funnel period activities" style="min-height:176px"></div></div>
+        <div class="fn-card"><div class="fn-card-title">설계 단계 전환율 <span class="fn-title-sub">(랜딩 → 설계)</span></div><div class="fn-chart" data-draw="weekly" data-metric="r1" data-source="funnel period activities" style="min-height:176px"></div></div>
+                <div class="fn-card"><div class="fn-card-title">랜딩 방문자 수</div><div class="fn-chart" data-draw="weekly" data-metric="L" data-source="funnel period activities" style="min-height:176px"></div></div>
+        <div class="fn-card"><div class="fn-card-title">청약 건수</div><div class="fn-chart" data-draw="weekly" data-metric="N" data-source="funnel period activities" style="min-height:176px"></div></div>
+      </div>
+    </div>
+    <div class="fn-section fn-grid">
+      <div class="fn-card" id="funnel-chart">
+        <div class="fn-card-title">단계별 유저 수</div>
+        <p class="fn-note">굵은 막대는 선택 기간, 얇은 막대는 바로 앞 기간(전일·전주·전월) 전체입니다. 이탈이 가장 큰 구간을 붉게 표시합니다.</p>
+        <div class="fn-chart" data-draw="funnel-chart" data-source="funnel period" style="min-height:272px"></div>
+      </div>
+      <div class="fn-card" id="heatmap">
+        <div class="fn-card-head">
+          <div>
+            <div class="fn-card-title">단계 전환율 비교</div>
+            <p class="fn-note">색은 전체 대비 편차입니다. 행을 누르면 세그먼트 상세로 이동합니다. GSM 채널과 무료미니 상품은 표시하지 않습니다.</p>
+          </div>
+          <div class="fn-seg" data-param="hmrow" data-default="채널" role="group" aria-label="행 기준">
+            <button type="button" data-value="채널">채널</button><button type="button" data-value="상품">상품</button>
+          </div>
+        </div>
+        <div class="fn-tablebox">
+          <table data-source="funnel">
+            <thead><tr><th>구분</th><th>랜딩</th><th>설계 단계<span class="fn-th-sub">(랜딩 → 설계)</span></th><th>청약 단계<span class="fn-th-sub">(설계 → 청약진입)</span></th><th>청약 완료율<span class="fn-th-sub">(청약진입 → 청약완료)</span></th><th>랜딩 기준<span class="fn-th-sub">(랜딩 → 청약완료)</span></th></tr></thead>
+            <tbody data-draw="heat-body" data-source="funnel period"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fn-page" id="segment" role="tabpanel" aria-labelledby="tab-segment" hidden>
+    <div class="fn-section">
+      <div class="fn-card-head">
+        <div>
+          <h2 class="fn-h2">세그먼트 테이블</h2>
+          <p class="fn-sub">행으로 펼칠 축을 고르세요. 대분류 행을 누르면 하위 항목이 열리고, 중분류(BS·SA·DA)가 있는 채널은 한 번 더 엽니다. 헤더를 누르면 정렬됩니다.</p>
+        </div>
+        <div class="fn-seg" data-param="axis" data-default="상품" role="group" aria-label="행 축">
+          <button type="button" data-value="상품">상품</button><button type="button" data-value="채널">채널</button>
+        </div>
+      </div>
+      <div class="fn-card" id="seg-table">
+        <div class="fn-tablebox">
+          <table data-source="funnel">
+            <thead><tr>
+              <th data-sort="name"><button type="button">세그먼트</button></th>
+              <th data-sort="L"><button type="button">랜딩</button></th>
+              <th data-sort="r1"><button type="button">설계 단계<span class="fn-th-sub">(랜딩 → 설계)</span></button></th>
+              <th data-sort="r2"><button type="button">청약 단계<span class="fn-th-sub">(설계 → 청약진입)</span></button></th>
+              <th data-sort="rL"><button type="button">랜딩 기준<span class="fn-th-sub">(랜딩 → 청약완료)</span></button></th>
+              <th data-sort="dL"><button type="button">랜딩 기준 증감</button></th>
+              <th data-sort="N" aria-sort="descending"><button type="button">청약 건수</button></th>
+              <th data-sort="P"><button type="button">월P</button></th>
+            </tr></thead>
+            <tbody data-draw="seg-body" data-source="funnel period"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="fn-section">
+      <div class="fn-card" id="scatter">
+        <div class="fn-card-title">규모 × 효율</div>
+        <p class="fn-note">가로축은 랜딩 수(로그), 세로축은 랜딩 기준 청약 전환율, 점 크기는 월P입니다. 점선은 각 축의 중앙값입니다. 상품 축이면 세부상품, 그 외에는 세부채널을 찍습니다. 무료미니와 상품명 없는 미니는 표시하지 않습니다.</p>
+        <div class="fn-chart" data-draw="scatter" data-source="funnel period" style="min-height:340px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fn-page fn-bp" id="barun" role="tabpanel" aria-labelledby="tab-barun" hidden>
+    <div class="fn-bp-head">
+      <div>
+        <h2 class="fn-bp-title">바른플랜</h2>
+        <p class="fn-sub">유입 → 본인인증 → 내보험 → 맞춤설계 → 청약까지의 서비스 퍼널입니다.</p>
+      </div>
+    </div>
+    <div class="fn-bp-filters">
+      <div class="fn-fg" role="group" aria-labelledby="bp-fg-period">
+        <div class="fn-fg-h"><span id="bp-fg-period">기간</span></div>
+        <div class="fn-fg-row">
+          <label class="fn-f"><span>시작일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="start" data-source="funnel" aria-label="시작일"></label>
+          <span class="fn-fg-sep" aria-hidden="true">~</span>
+          <label class="fn-f"><span>종료일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="end" data-source="funnel" aria-label="종료일"></label>
+          <label class="fn-f"><span>빠른 선택</span><select class="dash-select" data-draw="ppreset" data-source="funnel" aria-label="빠른 기간 선택"></select></label>
+        </div>
+      </div>
+      <div class="fn-fg" role="group" aria-labelledby="bp-fg-unit">
+        <div class="fn-fg-h"><span id="bp-fg-unit">추이 단위</span></div>
+        <div class="fn-fg-row"><div class="fn-seg" data-param="bunit" data-default="day" role="group" aria-label="추이 단위"><button type="button" data-value="day">일별</button><button type="button" data-value="week">주별</button><button type="button" data-value="month">월별</button></div></div>
+      </div>
+      <p class="fn-bp-period" data-draw="bp-period"></p>
+    </div>
+    <div class="fn-bp-msg" data-draw="bp-msg"></div>
+
+    <div class="fn-section">
+      <div class="fn-bp-kpis">
+        <div class="fn-kpi"><div class="fn-kpi-label">상담 건수</div><span class="fn-kv" data-draw="bp-kpi" data-k="consult">—</span><div class="fn-kpi-foot" data-draw="bp-kpi-foot" data-k="consult"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">유입 수<span class="fn-lab-sub">(내보험 방문)</span></div><span class="fn-kv" data-draw="bp-kpi" data-k="inflow">—</span><div class="fn-kpi-foot" data-draw="bp-kpi-foot" data-k="inflow"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">청약 건수</div><span class="fn-kv" data-draw="bp-kpi" data-k="subs">—</span><div class="fn-kpi-foot" data-draw="bp-kpi-foot" data-k="subs"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">월P</div><span class="fn-kv" data-draw="bp-kpi" data-k="prem">—</span><div class="fn-kpi-foot" data-draw="bp-kpi-foot" data-k="prem"></div></div>
+      </div>
+    </div>
+
+    <div class="fn-section">
+      <div class="fn-card">
+        <div class="fn-card-title">유입 추이</div>
+        <p class="fn-note">내보험 방문 수. 마우스를 올리면 구간 값이 보입니다.</p>
+        <div class="fn-chart" data-draw="bp-chart" data-k="inflow" style="min-height:220px"></div>
+      </div>
+    </div>
+
+    <div class="fn-section">
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div class="fn-card-title">상담 건수 및 전환율 추이</div>
+          <div class="fn-bp-legend" data-draw="bp-legend" data-k="consult"></div>
+          <div class="fn-chart" data-draw="bp-chart" data-k="consult" style="min-height:220px"></div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">청약 건수 및 월P 추이</div>
+          <div class="fn-bp-legend" data-draw="bp-legend" data-k="subs"></div>
+          <div class="fn-chart" data-draw="bp-chart" data-k="subs" style="min-height:220px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-section">
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div class="fn-card-title">상담 전환율 <span class="fn-title-sub">(메뉴별 상담 ÷ 메뉴 진입)</span></div>
+          <div data-draw="bp-menu"></div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">버튼 클릭 히트맵</div>
+          <p class="fn-note">선택 기간 클릭 수, 많이 눌린 순입니다. 색이 진할수록 많이 눌린 버튼입니다.</p>
+          <div data-draw="bp-heat"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-section">
+      <h2 class="fn-h2">본인인증 전환율</h2>
+      <p class="fn-sub">랜딩 타입별로 랜딩페이지 → 본인인증 → 내보험까지 얼마나 넘어가는지 봅니다. 타입을 고르면 오른쪽 추이에서 그 타입이 강조됩니다.</p>
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div class="fn-bp-chips" data-draw="bp-ltype" role="group" aria-label="랜딩 타입"></div>
+          <div data-draw="bp-funnel" data-k="auth"></div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">랜딩 타입별 전환율 추이 <span class="fn-title-sub">(내보험 ÷ 랜딩페이지)</span></div>
+          <div class="fn-bp-legend" data-draw="bp-legend" data-k="auth"></div>
+          <div class="fn-chart" data-draw="bp-chart" data-k="auth" style="min-height:260px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-section">
+      <h2 class="fn-h2">보장분석 전환율</h2>
+      <p class="fn-sub">내보험 → 맞춤설계 → 청약진입 → 청약완료. 랜딩 타입 전체 기준입니다. 맞춤설계 값이 모두 0이면 그 단계를 빼고 봅니다.</p>
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div data-draw="bp-funnel" data-k="cov"></div>
+        </div>
+        <div class="fn-bp-quad">
+          <div class="fn-card" data-bp-plan><div class="fn-card-title">설계 전환율 <span class="fn-title-sub">(맞춤설계 ÷ 내보험)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-plan" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">청약진입율 <span class="fn-title-sub" data-bp-entry-sub>(청약진입 ÷ 맞춤설계)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-entry" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">청약완료율 <span class="fn-title-sub">(청약완료 ÷ 청약진입)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-done" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">청약전환율 <span class="fn-title-sub">(청약 건수 ÷ 내보험)</span></div><div class="fn-chart" data-draw="bp-chart" data-k="r-conv" style="min-height:150px"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-section fn-card fn-bp-defs">
+      <h2 class="fn-h2">바른플랜 지표와 데이터</h2>
+      <dl>
+        <dt>비교</dt><dd>KPI 증감은 고른 기간 바로 앞의 같은 일수 구간과 비교합니다(예: 12/1~12/8 → 11/23~11/30).</dd>
+        <dt>유입 수</dt><dd>내보험 방문 수(보장분석 데이터 barun_cov의 내보험수). 상담 전환율·청약전환율·보장분석 전환율의 분모입니다.</dd>
+        <dt>상담 전환율(추이)</dt><dd>상담 건수 ÷ 유입 수(내보험 방문). 메뉴별 상담 전환율은 그 메뉴의 상담 건수 ÷ 그 메뉴 진입 수입니다.</dd>
+        <dt>본인인증 전환율</dt><dd>본인인증 데이터(barun_auth)로 계산합니다. 본인인증 ÷ 랜딩페이지, 내보험 ÷ 본인인증, 추이는 내보험 ÷ 랜딩페이지입니다. 랜딩 타입 선택은 이 영역에만 적용됩니다.</dd>
+        <dt>보장분석 전환율</dt><dd>보장분석 데이터(barun_cov)로 계산합니다. 맞춤설계 ÷ 내보험, 청약진입 ÷ 맞춤설계, 청약완료 ÷ 청약진입입니다(랜딩 타입 전체). 맞춤설계 값이 모두 0이면 맞춤설계 단계를 빼고 청약진입 ÷ 내보험으로 봅니다. 뒤 단계가 앞 단계보다 많으면 같은 사람을 따라간 수치가 아니므로 퍼널에 경고를 표시합니다.</dd>
+        <dt>청약전환율</dt><dd>청약 건수 ÷ 내보험(유입 수)입니다. 청약완료수는 실제 청약 건수와 기준이 달라 분자로 쓰지 않습니다.</dd>
+        <dt>데이터 파일</dt><dd><code>data/barun_auth.csv</code>(본인인증: 일자·랜딩타입·랜딩수·본인인증수·내보험수), <code>data/barun_cov.csv</code>(보장분석: 일자·내보험수·맞춤설계수·청약진입수·청약완료수·청약건수·월P), <code>data/barun_menu.csv</code>(일자·메뉴·진입수·상담건수), <code>data/barun_click.csv</code>(일자·버튼·클릭수). 같은 열 이름으로 실제 데이터를 넣으면 화면이 그대로 바뀝니다. 예전 <code>barun_funnel.csv</code>만 있으면 그 파일로 대신 그립니다.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="fn-page fn-bp fn-rf" id="rfeed" role="tabpanel" aria-labelledby="tab-rfeed" hidden>
+    <div class="fn-bp-head">
+      <div>
+        <h2 class="fn-bp-title">라플피드</h2>
+        <p class="fn-sub">콘텐츠 조회, 유입 경로, 피드 이후 전환, 재방문과 소비층을 봅니다. <span class="fn-bp-badge" data-draw="bp-badge">가상 데이터</span></p>
+      </div>
+    </div>
+    <div class="fn-bp-filters">
+      <div class="fn-fg" role="group" aria-labelledby="rf-fg-period">
+        <div class="fn-fg-h"><span id="rf-fg-period">기간</span></div>
+        <div class="fn-fg-row">
+          <label class="fn-f"><span>시작일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="start" data-source="funnel" aria-label="시작일"></label>
+          <span class="fn-fg-sep" aria-hidden="true">~</span>
+          <label class="fn-f"><span>종료일</span><input class="dash-select fn-date" type="date" data-draw="pdate" data-end="end" data-source="funnel" aria-label="종료일"></label>
+          <label class="fn-f"><span>빠른 선택</span><select class="dash-select" data-draw="ppreset" data-source="funnel" aria-label="빠른 기간 선택"></select></label>
+        </div>
+      </div>
+      <div class="fn-fg" role="group" aria-labelledby="rf-fg-unit">
+        <div class="fn-fg-h"><span id="rf-fg-unit">추이 단위</span></div>
+        <div class="fn-fg-row"><div class="fn-seg" data-param="runit" data-default="day" role="group" aria-label="추이 단위"><button type="button" data-value="day">일별</button><button type="button" data-value="week">주별</button><button type="button" data-value="month">월별</button></div></div>
+      </div>
+      <p class="fn-bp-period" data-draw="rf-period"></p>
+    </div>
+    <div class="fn-bp-msg" data-draw="rf-msg"></div>
+
+    <div class="fn-section">
+      <div class="fn-bp-kpis">
+        <div class="fn-kpi"><div class="fn-kpi-label">피드 방문자</div><span class="fn-kv" data-draw="rf-kpi" data-k="vis">—</span><div class="fn-kpi-foot" data-draw="rf-kpi-foot" data-k="vis"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">콘텐츠 조회수</div><span class="fn-kv" data-draw="rf-kpi" data-k="views">—</span><div class="fn-kpi-foot" data-draw="rf-kpi-foot" data-k="views"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">1인당 콘텐츠 소비수<span class="fn-lab-sub">(조회수 ÷ 조회자)</span></div><span class="fn-kv" data-draw="rf-kpi" data-k="per">—</span><div class="fn-kpi-foot" data-draw="rf-kpi-foot" data-k="per"></div></div>
+        <div class="fn-kpi"><div class="fn-kpi-label">일주일 내 재방문율</div><span class="fn-kv" data-draw="rf-kpi" data-k="rev7">—</span><div class="fn-kpi-foot" data-draw="rf-kpi-foot" data-k="rev7"></div></div>
+      </div>
+    </div>
+
+    <!-- 1. 콘텐츠 조회수 -->
+    <div class="fn-section">
+      <h2 class="fn-h2">콘텐츠 조회수</h2>
+      <p class="fn-sub">해시태그를 누르면 Top 100과 추이가 그 해시태그 콘텐츠로 바뀝니다.</p>
+      <div class="fn-rf-tagsel" data-draw="rf-tagsel"></div>
+      <div class="fn-grid fn-rf-grid-top">
+        <div class="fn-card">
+          <div class="fn-card-title">조회수 Top 100</div>
+          <p class="fn-note">선택 기간 조회수 순. 순위 변동은 직전 같은 일수 구간 대비입니다.</p>
+          <div class="fn-tablebox fn-rf-topbox">
+            <table class="fn-rf-top">
+              <thead><tr><th>순위</th><th>콘텐츠</th><th>조회수</th><th>조회자</th><th>변동</th></tr></thead>
+              <tbody data-draw="rf-top"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">해시태그 순위</div>
+          <p class="fn-note">해시태그가 붙은 콘텐츠 조회수의 합입니다. 콘텐츠 하나에 해시태그가 여러 개라 합계는 전체 조회수보다 큽니다.</p>
+          <div class="fn-bp-chips fn-rf-cats" data-draw="rf-cats"></div>
+          <div class="fn-rf-tagbox" data-draw="rf-tags"></div>
+        </div>
+      </div>
+      <div class="fn-card fn-rf-mt">
+        <div class="fn-card-title" data-draw="rf-tagtrend-title">해시태그별 조회 추이</div>
+        <div class="fn-bp-legend" data-draw="rf-legend" data-k="tag"></div>
+        <div class="fn-chart" data-draw="rf-chart" data-k="tag" style="min-height:220px"></div>
+      </div>
+    </div>
+
+    <!-- 2. 유입 퍼널 -->
+    <div class="fn-section">
+      <h2 class="fn-h2">라플피드 유입 퍼널</h2>
+      <p class="fn-sub">어디서 라플피드로 들어왔는지와 들어온 뒤 콘텐츠를 본 비율입니다. 경로를 누르면 아래 이후 퍼널이 그 경로로 바뀝니다.</p>
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div class="fn-card-title">유입 경로별 방문</div>
+          <div class="fn-rf-paths" data-draw="rf-paths"></div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">유입 경로별 방문 추이</div>
+          <div class="fn-bp-legend" data-draw="rf-legend" data-k="path"></div>
+          <div class="fn-chart" data-draw="rf-chart" data-k="path" style="min-height:260px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 이후 퍼널 -->
+    <div class="fn-section">
+      <h2 class="fn-h2">라플피드 이후 퍼널</h2>
+      <p class="fn-sub">피드 방문 → 콘텐츠 조회 → 콘텐츠 안 상품 버튼(CTA) 클릭 → 상품 랜딩 → 청약 완료. 유입 경로를 고르면 그 경로만 봅니다.</p>
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card"><div data-draw="rf-funnel"></div></div>
+        <div class="fn-bp-quad">
+          <div class="fn-card"><div class="fn-card-title">콘텐츠 조회율 <span class="fn-title-sub">(조회 ÷ 방문)</span></div><div class="fn-chart" data-draw="rf-chart" data-k="s-view" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">CTA 클릭률 <span class="fn-title-sub">(클릭 ÷ 조회)</span></div><div class="fn-chart" data-draw="rf-chart" data-k="s-cta" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">상품 랜딩률 <span class="fn-title-sub">(랜딩 ÷ 클릭)</span></div><div class="fn-chart" data-draw="rf-chart" data-k="s-land" style="min-height:150px"></div></div>
+          <div class="fn-card"><div class="fn-card-title">청약 전환율 <span class="fn-title-sub">(완료 ÷ 방문)</span></div><div class="fn-chart" data-draw="rf-chart" data-k="s-done" style="min-height:150px"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 1인당 + 5. 재방문 -->
+    <div class="fn-section">
+      <div class="fn-grid fn-grid2">
+        <div class="fn-card">
+          <div class="fn-card-title">1인당 콘텐츠 소비수</div>
+          <div class="fn-bp-legend" data-draw="rf-legend" data-k="per"></div>
+          <div class="fn-chart" data-draw="rf-chart" data-k="per" style="min-height:240px"></div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-card-title">콘텐츠 재방문율</div>
+          <p class="fn-note">선택 기간에 처음 방문한 사람 중 N일 안에 다시 온 비율. 기간 끝 쪽은 N일이 아직 지나지 않아 빼고 셉니다.</p>
+          <div class="fn-rf-rev" data-draw="rf-rev"></div>
+          <div class="fn-bp-legend" data-draw="rf-legend" data-k="rev"></div>
+          <div class="fn-chart" data-draw="rf-chart" data-k="rev" style="min-height:200px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. 소비 통계 -->
+    <div class="fn-section">
+      <div class="fn-card">
+        <div class="fn-card-head">
+          <div>
+            <div class="fn-card-title">소비 통계 · 연령/성별</div>
+            <p class="fn-note" data-draw="rf-demo-note"></p>
+          </div>
+          <div class="fn-seg" data-param="rdm" data-default="v" role="group" aria-label="소비 통계 지표">
+            <button type="button" data-value="v">조회수</button><button type="button" data-value="u">조회자</button><button type="button" data-value="p">1인당</button>
+          </div>
+        </div>
+        <div class="fn-chart" data-draw="rf-demo" style="min-height:260px"></div>
+      </div>
+    </div>
+
+    <div class="fn-section fn-card fn-bp-defs">
+      <div class="fn-card-title">라플피드 지표와 데이터</div>
+      <dl>
+        <dt>비교</dt><dd>증감은 고른 기간 바로 앞의 같은 일수 구간과 비교합니다.</dd>
+        <dt>피드 방문자 · 콘텐츠 조회수</dt><dd>rf_daily.csv의 일별 고유 방문자·조회자·조회수를 더한 값입니다. 여러 날 방문한 사람은 날마다 셉니다.</dd>
+        <dt>1인당 콘텐츠 소비수</dt><dd>콘텐츠 조회수 ÷ 콘텐츠 조회자(일별 합계)입니다.</dd>
+        <dt>조회수 Top 100 · 해시태그 순위</dt><dd>rf_views.csv(일자·콘텐츠ID·조회수·조회자수)와 rf_contents.csv(콘텐츠ID·제목·해시태그·게시일)로 계산합니다. 해시태그는 쉼표로 나눠 적습니다. 해시태그 분류(주제·효용·시즌·생애이벤트·감정·보험상품·미니보험)는 rf_tags.csv에서 읽습니다.</dd>
+        <dt>유입·이후 퍼널</dt><dd>rf_inflow.csv(일자·유입경로·방문수·콘텐츠조회수·CTA클릭수·상품랜딩수·청약완료수, 모두 사람 수)로 계산합니다. 경로가 여럿인 사람은 경로마다 셉니다.</dd>
+        <dt>재방문율</dt><dd>rf_revisit.csv(첫 방문일·신규방문자수·재방문2일·5일·7일·30일). 재방문 N일 ÷ 신규방문자수이며, 아직 N일이 지나지 않은 날은 빈칸으로 두면 계산에서 뺍니다.</dd>
+        <dt>소비 통계</dt><dd>rf_demo.csv(일자·연령대·성별·조회자수·조회수).</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="fn-page fn-defs" id="defs" role="tabpanel" aria-labelledby="tab-defs" hidden>
+    <div class="fn-section fn-card">
+      <h2 class="fn-h2">지표</h2>
+      <dl>
+        <dt>상품랜딩 방문수</dt><dd>상품 랜딩 페이지에 진입한 유저 수. 원본은 일자·상품·세부채널별 고유 유저 수이고, 대시보드는 이를 더해서 씁니다. 그래서 여러 날·여러 상품·여러 채널로 들어온 같은 사람은 여러 번 셉니다. 유저 수 기반 전환율은 실제보다 조금 낮게 나올 수 있고, 청약 건수와 월P는 영향이 없습니다.</dd>
+        <dt>설계 단계 전환율 <span class="fn-title-sub">(랜딩 → 설계)</span></dt><dd>설계 단계 진입 유저 ÷ 랜딩 방문자수</dd>
+        <dt>청약 단계 전환율 <span class="fn-title-sub">(설계 → 청약진입)</span></dt><dd>청약 단계 진입 유저 ÷ 설계 단계 진입 유저</dd>
+        <dt>청약 완료율 <span class="fn-title-sub">(청약진입 → 청약완료)</span></dt><dd>청약 완료 유저 ÷ 청약 단계 진입 유저. 퍼널 진단용 보조 지표입니다.</dd>
+        <dt>랜딩 기준 청약 전환율 <span class="fn-title-sub">(랜딩 → 청약완료)</span></dt><dd>청약 완료 유저 ÷ 랜딩 방문자수. 설계 단계 × 청약 단계 × 청약 완료율과 같습니다. 보장성 GSM은 제외합니다(아래 표시 규칙 참고).</dd>
+        <dt>청약 건수</dt><dd>청약 완료된 계약 수. 한 유저가 여러 건을 청약할 수 있어 청약 완료 유저 수보다 많을 수 있습니다.</dd>
+        <dt>월P</dt><dd>청약 완료 계약의 월납 환산 보험료 합, 원 단위. 보장성과 미니는 합산하지 않습니다.</dd>
+        <dt>청약 건수·월P 증감 (요약)</dt><dd>월말 예상(이번 달 누적 ÷ 경과 일수 × 월 일수) ÷ 전월 실적 − 1. 진행 중인 달을 지난달 전체와 바로 비교하면 월초일수록 낮게 나오므로 월말 예상으로 맞춰 비교합니다.</dd>
+        <dt>월말 예상 달성률</dt><dd>이번 달 누적 실적 ÷ 경과 일수 × 월 일수 ÷ 월 목표</dd>
+      </dl>
+    </div>
+    <div class="fn-section fn-card">
+      <h2 class="fn-h2">표시 규칙</h2>
+      <dl>
+        <dt>작은 표본</dt><dd>분모가 작아도 전환율을 그대로 표시하고, 분모가 0일 때만 —로 둡니다. 랜딩이 수십 명인 세그먼트나 하루치 값은 몇 명 차이로 크게 흔들리니 랜딩 수와 함께 보세요.</dd>
+        <dt>전환율 변동 세그먼트</dt><dd>상품 × 채널 중 이번 달과 전월 모두 랜딩 <b data-draw="const" data-key="MOVER_L">—</b>명 이상이고, 랜딩 기준 청약 전환율이 <b data-draw="const" data-key="MOVER_CHG">—</b> 이상 변한 세그먼트</dd>
+        <dt>데이터 정리</dt><dd>일자·상품군·상품·채널·중분류·세부채널이 같은 행이 여러 번 있으면 파일에서 뒤에 있는 행만 씁니다. 일자를 읽지 못한 행은 뺍니다.</dd>
+        <dt>기간과 비교</dt><dd>퍼널 진단·세그먼트 상세는 시작일~종료일로 기간을 정합니다. 구간이 하루, 월~일 한 주, 달력 한 달(이번 달은 1일~기준일)과 정확히 맞으면 일·주·월 파일 값을 그대로 써서 유저수가 그 기간의 고유 유저수이고, 비교는 바로 앞 기간 전체(전일·전주·전월)입니다. 그 밖의 구간은 일 파일을 더하므로 유저수는 날짜별 합(같은 사람 중복 포함)이고, 비교는 바로 앞의 같은 길이 구간입니다. 요약 탭은 월 파일로 이번 달(기준일까지)을 전월 전체와 비교합니다.</dd>
+        <dt>상품군 분류</dt><dd>같은 상품명이 보장성과 미니 양쪽에 있으면 랜딩 유저가 더 많은 상품군으로 그 상품의 모든 행을 옮겨 셉니다(예: 정기(순수보장)·암보험(순수보장)의 미니 랜딩 행은 보장성으로 셈). 상품명이 빈 행은 ‘(상품명 없음)’으로 표시합니다.</dd>
+        <dt>보장성 GSM</dt><dd>GSM(하이브리드·URL 발송)은 상담을 거쳐 들어오는 채널이라 랜딩 대비 완료율이 다른 채널보다 훨씬 높고, 한 사람이 여러 건을 청약하기도 합니다. 그래서 보장성 GSM은 청약 건수와 월P에는 포함하고, 상품랜딩 방문수·단계별 유저 수·전환율에서는 뺍니다. 채널을 GSM으로 고르거나 채널별 행으로 볼 때는 GSM 자체 수치를 그대로 보여 줍니다. 미니의 GSM은 그대로 포함합니다.</dd>
+        <dt>무료미니</dt><dd>무료로 바로 가입되는 상품이라 랜딩 대비 완료율이 다른 미니 상품과 성격이 다릅니다. 그래서 무료미니는 미니 청약 건수와 월P에는 포함하고, 상품랜딩 방문수·단계별 유저 수·전환율에서는 뺍니다. 상품을 무료미니로 고르거나 상품별 행으로 볼 때는 무료미니 자체 수치를 그대로 보여 줍니다.</dd>
+        <dt>채널 구분</dt><dd>랜딩 시점 유입 소스 기준. 앱(내부광고)·디광·오가닉·제휴·GSM·기타로 나눕니다. 중분류(BS·SA·DA)가 있는 채널은 중분류를 거쳐 세부채널로 펼칩니다. 같은 이름의 중분류·세부채널(예: DA, 기타, 메인팝업)도 채널별로 따로 셉니다. 세부채널이 빈 행은 ‘(미지정)’으로 표시합니다.</dd>
+      </dl>
+    </div>
+    <div class="fn-section fn-card">
+      <h2 class="fn-h2">활동 기록</h2>
+      <dl>
+        <dt>활동유형</dt><dd>활동 파일의 활동유형 값을 씁니다(예: 내부광고 팝업, 신상품, UI 변경, 안내장). ‘안내장: T309’처럼 콜론(:) 앞이 같으면 같은 유형으로 묶어 같은 색·같은 필터로 다룹니다. 목록에는 원래 값이 그대로 보입니다. 적용 범위 규칙은 아래와 같습니다.</dd>
+        <dt>적용 범위</dt><dd>상품이 ‘공통’인 활동은 어떤 필터에서도 차트와 목록에 표시합니다. 그 밖의 활동은 빈 칸이나 ‘공통’인 칸을 그 항목 전체로 보고, 채워진 칸이 현재 필터와 다르면 빠집니다.</dd>
+        <dt>기간</dt><dd>시작일과 종료일 사이에 보는 범위와 하루라도 겹치면 표시합니다. 하루짜리 활동은 종료일을 시작일과 같게 적습니다.</dd>
+        <dt>이미지</dt><dd>활동 파일의 이미지 경로(파일명 또는 https 주소)를 씁니다. 썸네일이나 ‘이미지 열기’를 누르면 페이지 안 레이어로 크게 보여 줍니다.</dd>
+      </dl>
+    </div>
+  </section>
+</div>
