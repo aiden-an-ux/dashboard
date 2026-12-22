@@ -99,6 +99,9 @@ main{max-width:1400px;margin:0 auto;padding:24px}
 .fn-bp-row .v small { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .fn-bp-heat { display: grid; grid-template-columns: minmax(8rem, 20rem) 1fr; gap: 6px 10px; align-items: stretch; margin-top: 6px; }
 .fn-bp-heat .nm { align-self: center; color: var(--color-fg); }
+/* 버튼 클릭 히트맵: 8줄 정도만 보이고 나머지는 스크롤(9번째 줄이 살짝 보여 더 있다는 걸 알림) */
+.fn-bp-heat { max-height: 23rem; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
+@media (max-width: 40rem) { .fn-bp-heat { max-height: 29rem; } }
 .fn-bp-heat .cell { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; font-variant-numeric: tabular-nums; }
 .fn-bp-heat .cell b { font-weight: 700; }
 .fn-bp-heat .cell span { font-size: var(--cds-font-size-caption); opacity: .85; }
