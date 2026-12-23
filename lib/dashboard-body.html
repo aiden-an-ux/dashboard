@@ -5,7 +5,10 @@
       <h1 class="fn-title">보험 상품 퍼널 대시보드</h1>
       <p class="fn-take">이번 달 보장성 청약은 월말 예상 기준 전월 대비 <b class="fn-tk" data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=보장성" data-fmt="chg" data-tone="1">—</b>, 월말 예상 목표 달성률 <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=보장성" data-fmt="pct0">—</b>입니다. 미니는 각각 <b data-draw="kv" data-source="kpi" data-field="청약건수_증감률" data-where="상품군=미니" data-fmt="chg" data-tone="1">—</b>, <b data-draw="kv" data-source="kpi" data-field="청약건수_예상달성률" data-where="상품군=미니" data-fmt="pct0">—</b>입니다.</p>
     </div>
-    <p class="fn-asof">데이터 기준일 <span data-draw="kv" data-source="period" data-field="기준일" data-row="0">—</span><span class="fn-asof-note" data-draw="asof-note" data-source="period"></span></p>
+    <div class="fn-head-right">
+      <button class="fn-entry" type="button" data-ai-entry aria-pressed="false">활동입력</button>
+      <p class="fn-asof">데이터 기준일 <span data-draw="kv" data-source="period" data-field="기준일" data-row="0">—</span><span class="fn-asof-note" data-draw="asof-note" data-source="period"></span></p>
+    </div>
   </header>
 
   <nav class="fn-tabs" role="tablist" aria-label="대시보드 탭">
@@ -495,6 +498,82 @@
         <dt>재방문율</dt><dd>rf_revisit.csv(첫 방문일·신규방문자수·재방문2일·5일·7일·30일). 재방문 N일 ÷ 신규방문자수이며, 아직 N일이 지나지 않은 날은 빈칸으로 두면 계산에서 뺍니다.</dd>
         <dt>소비 통계</dt><dd>rf_demo.csv(일자·연령대·성별·조회자수·조회수).</dd>
       </dl>
+    </div>
+  </section>
+
+  <section class="fn-page fn-ai" id="actin" role="tabpanel" aria-label="활동 입력" hidden>
+    <div class="fn-ai-head">
+      <div>
+        <h2 class="fn-h2">활동 입력</h2>
+        <p class="fn-sub">퍼널 진단의 '활동 기록'과 차트 위 활동 표시에 쓰는 <code>data/activities.csv</code>를 만듭니다. 입력한 내용은 이 브라우저에만 임시 저장되고, 서버에는 [activities.csv 내려받기] 파일을 올려야 반영됩니다.</p>
+      </div>
+      <button class="fn-btn" type="button" data-ai="back">‹ 대시보드로</button>
+    </div>
+    <div class="fn-ai-msg" data-ai="msg" hidden></div>
+    <div class="fn-ai-grid">
+      <form class="fn-card fn-ai-form" data-ai="form" novalidate>
+        <div class="fn-card-title" data-ai="form-title">새 활동</div>
+        <div class="fn-ai-row">
+          <label class="fn-ai-f"><span>활동ID <em>필수</em></span><input name="활동ID" required placeholder="A-010"><small>자동으로 다음 번호가 들어갑니다. 다른 활동과 겹치면 안 됩니다.</small></label>
+          <label class="fn-ai-f"><span>활동유형</span><input name="활동유형" list="ai-types" placeholder="예: 내부광고 팝업"><small>목록에서 고르거나 새로 적습니다. 같은 유형은 같은 색으로 보입니다.</small></label>
+        </div>
+        <div class="fn-ai-row">
+          <label class="fn-ai-f"><span>시작일 <em>필수</em></span><input name="시작일" type="date" required></label>
+          <label class="fn-ai-f"><span>종료일</span><input name="종료일" type="date"><small>하루짜리 활동이면 비워 둡니다.</small></label>
+        </div>
+        <fieldset class="fn-ai-scope">
+          <legend>적용 범위 <small>‘공통’은 해당 칸을 따지지 않고 모든 필터에서 보입니다.</small></legend>
+          <div class="fn-ai-row">
+            <label class="fn-ai-f"><span>상품군</span><select name="상품군"></select></label>
+            <label class="fn-ai-f"><span>상품</span><input name="상품" list="ai-products" placeholder="공통"></label>
+          </div>
+          <div class="fn-ai-row">
+            <label class="fn-ai-f"><span>채널</span><select name="채널"></select></label>
+            <label class="fn-ai-f"><span>세부채널</span><input name="세부채널" list="ai-subch" placeholder="비우면 채널 전체"></label>
+          </div>
+        </fieldset>
+        <label class="fn-ai-f"><span>제목 <em>필수</em></span><input name="제목" required maxlength="120" placeholder="예: [상품탭] 비갱신암 팝업 노출"></label>
+        <label class="fn-ai-f"><span>내용</span><textarea name="내용" rows="3" placeholder="노출 문구, 대상, 목적 등"></textarea></label>
+        <div class="fn-ai-row">
+          <label class="fn-ai-f fn-ai-grow"><span>이미지</span><input name="이미지" placeholder="파일 이름(예: act_20261223_app.png) 또는 https:// 주소"><small>파일 이름만 적으면 <code>data/images/</code>에서 찾습니다. 그 파일을 서버의 같은 폴더에 함께 올려야 보입니다.</small></label>
+          <label class="fn-btn fn-ai-file">이미지 고르기<input type="file" accept="image/*" data-ai="file" hidden></label>
+        </div>
+        <div class="fn-ai-err" data-ai="err" role="alert" hidden></div>
+        <div class="fn-ai-actions">
+          <button class="fn-btn fn-ai-primary" type="submit" data-ai="save">목록에 추가</button>
+          <button class="fn-btn" type="button" data-ai="clear">새로 작성</button>
+        </div>
+        <datalist id="ai-types"></datalist><datalist id="ai-products"></datalist><datalist id="ai-subch"></datalist>
+      </form>
+      <div class="fn-ai-side">
+        <div class="fn-card">
+          <div class="fn-card-title">미리보기</div>
+          <p class="fn-note">퍼널 진단 '활동 기록'에 이렇게 보입니다.</p>
+          <div class="fn-acts fn-ai-preview" data-ai="preview"></div>
+        </div>
+        <div class="fn-card fn-ai-out">
+          <div class="fn-card-title">반영하기</div>
+          <p class="fn-note" data-ai="summary">변경 없음</p>
+          <ol class="fn-ai-steps">
+            <li>[activities.csv 내려받기]로 기존 활동과 변경 내용을 합친 파일을 받습니다.</li>
+            <li>서버의 <code>data/activities.csv</code>를 이 파일로 바꾸고, 새 이미지는 <code>data/images/</code>에 올립니다.</li>
+            <li>대시보드를 새로고침해 확인합니다. 서버에 반영된 변경은 이 화면을 다시 열 때 임시 저장에서 자동으로 지워집니다.</li>
+          </ol>
+          <div class="fn-ai-actions">
+            <button class="fn-btn fn-ai-primary" type="button" data-ai="download">activities.csv 내려받기</button>
+            <button class="fn-btn" type="button" data-ai="copy">변경 행만 복사</button>
+            <button class="fn-btn" type="button" data-ai="reset">임시 저장 비우기</button>
+          </div>
+          <textarea class="fn-ai-copybox" data-ai="copybox" rows="4" readonly hidden></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="fn-card fn-ai-list">
+      <div class="fn-card-head">
+        <div><div class="fn-card-title">활동 목록</div><p class="fn-note">지금 파일의 활동과 이 화면에서 바꾼 내용입니다. 행의 [수정]을 누르면 위 입력란으로 불러옵니다.</p></div>
+        <input class="dash-select fn-ai-search" type="search" data-ai="search" placeholder="ID·제목·상품 검색" aria-label="활동 검색">
+      </div>
+      <div class="fn-tablebox"><table class="fn-ai-table"><thead><tr><th>상태</th><th>활동ID</th><th>기간</th><th>유형</th><th>제목</th><th>적용 범위</th><th></th></tr></thead><tbody data-ai="rows"></tbody></table></div>
     </div>
   </section>
 
