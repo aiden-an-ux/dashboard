@@ -22,6 +22,22 @@
 .fn .pc-table td:first-child { white-space: normal; }
 .fn .pc-table .fn-lab-sub { font-size: 11px; }
 .fn .pc-table .pc-th { white-space: normal; text-align: right; }
+.fn .pc-panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); gap: var(--cds-gap-sm); }
+.fn .pc-panel { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 12px 14px; min-width: 0; background: var(--color-panel); }
+.fn .pc-panel.is-total { background: var(--color-field); }
+.fn .pc-panel-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-bottom: 8px; line-height: 1.35; }
+.fn .pc-panel-h b { font-weight: 600; font-size: var(--cds-font-size-body); }
+.fn .pc-panel-h span { font-size: 11px; color: var(--color-fg-muted); }
+.fn .pc-row { display: grid; grid-template-columns: 6.6rem minmax(2.5rem, 1fr) auto 3.6rem; align-items: center; gap: 8px; min-height: 26px; font-size: var(--cds-font-size-caption); line-height: 1.25; }
+.fn .pc-row-l { color: var(--color-fg-muted); }
+.fn .pc-row.is-base .pc-row-l { color: var(--color-fg); font-weight: 600; }
+.fn .pc-track { display: block; height: 14px; background: var(--cds-chart-grid); border-radius: 3px; overflow: hidden; }
+.fn .pc-track i { display: block; height: 100%; border-radius: 3px; }
+.fn .pc-row-v { min-width: 4.2rem; text-align: right; font-weight: 600; white-space: nowrap; }
+.fn .pc-row small { text-align: right; font-size: 11px; color: var(--color-fg-muted); white-space: nowrap; }
+.fn .pc-row small.fn-up { color: var(--color-ok); }
+.fn .pc-row small.fn-down { color: var(--color-bad); }
+.fn .pc-more { grid-column: 1 / -1; justify-self: center; }
 .fn .pc-gap { margin-top: var(--cds-gap-md); }
 .fn .pc-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .fn .pc-ctl .fn-seg { flex-wrap: wrap; max-width: 100%; }
@@ -35,4 +51,4 @@
 .fn .pc-table td small.fn-up { color: var(--color-ok); }
 .fn .pc-table td small.fn-down { color: var(--color-bad); }
 .fn .pc-table td.pc-isbase { background: var(--color-field); }
-@media (max-width: 40rem) { .fn .pc-chip { flex: 1 1 100%; } .fn .pc-chip-t { flex: 1; } .fn .pc-end { margin-left: 0; } .fn .pc-table { min-width: calc(6.5rem + var(--pc-n) * 7.6rem); } .fn .pc-table th:first-child { width: 6.5rem; } .fn .pc-table .fn-lab-sub { white-space: normal; } }
+@media (max-width: 40rem) { .fn .pc-chip { flex: 1 1 100%; } .fn .pc-chip-t { flex: 1; } .fn .pc-row { grid-template-columns: 5.4rem minmax(2rem, 1fr) auto 3.3rem; gap: 6px; } .fn .pc-end { margin-left: 0; } .fn .pc-table { min-width: calc(6.5rem + var(--pc-n) * 7.6rem); } .fn .pc-table th:first-child { width: 6.5rem; } .fn .pc-table .fn-lab-sub { white-space: normal; } }
