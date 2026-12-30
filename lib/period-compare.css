@@ -1,0 +1,38 @@
+/* 기간 비교(추가 기능) 스타일. period-compare.js와 함께만 불러옵니다. */
+.fn .pc-bar { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); }
+.fn .pc-bar-t { font-weight: 700; margin-right: 4px; }
+.fn .pc-chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 8px 5px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-field); line-height: 1.3; }
+.fn .pc-chip > i, .fn .pc-th > i { width: 10px; height: 10px; border-radius: 2px; flex: none; display: inline-block; }
+.fn .pc-chip-t b { display: block; font-weight: 600; }
+.fn .pc-chip-t small { color: var(--color-fg-muted); font-size: 11px; }
+.fn .pc-base, .fn .pc-x, .fn .pc-link { appearance: none; border: 0; background: none; font: inherit; color: var(--color-fg-muted); cursor: pointer; padding: 4px; }
+.fn .pc-base { font-size: 11px; text-decoration: underline; }
+.fn .pc-base[aria-pressed="true"] { text-decoration: none; font-weight: 700; color: var(--color-ok); cursor: default; }
+.fn .pc-x { font-size: 16px; line-height: 1; min-width: 24px; min-height: 24px; }
+.fn .pc-x:hover, .fn .pc-link:hover { color: var(--color-fg); }
+.fn .pc-link { text-decoration: underline; }
+.fn .pc-end { margin-left: auto; display: inline-flex; gap: 8px; }
+.fn .pc-custom { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fn .pc-msg { color: var(--color-bad); }
+.fn .pc-msg:empty { display: none; }
+.fn .pc-first { margin-top: 0; }
+.fn .pc-first[data-draw="pc-table"] { max-height: none; }
+.fn .pc-table { min-width: calc(10rem + var(--pc-n) * 9.5rem); table-layout: fixed; line-height: 1.35; }
+.fn .pc-table th:first-child { width: 10rem; }
+.fn .pc-table td:first-child { white-space: normal; }
+.fn .pc-table .fn-lab-sub { font-size: 11px; }
+.fn .pc-table .pc-th { white-space: normal; text-align: right; }
+.fn .pc-gap { margin-top: var(--cds-gap-md); }
+.fn .pc-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fn .pc-ctl .fn-seg { flex-wrap: wrap; max-width: 100%; }
+.fn .pc-legend { border: 0; padding: 0; background: none; margin: 10px 0 4px; }
+.fn .pc-sec .fn-chart { position: relative; }
+.fn .pc-table .pc-th { display: inline-flex; align-items: center; gap: 6px; color: var(--color-fg); }
+.fn .pc-table td:first-child { position: sticky; left: 0; background: var(--color-panel); z-index: 1; }
+.fn .pc-table th:first-child { left: 0; z-index: 2; }
+.fn .pc-table td .pc-v { display: block; font-size: var(--cds-font-size-body); }
+.fn .pc-table td small { font-size: 11px; color: var(--color-fg-muted); }
+.fn .pc-table td small.fn-up { color: var(--color-ok); }
+.fn .pc-table td small.fn-down { color: var(--color-bad); }
+.fn .pc-table td.pc-isbase { background: var(--color-field); }
+@media (max-width: 40rem) { .fn .pc-chip { flex: 1 1 100%; } .fn .pc-chip-t { flex: 1; } .fn .pc-end { margin-left: 0; } .fn .pc-table { min-width: calc(6.5rem + var(--pc-n) * 7.6rem); } .fn .pc-table th:first-child { width: 6.5rem; } .fn .pc-table .fn-lab-sub { white-space: normal; } }
